@@ -1,14 +1,14 @@
 ID,Problem,Field,Outcome,Lean,Last replay,Public deposit,Priority,Declaration,Directory
-PP-001,"de Jong, Esnault–Kerz and Kashiwara",Arithmetic geometry,"Finite geometric image, strong arithmetic density and semisimplicity in positive characteristic",Not formalized,,Unpublished,Unclaimed,,density-and-monodromy
-PP-005,Simpson’s integrality conjecture with fixed boundary classes,Complex geometry,Integral lattices for isolated local systems with fixed torsion determinant,Not formalized,,Unpublished,Unclaimed,,simpson-integrality
-PP-002,Campana’s arithmetic core conjecture IV-A,Diophantine geometry,Non-density of core images via truncated Vojta,Not formalized,,Unpublished,Unclaimed,,campana-iv-a
-PP-004,Compact Kähler orbifold groups,Complex geometry,Realization by a smooth projective surface,Not formalized,,Unpublished,Unclaimed,,orbifold-realization
-PP-003,Loeser’s Mellin-transform freeness conjecture,Algebraic geometry,A global basis on the comparison locus,Not formalized,,Unpublished,Unclaimed,,loeser-mellin
-CP-002,Fourth Waring number of M₂(ℤ),Additive number theory,Exactly five fourth powers,Verified,2026-12-29,Unpublished,Unclaimed,MatrixFourth.waring_number,matrix-fourth-powers
-CP-004,Hogben–Lin–Young on Hadwiger products,Graph minors,Minimum product is n for edge decompositions of Kₙ,Saved report,,Unpublished,Unclaimed,Hadwiger.minimum_product,hadwiger-product
-CP-003,McCarty’s complement and edge questions,Spectral graph theory,Both linear bounds for the Colin de Verdière parameter fail,Verified,2026-12-29,Unpublished,Unclaimed,CDV.mccarty,graph-complements
-CP-008,Li–Shao on matching polytopes,Discrete geometry,Negative linear Ehrhart coefficient on 416 vertices,Saved report,,Unpublished,Unclaimed,LS.li_shao,matching-polytopes
-CP-005,Mahler measures at all conductors,Number theory,Distinct constant terms for odd and even conductors,Verified,2026-12-29,Unpublished,Unclaimed,Cyclovariety.Stein.asymptotic,mahler-asymptotics
-CP-009,Andrews–El Bachraoui on two-color partitions,Partition theory,Negative coefficients for every m > 4,Verified,2026-12-29,Unpublished,Unclaimed,Andrews.open_problem_one,two-color-partitions
-CP-006,Gadre–Katre on two-by-two matrix cubes,Additive number theory,Exactly three over number-field orders of discriminant prime to 3,Verified,2026-12-29,Unpublished,Unclaimed,OrderCubes.waring_number,matrix-three-cubes
-CP-007,Scalar periods at conductor 30,Differential equations,"36 forced singularities, including nonreal ones",Saved report,,Unpublished,Unclaimed,C30.conductor_thirty,conductor-thirty
+PP-001,"de Jong, Esnault–Kerz and Kashiwara",Arithmetic geometry,"Finite geometric image, strong arithmetic density and semisimplicity in positive characteristic",Not formalized,,GitHub 2026-12-29,Unclaimed,,density-and-monodromy
+PP-005,Simpson’s integrality conjecture with fixed boundary classes,Complex geometry,Integral lattices for isolated local systems with fixed torsion determinant,Not formalized,,GitHub 2026-12-29,Unclaimed,,simpson-integrality
+PP-002,Campana’s arithmetic core conjecture IV-A,Diophantine geometry,Non-density of core images via truncated Vojta,Not formalized,,GitHub 2026-12-29,Unclaimed,,campana-iv-a
+PP-004,Compact Kähler orbifold groups,Complex geometry,Realization by a smooth projective surface,Not formalized,,GitHub 2026-12-29,Unclaimed,,orbifold-realization
+PP-003,Loeser’s Mellin-transform freeness conjecture,Algebraic geometry,A global basis on the comparison locus,Not formalized,,GitHub 2026-12-29,Unclaimed,,loeser-mellin
+CP-002,Fourth Waring number of M₂(ℤ),Additive number theory,Exactly five fourth powers,Verified,2026-12-29,GitHub 2026-12-29,Unclaimed,MatrixFourth.waring_number,matrix-fourth-powers
+CP-004,Hogben–Lin–Young on Hadwiger products,Graph minors,Minimum product is n for edge decompositions of Kₙ,Saved report,,GitHub 2026-12-29,Unclaimed,Hadwiger.minimum_product,hadwiger-product
+CP-003,McCarty’s complement and edge questions,Spectral graph theory,Both linear bounds for the Colin de Verdière parameter fail,Verified,2026-12-29,GitHub 2026-12-29,Unclaimed,CDV.mccarty,graph-complements
+CP-008,Li–Shao on matching polytopes,Discrete geometry,Negative linear Ehrhart coefficient on 416 vertices,Saved report,,GitHub 2026-12-29,Unclaimed,LS.li_shao,matching-polytopes
+CP-005,Mahler measures at all conductors,Number theory,Distinct constant terms for odd and even conductors,Verified,2026-12-29,GitHub 2026-12-29,Unclaimed,Cyclovariety.Stein.asymptotic,mahler-asymptotics
+CP-009,Andrews–El Bachraoui on two-color partitions,Partition theory,Negative coefficients for every m > 4,Verified,2026-12-29,GitHub 2026-12-29,Unclaimed,Andrews.open_problem_one,two-color-partitions
+CP-006,Gadre–Katre on two-by-two matrix cubes,Additive number theory,Exactly three over number-field orders of discriminant prime to 3,Verified,2026-12-29,GitHub 2026-12-29,Unclaimed,OrderCubes.waring_number,matrix-three-cubes
+CP-007,Scalar periods at conductor 30,Differential equations,"36 forced singularities, including nonreal ones",Saved report,,GitHub 2026-12-29,Unclaimed,C30.conductor_thirty,conductor-thirty

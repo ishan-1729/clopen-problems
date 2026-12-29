@@ -6,19 +6,19 @@ A replay date records a complete local Lean run. A saved report records the expe
 
 | ID | Problem | Lean | Public deposit | Priority |
 |---|---|---|---|---|
-| [PP-001](#pp-001) | [de Jong, Esnault–Kerz and Kashiwara](preprints/density-and-monodromy/) | ⬜ Not formalized | Unpublished | Unclaimed |
-| [PP-005](#pp-005) | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | ⬜ Not formalized | Unpublished | Unclaimed |
-| [PP-002](#pp-002) | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | ⬜ Not formalized | Unpublished | Unclaimed |
-| [PP-004](#pp-004) | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | ⬜ Not formalized | Unpublished | Unclaimed |
-| [PP-003](#pp-003) | [Loeser’s Mellin-transform freeness conjecture](preprints/loeser-mellin/) | ⬜ Not formalized | Unpublished | Unclaimed |
-| [CP-002](#cp-002) | [Fourth Waring number of M₂(ℤ)](results/matrix-fourth-powers/) | ✅ Replayed 2026-12-29 | Unpublished | Unclaimed |
-| [CP-004](#cp-004) | [Hogben–Lin–Young on Hadwiger products](results/hadwiger-product/) | 🟡 Saved axiom report | Unpublished | Unclaimed |
-| [CP-003](#cp-003) | [McCarty’s complement and edge questions](results/graph-complements/) | ✅ Replayed 2026-12-29 | Unpublished | Unclaimed |
-| [CP-008](#cp-008) | [Li–Shao on matching polytopes](results/matching-polytopes/) | 🟡 Saved axiom report | Unpublished | Unclaimed |
-| [CP-005](#cp-005) | [Mahler measures at all conductors](results/mahler-asymptotics/) | ✅ Replayed 2026-12-29 | Unpublished | Unclaimed |
-| [CP-009](#cp-009) | [Andrews–El Bachraoui on two-color partitions](results/two-color-partitions/) | ✅ Replayed 2026-12-29 | Unpublished | Unclaimed |
-| [CP-006](#cp-006) | [Gadre–Katre on two-by-two matrix cubes](results/matrix-three-cubes/) | ✅ Replayed 2026-12-29 | Unpublished | Unclaimed |
-| [CP-007](#cp-007) | [Scalar periods at conductor 30](results/conductor-thirty/) | 🟡 Saved axiom report | Unpublished | Unclaimed |
+| [PP-001](#pp-001) | [de Jong, Esnault–Kerz and Kashiwara](preprints/density-and-monodromy/) | ⬜ Not formalized | GitHub 2026-12-29 | Unclaimed |
+| [PP-005](#pp-005) | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | ⬜ Not formalized | GitHub 2026-12-29 | Unclaimed |
+| [PP-002](#pp-002) | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | ⬜ Not formalized | GitHub 2026-12-29 | Unclaimed |
+| [PP-004](#pp-004) | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | ⬜ Not formalized | GitHub 2026-12-29 | Unclaimed |
+| [PP-003](#pp-003) | [Loeser’s Mellin-transform freeness conjecture](preprints/loeser-mellin/) | ⬜ Not formalized | GitHub 2026-12-29 | Unclaimed |
+| [CP-002](#cp-002) | [Fourth Waring number of M₂(ℤ)](results/matrix-fourth-powers/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
+| [CP-004](#cp-004) | [Hogben–Lin–Young on Hadwiger products](results/hadwiger-product/) | 🟡 Saved axiom report | GitHub 2026-12-29 | Unclaimed |
+| [CP-003](#cp-003) | [McCarty’s complement and edge questions](results/graph-complements/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
+| [CP-008](#cp-008) | [Li–Shao on matching polytopes](results/matching-polytopes/) | 🟡 Saved axiom report | GitHub 2026-12-29 | Unclaimed |
+| [CP-005](#cp-005) | [Mahler measures at all conductors](results/mahler-asymptotics/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
+| [CP-009](#cp-009) | [Andrews–El Bachraoui on two-color partitions](results/two-color-partitions/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
+| [CP-006](#cp-006) | [Gadre–Katre on two-by-two matrix cubes](results/matrix-three-cubes/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
+| [CP-007](#cp-007) | [Scalar periods at conductor 30](results/conductor-thirty/) | 🟡 Saved axiom report | GitHub 2026-12-29 | Unclaimed |
 
 ## PP-001
 

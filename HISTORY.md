@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md) · [Proof ledger](LEDGER.md) · [Verification](docs/verification.md)
 
+## 29 December 2026 · Public release
+
+The [first public collection](https://github.com/ishan-1729/clopen-problems/tree/d82fba71ae4301a31041831021a7676f18fbecf2) contains 13 papers. The deposit date records public availability of this edition on GitHub. The [ledger](LEDGER.md) records verification and priority separately.
+
 ## 29 December 2026 · Expanded collection
 
 Added seven papers with Lean proofs, [CP-003 through CP-009](LEDGER.md#cp-003), and five [written preprints](LEDGER.md#pp-001), PP-001 through PP-005. The ledger distinguishes dated proof replays, saved axiom reports and proposed written proofs.
