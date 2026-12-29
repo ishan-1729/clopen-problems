@@ -2,11 +2,9 @@
 
 [Home](README.md) · [Proof ledger](LEDGER.md) · [Search the CSV](LEDGER.csv) · [Verification](docs/verification.md) · [History](HISTORY.md)
 
-The written preprints present proposed arguments. The formal papers link to precise Lean statements in the [ledger](LEDGER.md).
+The [proof ledger](LEDGER.md) records Lean coverage and links to the formal statements.
 
-## Written preprints
-
-### PP-001
+## PP-001
 
 **Arithmetic density and Kashiwara’s conjectures in positive characteristic** · Arithmetic geometry · v1
 
@@ -24,7 +22,17 @@ The assertions of Chapter III concern the geometric setting over a separably clo
 
 [PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) · [LaTeX](preprints/density-and-monodromy/paper/density-and-monodromy.tex) · [Guide](preprints/density-and-monodromy/) · [Ledger](LEDGER.md#pp-001)
 
-### PP-002
+## PP-005
+
+**Integrality of isolated local systems with fixed boundary classes** · Complex geometry · v3
+
+Let $X$ be smooth, connected and quasi-projective over $\mathbb C$, with a smooth projective compactification whose boundary has simple normal crossings. The paper treats an irreducible complex local system with fixed torsion determinant and fixed quasi-unipotent conjugacy classes around the boundary.
+
+The proposed conclusion is a lattice over the ring of integers of a number field when the class is isolated with these data fixed. The argument uses ordinary isolation. It builds finite approximations to transport on local ramified covers, using the local proofs in [Litt, §§3–5](https://hexagonmath.org/pdf/2612.01289v1). Litt treats the compact case.
+
+[PDF](preprints/simpson-integrality/simpson-integrality.pdf) · [LaTeX](preprints/simpson-integrality/paper/simpson-integrality.tex) · [Guide](preprints/simpson-integrality/) · [Ledger](LEDGER.md#pp-005)
+
+## PP-002
 
 **Arithmetic non-density on the core** · Diophantine geometry · v2
 
@@ -36,17 +44,7 @@ The paper deduces this from the [bounded-degree truncated Vojta inequality, Theo
 
 [PDF](preprints/campana-iv-a/campana-iv-a.pdf) · [LaTeX](preprints/campana-iv-a/paper/campana-iv-a.tex) · [Guide](preprints/campana-iv-a/) · [Ledger](LEDGER.md#pp-002)
 
-### PP-003
-
-**Freeness of Mellin transforms on the full comparison locus** · Algebraic geometry · v2
-
-Loeser’s 1996 question concerns a perverse sheaf on a torus over an algebraically closed field with the coefficient prime invertible in the field. The paper constructs a global basis on the locus where the compact and ordinary Mellin transforms agree. For a constructible complex the argument works on the individual cohomology modules.
-
-[Gabber and Loeser, Theorem 3.4.3](https://webusers.imj-prg.fr/~francois.loeser/gabber_loeser.pdf) establish local freeness. [Ji, Lemma 2.13](https://arxiv.org/pdf/2408.08482#page=9) gives the mixed extension with field coefficients. The proposed argument performs the extension on the universal integral twist, chooses a basis over a local coefficient ring and restricts it to the entire comparison open.
-
-[PDF](preprints/loeser-mellin/loeser-mellin.pdf) · [LaTeX](preprints/loeser-mellin/paper/loeser-mellin.tex) · [Guide](preprints/loeser-mellin/) · [Ledger](LEDGER.md#pp-003)
-
-### PP-004
+## PP-004
 
 **Projective realization of compact Kähler orbifold groups** · Complex geometry · v3
 
@@ -56,21 +54,19 @@ The construction uses the core, a finite gerbe and meridian relations. Its input
 
 [PDF](preprints/orbifold-realization/orbifold-realization.pdf) · [LaTeX](preprints/orbifold-realization/paper/orbifold-realization.tex) · [Guide](preprints/orbifold-realization/) · [Ledger](LEDGER.md#pp-004)
 
-### PP-005
+## PP-003
 
-**Integrality of isolated local systems with fixed boundary classes** · Complex geometry · v3
+**Freeness of Mellin transforms on the full comparison locus** · Algebraic geometry · v2
 
-Let $X$ be smooth, connected and quasi-projective over $\mathbb C$, with a smooth projective compactification whose boundary has simple normal crossings. The paper treats an irreducible complex local system with fixed torsion determinant and fixed quasi-unipotent conjugacy classes around the boundary.
+Loeser’s 1996 question concerns a perverse sheaf on a torus over an algebraically closed field with the coefficient prime invertible in the field. The paper constructs a global basis on the locus where the compact and ordinary Mellin transforms agree. For a constructible complex the argument works on the individual cohomology modules.
 
-The proposed conclusion is a lattice over the ring of integers of a number field when the class is isolated with these data fixed. The argument uses ordinary isolation. It builds finite approximations to transport on local ramified covers, using the local proofs in [Litt, §§3–5](https://hexagonmath.org/pdf/2612.01289v1). Litt treats the compact case.
+[Gabber and Loeser, Theorem 3.4.3](https://webusers.imj-prg.fr/~francois.loeser/gabber_loeser.pdf) establish local freeness. [Ji, Lemma 2.13](https://arxiv.org/pdf/2408.08482#page=9) gives the mixed extension with field coefficients. The proposed argument performs the extension on the universal integral twist, chooses a basis over a local coefficient ring and restricts it to the entire comparison open.
 
-[PDF](preprints/simpson-integrality/simpson-integrality.pdf) · [LaTeX](preprints/simpson-integrality/paper/simpson-integrality.tex) · [Guide](preprints/simpson-integrality/) · [Ledger](LEDGER.md#pp-005)
-
-## Papers with Lean proofs
+[PDF](preprints/loeser-mellin/loeser-mellin.pdf) · [LaTeX](preprints/loeser-mellin/paper/loeser-mellin.tex) · [Guide](preprints/loeser-mellin/) · [Ledger](LEDGER.md#pp-003)
 
 <a name="additive-number-theory"></a>
 
-### CP-002
+## CP-002
 
 **Five fourth powers of integral matrices in size two** · Additive number theory · v1
 
@@ -78,15 +74,7 @@ How many fourth powers suffice for every $2\times2$ integer matrix? Five suffice
 
 [PDF](results/matrix-fourth-powers/matrix-fourth-powers.pdf) · [LaTeX](results/matrix-fourth-powers/paper/matrix-fourth-powers.tex) · [Guide](results/matrix-fourth-powers/) · [Ledger](LEDGER.md#cp-002)
 
-### CP-003
-
-**Sublinear complement sums for the Colin de Verdière parameter** · Spectral graph theory · v1
-
-[McCarty](https://arxiv.org/abs/1706.07451) asks about linear bounds for the Colin de Verdière parameter. For every $\varepsilon>0$ and all sufficiently large $n$, a connected graph $G$ of order $n$ has connected complement and $\mu(G)+\mu(\overline G)<\varepsilon n$. There is also no universal $C>0$ giving the edge bound $|E(G)|\le C\mu(G)n$.
-
-[PDF](results/graph-complements/graph-complements.pdf) · [LaTeX](results/graph-complements/paper/graph-complements.tex) · [Guide](results/graph-complements/) · [Ledger](LEDGER.md#cp-003)
-
-### CP-004
+## CP-004
 
 **The minimum product of Hadwiger numbers** · Graph minors · v1
 
@@ -94,31 +82,15 @@ For every $n\ge1$ and $r\ge2$, the minimum product of Hadwiger numbers over $r$-
 
 [PDF](results/hadwiger-product/hadwiger-product.pdf) · [LaTeX](results/hadwiger-product/paper/hadwiger-product.tex) · [Guide](results/hadwiger-product/) · [Ledger](LEDGER.md#cp-004)
 
-### CP-005
+## CP-003
 
-**Mahler asymptotics for all conductors** · Number theory · v1
+**Sublinear complement sums for the Colin de Verdière parameter** · Spectral graph theory · v1
 
-For the Mahler measure of the cyclovariety at conductor $k$, subtract $\frac12\log k$. The remainder tends to $-\gamma/2$ for odd $k$ and $-(\gamma+\log 2)/2$ for even $k$, with $\gamma$ Euler’s constant. This is the first-order expansion in [Cornelissen, Hokken and Ringeling, §10(vi)](https://arxiv.org/abs/2507.09303v3). The weaker logarithmic comparison is due to Vaseghi.
+[McCarty](https://arxiv.org/abs/1706.07451) asks about linear bounds for the Colin de Verdière parameter. For every $\varepsilon>0$ and all sufficiently large $n$, a connected graph $G$ of order $n$ has connected complement and $\mu(G)+\mu(\overline G)<\varepsilon n$. There is also no universal $C>0$ giving the edge bound $|E(G)|\le C\mu(G)n$.
 
-[PDF](results/mahler-asymptotics/mahler-asymptotics.pdf) · [LaTeX](results/mahler-asymptotics/paper/mahler-asymptotics.tex) · [Guide](results/mahler-asymptotics/) · [Ledger](LEDGER.md#cp-005)
+[PDF](results/graph-complements/graph-complements.pdf) · [LaTeX](results/graph-complements/paper/graph-complements.tex) · [Guide](results/graph-complements/) · [Ledger](LEDGER.md#cp-003)
 
-### CP-006
-
-**Three cubes over number-field orders** · Additive number theory · v1
-
-For every number-field order $R$ with discriminant prime to three, every element of $M_2(R)$ is a sum of three cubes. Two cubes cannot represent $\operatorname{diag}(3,0)$. The result answers [Gadre and Katre, Remark 5.6](https://arxiv.org/pdf/math/0702445#page=5).
-
-[PDF](results/matrix-three-cubes/matrix-three-cubes.pdf) · [LaTeX](results/matrix-three-cubes/paper/matrix-three-cubes.tex) · [Guide](results/matrix-three-cubes/) · [Ledger](LEDGER.md#cp-006)
-
-### CP-007
-
-**Nonreal singularities of the conductor-thirty period** · Differential equations · v1
-
-Can a scalar period at even conductor have a differential annihilator with only real singularities? At conductor 30 every annihilator of actual order $r$ has 36 prescribed zeros of its leading polynomial, including nonreal zeros. The algebraic argument addresses [Cornelissen, Hokken and Ringeling, §10(vii)](https://arxiv.org/abs/2507.09303v3). The paper also gives a separate analytic argument outside the Lean proof.
-
-[PDF](results/conductor-thirty/conductor-thirty.pdf) · [LaTeX](results/conductor-thirty/paper/conductor-thirty.tex) · [Guide](results/conductor-thirty/) · [Ledger](LEDGER.md#cp-007)
-
-### CP-008
+## CP-008
 
 **A negative Ehrhart coefficient for a matching polytope** · Discrete geometry · v1
 
@@ -126,10 +98,34 @@ Can a scalar period at even conductor have a differential annihilator with only 
 
 [PDF](results/matching-polytopes/matching-polytopes.pdf) · [LaTeX](results/matching-polytopes/paper/matching-polytopes.tex) · [Guide](results/matching-polytopes/) · [Ledger](LEDGER.md#cp-008)
 
-### CP-009
+## CP-005
+
+**Mahler asymptotics for all conductors** · Number theory · v1
+
+For the Mahler measure of the cyclovariety at conductor $k$, subtract $\frac12\log k$. The remainder tends to $-\gamma/2$ for odd $k$ and $-(\gamma+\log 2)/2$ for even $k$, with $\gamma$ Euler’s constant. This is the first-order expansion in [Cornelissen, Hokken and Ringeling, §10(vi)](https://arxiv.org/abs/2507.09303v3). The weaker logarithmic comparison is due to Vaseghi.
+
+[PDF](results/mahler-asymptotics/mahler-asymptotics.pdf) · [LaTeX](results/mahler-asymptotics/paper/mahler-asymptotics.tex) · [Guide](results/mahler-asymptotics/) · [Ledger](LEDGER.md#cp-005)
+
+## CP-009
 
 **Negative coefficients in the two-color series of Andrews and El Bachraoui** · Partition theory · v1
 
 For $k=2$, can any $m>4$ make all coefficients in the two-color series nonnegative? [Andrews and El Bachraoui, Open Problem 1](https://arxiv.org/pdf/2507.09276#page=10) records a negative coefficient for $m=5$. For every $m\ge6$ the series has infinitely many negative coefficients.
 
 [PDF](results/two-color-partitions/two-color-partitions.pdf) · [LaTeX](results/two-color-partitions/paper/two-color-partitions.tex) · [Guide](results/two-color-partitions/) · [Ledger](LEDGER.md#cp-009)
+
+## CP-006
+
+**Three cubes over number-field orders** · Additive number theory · v1
+
+For every number-field order $R$ with discriminant prime to three, every element of $M_2(R)$ is a sum of three cubes. Two cubes cannot represent $\operatorname{diag}(3,0)$. The result answers [Gadre and Katre, Remark 5.6](https://arxiv.org/pdf/math/0702445#page=5).
+
+[PDF](results/matrix-three-cubes/matrix-three-cubes.pdf) · [LaTeX](results/matrix-three-cubes/paper/matrix-three-cubes.tex) · [Guide](results/matrix-three-cubes/) · [Ledger](LEDGER.md#cp-006)
+
+## CP-007
+
+**Nonreal singularities of the conductor-thirty period** · Differential equations · v1
+
+Can a scalar period at even conductor have a differential annihilator with only real singularities? At conductor 30 every annihilator of actual order $r$ has 36 prescribed zeros of its leading polynomial, including nonreal zeros. The algebraic argument addresses [Cornelissen, Hokken and Ringeling, §10(vii)](https://arxiv.org/abs/2507.09303v3). The paper also gives a separate analytic argument outside the Lean proof.
+
+[PDF](results/conductor-thirty/conductor-thirty.pdf) · [LaTeX](results/conductor-thirty/paper/conductor-thirty.tex) · [Guide](results/conductor-thirty/) · [Ledger](LEDGER.md#cp-007)

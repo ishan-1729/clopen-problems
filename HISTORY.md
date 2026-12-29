@@ -4,7 +4,7 @@
 
 ## 29 December 2026 · Expanded collection
 
-Added seven papers with Lean proofs, [CP-003 through CP-009](LEDGER.md#papers-with-lean-proofs), and five [written preprints](LEDGER.md#written-preprints), PP-001 through PP-005. The ledger distinguishes dated proof replays, saved axiom reports and proposed written proofs.
+Added seven papers with Lean proofs, [CP-003 through CP-009](LEDGER.md#cp-003), and five [written preprints](LEDGER.md#pp-001), PP-001 through PP-005. The ledger distinguishes dated proof replays, saved axiom reports and proposed written proofs.
 
 **CP-001 is retired.** Silas Hokanson’s [public manuscript on bounded-height generators](https://github.com/shok-ing/maths-2026/blob/c0dc6d1b5041cdf389f30a30d717c6539bab9df8/papers/bounded-height-generators/source/body.tex) already disproves Amoroso’s height-divergence conjecture. The earlier catalogue entry has been removed. Its identifier remains reserved. The formalization in the initial revision carries no priority claim.
 

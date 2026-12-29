@@ -79,65 +79,67 @@ def read_ledger():
 
 
 def build(rows):
-    formal = [r for r in rows if r["ID"].startswith("CP-")]
-    written = [r for r in rows if r["ID"].startswith("PP-")]
-    fresh = sum(bool(r["Last replay"]) for r in formal)
-    index = [f"**{len(rows)} papers** · {len(formal)} with Lean proofs · "
-             f"{len(written)} written preprints", ""]
-    ledger = ["# Proof ledger", "",
-              "[Home](README.md) · [Catalogue](CONTENTS.md) · [Search the CSV](LEDGER.csv) · "
-              "[Verification](docs/verification.md) · [History](HISTORY.md)", "",
-              "A replay date records a complete local Lean run. A saved report records the expected "
-              "axioms without a documented date for a full replay. Formal checks concern the linked "
-              "declarations. Priority and publication are separate fields.", ""]
+    for prefix, folder in (("PP-", "preprints"), ("CP-", "results")):
+        expected = sorted(r["Directory"] for r in rows if r["ID"].startswith(prefix))
+        if expected != sorted(p.name for p in Path(folder).iterdir() if p.is_dir()):
+            raise ValueError(f"Ledger and {folder} directories disagree")
+
+    symbols = {"Verified": "✅", "Saved report": "🟡", "Not formalized": "⬜"}
+    counts = {s: sum(r["Lean"] == s for r in rows) for s in symbols}
+    index = [
+        f"**{len(rows)} papers** · ✅ {counts['Verified']} Lean replays · "
+        f"🟡 {counts['Saved report']} saved axiom reports · "
+        f"⬜ {counts['Not formalized']} proposed proofs without Lean",
+        "",
+        "| Problem | Result | Lean | Paper |",
+        "|---|---|:---:|:---:|",
+    ]
+    ledger = [
+        "# Proof ledger", "",
+        "[Home](README.md) · [Catalogue](CONTENTS.md) · [Search the CSV](LEDGER.csv) · "
+        "[Verification](docs/verification.md) · [History](HISTORY.md)", "",
+        "A replay date records a complete local Lean run. A saved report records the expected "
+        "axioms without a documented date for a full replay. Formal checks concern the linked "
+        "declarations. Priority and publication are separate fields.", "",
+        "| ID | Problem | Lean | Public deposit | Priority |",
+        "|---|---|---|---|---|",
+    ]
     details = []
-    for group, root, title in ((written, "preprints", "Written preprints"),
-                               (formal, "results", "Papers with Lean proofs")):
-        folders = sorted(p.name for p in Path(root).iterdir() if p.is_dir())
-        if sorted(r["Directory"] for r in group) != folders:
-            raise ValueError(f"Ledger and {root} directories disagree")
-        index.extend([f"## {title}", ""])
-        if root == "preprints":
-            index.extend(["These papers present proposed proofs. Each guide identifies the scope and external inputs.", "",
-                          "| Problem | Proposed result | Paper |", "|---|---|:---:|"])
+    for row in rows:
+        key, label, slug = row["ID"], row["Problem"], row["Directory"]
+        anchor = key.lower()
+        formal = key.startswith("CP-")
+        folder = Path("results" if formal else "preprints") / slug
+        pdf, tex = folder / f"{slug}.pdf", folder / "paper" / f"{slug}.tex"
+        for file in (pdf, tex, folder / "README.md"):
+            if not file.is_file():
+                raise ValueError(f"Missing {file}")
+        guide = f"[{label}]({folder}/)"
+        links = (f"[PDF]({pdf}) · [LaTeX]({tex}) · [Guide]({folder}/) · "
+                 f"[Catalogue](CONTENTS.md#{anchor})")
+        status = "Not formalized"
+        if formal:
+            target, report, replay = proof_links(row, folder)
+            date = row["Last replay"]
+            status = f"Replayed {date}" if date else "Saved axiom report"
+        symbol = symbols[row["Lean"]]
+        cell = f"[{symbol}](LEDGER.md#{anchor})"
+        index.append(f"| {guide} | {row['Outcome']} | {cell} | [PDF]({pdf}) |")
+        ledger.append(f"| [{key}](#{anchor}) | {guide} | {symbol} {status} | "
+                      f"{row['Public deposit']} | {row['Priority']} |")
+        details.extend([f"## {key}", "", f"**{label}** · {row['Field']}", "",
+                        row["Outcome"] + ".", "", links, ""])
+        if formal:
+            details.extend([f"[`{row['Declaration']}`]({target}) · [Replay script]({replay}) · "
+                            f"[Axiom report]({report})", ""])
         else:
-            index.extend([f"Full replays are dated for {fresh} papers. The other {len(formal) - fresh} include "
-                          "proof sources and saved axiom reports.", "",
-                          "| Problem | Result | Lean | Paper |", "|---|---|---|:---:|"])
-        ledger.extend([f"## {title}", "",
-                       "| ID | Problem | Proof record | Public deposit | Priority |", "|---|---|---|---|---|"])
-        for row in group:
-            key, label, slug = row["ID"], row["Problem"], row["Directory"]
-            anchor = key.lower()
-            folder = Path(root) / slug
-            pdf, tex = folder / f"{slug}.pdf", folder / "paper" / f"{slug}.tex"
-            for file in (pdf, tex, folder / "README.md"):
-                if not file.is_file():
-                    raise ValueError(f"Missing {file}")
-            guide = f"[{label}]({folder}/)"
-            links = (f"[PDF]({pdf}) · [LaTeX]({tex}) · [Guide]({folder}/) · "
-                     f"[Catalogue](CONTENTS.md#{anchor})")
-            details.extend([f"## {key}", "", f"**{label}** · {row['Field']}", "",
-                            row["Outcome"] + ".", "", links, ""])
-            status, cell = "Written preprint", ""
-            if root == "results":
-                target, report, replay = proof_links(row, folder)
-                date = row["Last replay"]
-                status = f"Replayed {date}" if date else "Saved axiom report"
-                tag = "Replayed" if date else "Saved report"
-                cell = f" [{tag}](LEDGER.md#{anchor}) |"
-                details.extend([f"[`{row['Declaration']}`]({target}) · [Replay script]({replay}) · "
-                                f"[Axiom report]({report})", ""])
-            index.append(f"| {guide} | {row['Outcome']} |{cell} [PDF]({pdf}) |")
-            ledger.append(f"| [{key}](#{anchor}) | {guide} | {status} | "
-                          f"{row['Public deposit']} | {row['Priority']} |")
-        index.append("")
-        ledger.append("")
+            details.extend(["Proposed written proof. No Lean formalization accompanies this paper.", ""])
+
     source = Path("README.md").read_text()
     if source.count(START) != 1 or source.count(END) != 1 or source.index(START) > source.index(END):
         raise ValueError("Missing or duplicate README markers")
     return {"README.md": source.split(START)[0] + START + "\n" + "\n".join(index)
-            + END + source.split(END)[1], "LEDGER.md": "\n".join(ledger + details)}
+            + "\n" + END + source.split(END)[1], "LEDGER.md": "\n".join(ledger + [""] + details)}
 
 
 def main():
