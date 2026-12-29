@@ -29,3 +29,9 @@ Mathematical preprints, proofs and counterexamples. Select a problem for its sta
 ## Reproduce the results
 
 Run `bash verify.sh records` to check the catalogue, file hashes and saved axiom reports. Run `bash verify.sh matrix` to replay the fourth-power proof in Lean. The [verification guide](docs/verification.md) lists the other commands and requirements.
+
+## License
+
+The [MIT License](LICENSE) covers the original manuscripts, Lean proofs and verification tools in this collection, except where a separate license is indicated. When redistributing copies or substantial portions, include the copyright and permission notices in [LICENSE](LICENSE).
+
+The adapted Lean sources for [conductor 30](results/conductor-thirty/lean/) and [Mahler measures](results/mahler-asymptotics/lean/) retain their [Apache 2.0 license](results/cyclotomic-license.txt). The [two-color partition formalization](results/two-color-partitions/lean/) includes [Apache 2.0 material](results/two-color-partitions/lean/LICENSE) credited in its [source notes](results/two-color-partitions/lean/README.md). External dependencies and sources downloaded during verification retain their own licenses.
