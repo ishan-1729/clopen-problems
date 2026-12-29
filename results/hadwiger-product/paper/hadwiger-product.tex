@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+\fancyhead[L]{\small\scshape Products of Hadwiger numbers}
+\hypersetup{pdftitle={The minimum product of Hadwiger numbers}}
+\newcommand{\secx}[1]{\subsection{\texorpdfstring{\color{ink}#1}{#1}}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v1\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} The minimum product of Hadwiger numbers\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+Write $h(G)$ for the largest order of a complete minor of a finite simple graph $G$. A model of such a minor is a family of pairwise disjoint, nonempty connected vertex sets with at least one edge between each pair. We prove Conjecture 1.7 of Hogben, Lin and Young \cite{HLY}.
+
+\textbf{Theorem.} Suppose $G_1,\ldots,G_r$ are graphs on the same set of $n\ge1$ vertices, and every pair of distinct vertices is adjacent in at least one graph. Then
+\[
+                 \prod_{i=1}^r h(G_i)\ \ge\ n.
+\]
+In particular, for every $r\ge2$ the minimum product over edge decompositions of $K_n$ is $n$. Take one complete graph and $r-1$ edgeless graphs for equality.
+
+The proof uses the following dichotomy. If the two largest minor orders are comparable, adding upper bounds on the numbers of edges suffices. Otherwise the complement of a graph with largest minor order is sparse enough to construct a larger minor by repeated removal of small dominating stars.
+
+\secx{1. Two graphs}
+Kostochka's two-graph result is recalled in \cite[Remark 5.3]{HLY}. We give the argument used in our formal proof. Call the graphs red and blue, with Hadwiger numbers $a,b$. In a counterexample of smallest order, deleting a vertex shows $n-1\le ab$, hence $n=ab+1$. Both numbers are at least two. There is no connected red dominating set of size at most $b$. Deleting one would lower the red minor order by at least one, since the set can be added as a branch to any model in the remainder. Minimality would give $n\le b+(a-1)b$. The symmetric statement holds in blue.
+
+At any vertex $v$, assign each other vertex to one of its incident colors at $v$. If the red class has at most $(a-1)(b-1)$ vertices, divide it into at most $a-1$ blocks of size at most $b-1$. Each block with $v$ is a red star. Since it does not dominate, some vertex is blue-adjacent to all its vertices. These witnesses together with $v$ form a blue dominating star of size at most $a$, impossible. Thus both classes have size at least $(a-1)(b-1)+1$. If $a,b\ge3$, their sum exceeds $ab$. If $a=2$, the red graph is a forest. A vertex of red degree at most one violates the same lower bound. The case $b=2$ follows by symmetry.
+
+\newpage
+\secx{2. Removing small colors}
+We will use the fact that a graph of Hadwiger number at most three has a vertex of degree at most two whenever it is nonempty. Here is a proof.
+
+Suppose a connected graph has minimum degree at least three. Take an inclusion-maximal connected nonempty vertex set $A$ whose complement contains a nonempty induced subgraph $U$ of minimum degree at least two. A singleton works initially. Pick a vertex $x$ outside $A$ with a neighbor in $A$. Then $T=V\setminus(A\cup\{x\})$ induces a forest, since otherwise a cycle would allow us to enlarge $A$ by $x$. The set $T$ is nonempty because $U$ has at least three vertices.
+
+Every vertex $y$ of degree at most one in $T$ has a neighbor in $A$ by the original degree bound. It must lie in $U$, since otherwise $A\cup\{y\}$ works with the same $U$. Its two neighbors in $U$ must therefore include $x$ and a vertex of $T$. Thus $T$ has no isolated vertices. Take a path between two leaves in one of its components. Each leaf is adjacent to $x$ and has a neighbor in $A$. Splitting the path at one edge gives two connected branch sets that, with $A$ and $\{x\}$, form a $K_4$ minor. Applying this argument in a component proves the fact.
+
+Consequently, if $1\le h(G)\le3$, there is an independent set of size at least $n/h(G)$. For $h=1$ the graph is edgeless and for $h=2$ it is a forest. In each case one can repeatedly choose a vertex of current degree at most $h-1$ and remove its closed neighborhood.
+
+Now induct on the number of colors. For one color the graph is complete, and the two-color case was proved above. If $h(G_i)\le3$, restrict all other colors to such an independent set in $G_i$ and apply induction. The minor orders cannot increase under restriction, so the theorem follows. We may assume $r\ge3$ and that every minor order is at least four.
+
+\secx{3. A dense graph lemma}
+Suppose the average degree of the complement of $G$ is less than $D$, and positive integers $d,\ell$ satisfy $d<2^\ell$ and
+\[
+            2d\bigl(3d+(H+1)(\ell+1)\bigr)+nD\le2dn.             \tag{1}
+\]
+Then $h(G)>H$. In the complement, delete vertices of current degree greater than $d$ until none remain. Each deletion removes more than $d$ remaining edges. Since the initial number is less than $nD/2$, the remaining order is greater than $3d+(H+1)(\ell+1)$.
+
+\newpage
+In the remaining graph choose a center $x$. At most $d$ other vertices are nonneighbors of $x$. While more than $3d+1$ vertices remain, $x$ has at least $2d$ neighbors. Let $U$ be the set of vertices still undominated by the star centered at $x$. Each vertex of $U$ misses at most $d$ neighbors of $x$, hence is adjacent to at least half of them. Counting edges from $U$ to the neighbors of $x$ shows that some neighbor is adjacent to at least $|U|/2$ vertices of $U$. Add it to the star. After $\ell$ repetitions at most $d/2^\ell<1$ vertices remain undominated. This yields a connected dominating set of order at most $\ell+1$. Delete it and repeat. The size bound permits $H+1$ rounds. The deleted sets form the desired model, since each dominated all later sets when chosen.
+
+\secx{4. Density estimates}
+We use a consequence of the complete-minor bounds of Wood \cite{W}. Write $F(h)=h^2$ for $h\ge50$ and $F(h)=2c_h$ for $3\le h\le49$, with the following consecutive entries.
+\[
+\begin{array}{c|l}
+ h&c_h\\ \hline
+3\text{--}9&2,4,6,12,19,30,38\\
+10\text{--}19&48,56,66,75,85,95,103,114,123,133\\
+20\text{--}29&145,153,164,174,186,195,206,217,228,238\\
+30\text{--}39&248,259,270,280,290,299,312,321,332,342\\
+40\text{--}49&353,364,374,384,395,401,412,423,432,442
+\end{array}
+\]
+For $h=h(G)\ge3$ the bound is
+\[
+                         2e(G)/n < F(h)\le h^2.                       \tag{2}
+\]
+For the table, the small-order certificates of \cite{W} give a $K_{h+1}$ minor at density $e(G)/n\ge c_h$. The formal verification uses the integer thresholds directly. It checks the predicates in the six files \texttt{S004} through \texttt{S044} at increments of eight and applies the soundness argument with the density hypothesis $e(G)/n\ge c_h$.
+
+For $h\ge50$ Wood's main bound gives average degree less than $9(h+1)\sqrt{\log(h+1)}<h^2$. The latter comparison holds at $50$ and the ratio to $h^2$ decreases thereafter by logarithmic differentiation. The Lean proof also gives a direct route to the weaker quadratic estimate. In Wood's two reductions take $c=h^2/2$ and $R=\lfloor h^2/6\rfloor$. The logarithm in the second reduction is at most $19/10$. In the core lemma take $m=h-1$, all $k_i=\lfloor h/11\rfloor$ and $L_i=k_i+1+\lfloor k_i/2\rfloor$. The certificate checks these inequalities for the entire range and lifts the resulting minor twice.
+
+\newpage
+\secx{5. The product bound}
+Order the Hadwiger numbers decreasingly. Denote the first two by $H,a$, and the product of the rest by $b$. Then $H\ge a\ge4$ and $b\ge4$. Suppose $n>Hab$. In the complement of the first graph the average degree is less than
+\[
+ D=F(a)+\begin{cases}F(b)& b<16,\\ ab& b\ge16.\end{cases}
+ \qquad D\le a(a+b).
+\]
+Indeed, the other colors cover that complement. For $b<16$ there is just one factor and $b\le a$. Otherwise the sum of the squares of the remaining orders is at most $a$ times their sum, which is at most $ab$ because the factors are at least four.
+
+If $F(H)+D\le Hab$, adding the two average degree bounds gives $n-1<Hab$, impossible. This handles $H\le3a$, since
+\[
+                         H^2+a^2+ab\le Hab .
+\]
+To check it, the difference of the two sides is convex in $H$ and nonpositive at $a$ and $3a$ for $a,b\ge4$.
+
+If $H>3a$ and $s=a+b\ge20$, take $d=as$ and $\ell=\lfloor s/2\rfloor$. Then $d\le(2\ell+1)^2<2^\ell$, by induction from $\ell=10$. Also
+\[
+ 2\bigl(3d+(H+1)(\ell+1)\bigr)
+ \le 3Hs+2H+s+2\le H(4s-16)\le Hab.
+\]
+Here $H(s-18)\ge s+2$ and $(a-4)(b-4)\ge0$. Since $D\le d$, (1) holds. This contradicts the definition of $H$.
+
+For clarity, the following is the entire remaining finite check. Loop over $4\le b\le a$, $a+b<20$ and $3a<K\le50$. Put $q=Kab$, $D=F(a)+F(b)$, $d=D$ except that $d=31$ when $D=16$, and $\ell=1+\lfloor\log_2d\rfloor$. In every case one of the following holds:
+\[
+ \begin{aligned}
+ &K<50\quad\text{and}\quad F(K)+D\le q,\\
+ &D\le 2d\quad\text{and}\quad
+  2d\bigl(3d+(K+1)(\ell+1)\bigr)\le q(2d-D).
+ \end{aligned}
+\]
+The calculation is reproduced by \texttt{check\_small} in \texttt{Estimates.lean}. Use $K=\min(H,50)$. The first case gives the degree contradiction. In the second, divide by $K$ and observe that the left side after division decreases with $K$. Thus the inequality holds with $H$ in place of $K$, and enlarging $Hab$ to $n$ gives (1). This proves the theorem. \hfill$\square$
+
+\subsection{Formal verification}
+The theorem \texttt{Hadwiger.cover\_product} allows overlapping edge sets. For decompositions, \texttt{Hadwiger.minimum\_product} combines this bound with the extremal example. The replay script checks the pinned source of Wood's auxiliary lemmas and the adapted files before compiling them.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{HLY} L. Hogben, J. C.-H. Lin and M. Young, \href{https://arxiv.org/abs/1604.08817}{\emph{Multi-part Nordhaus--Gaddum type problems for tree-width, Colin de Verdière type parameters, and Hadwiger number}}, arXiv:1604.08817.
+\bibitem{W} D. R. Wood, \href{https://arxiv.org/abs/2610.41060v1}{\emph{An explicit bound on the extremal function for complete graph minors}}, arXiv:2610.41060v1, with ancillary Lean files.
+\end{thebibliography}
+\end{document}

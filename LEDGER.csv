@@ -1,3 +1,14 @@
 ID,Problem,Field,Outcome,Lean,Last replay,Public deposit,Priority,Declaration,Directory
-CP-001,Amoroso’s height-divergence conjecture,Algebraic number theory,Disproved,Verified,2026-12-29,Unpublished,Unclaimed,Amoroso.no_divergence,small-galois-generators
-CP-002,Fourth Waring number of M₂(ℤ),Additive number theory,Exact value 5,Verified,2026-12-29,Unpublished,Unclaimed,MatrixFourth.waring_number,matrix-fourth-powers
+CP-002,Fourth Waring number of M₂(ℤ),Additive number theory,Exactly five fourth powers,Verified,2026-12-29,Unpublished,Unclaimed,MatrixFourth.waring_number,matrix-fourth-powers
+CP-003,McCarty’s complement and edge questions,Spectral graph theory,Both linear bounds fail,Verified,2026-12-29,Unpublished,Unclaimed,CDV.mccarty,graph-complements
+CP-004,"Hogben–Lin–Young, Conjecture 1.7",Graph minors,Minimum product equals the order,Saved report,,Unpublished,Unclaimed,Hadwiger.minimum_product,hadwiger-product
+CP-005,Mahler measures at all conductors,Number theory,Two parity-dependent constants,Verified,2026-12-29,Unpublished,Unclaimed,Cyclovariety.Stein.asymptotic,mahler-asymptotics
+CP-006,"Gadre–Katre, Remark 5.6",Additive number theory,Exactly three cubes,Verified,2026-12-29,Unpublished,Unclaimed,OrderCubes.waring_number,matrix-three-cubes
+CP-007,Scalar periods at conductor 30,Differential equations,"36 forced singularities, including nonreal ones",Saved report,,Unpublished,Unclaimed,C30.conductor_thirty,conductor-thirty
+CP-008,"Li–Shao, Conjecture 8.3",Discrete geometry,Counterexample on 416 vertices,Saved report,,Unpublished,Unclaimed,LS.li_shao,matching-polytopes
+CP-009,"Andrews–El Bachraoui, Open Problem 1",Partition theory,Negative coefficients for every m > 4,Verified,2026-12-29,Unpublished,Unclaimed,Andrews.open_problem_one,two-color-partitions
+PP-001,"de Jong, Esnault–Kerz and Kashiwara",Arithmetic geometry,"Finite image, strong density and geometric semisimplicity",Not formalized,,Unpublished,Unclaimed,,density-and-monodromy
+PP-002,"Campana’s arithmetic core, IV-A",Diophantine geometry,Non-density of core images from truncated Vojta,Not formalized,,Unpublished,Unclaimed,,campana-iv-a
+PP-003,Loeser’s Mellin-transform freeness conjecture,Algebraic geometry,A global basis on the comparison locus,Not formalized,,Unpublished,Unclaimed,,loeser-mellin
+PP-004,Compact Kähler orbifold groups,Complex geometry,Realization by a smooth projective surface,Not formalized,,Unpublished,Unclaimed,,orbifold-realization
+PP-005,Simpson integrality with prescribed boundary,Complex geometry,Integral lattices for isolated local systems,Not formalized,,Unpublished,Unclaimed,,simpson-integrality

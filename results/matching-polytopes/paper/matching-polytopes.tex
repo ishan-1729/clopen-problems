@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+\fancyhead[L]{\small\scshape A negative Ehrhart coefficient for a matching polytope}
+\hypersetup{pdftitle={A negative Ehrhart coefficient for a matching polytope}}
+\newcommand{\secx}[1]{\subsection{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v1\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} A negative Ehrhart coefficient for\\a matching polytope\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+Li and Shao \cite[Conjecture 8.3]{LS} ask whether all matching polytopes of finite simple graphs are Ehrhart positive. We give a counterexample. The graph is bipartite, has maximum degree three and consists of squares joined in a cycle. A transfer matrix counts lattice points. Third differences in both indices turn the determinant calculation into a short recurrence that permits exact verification of the sign.
+
+\secx{1. The graph and the lattice}
+For $m=104$ take four vertices $a_i,b_i,c_i,d_i$ at each $i\in\Z/m\Z$. Use exactly the edges
+\[
+    a_i b_i,\quad a_i c_i,\quad d_i b_i,\quad d_i c_i,\quad b_{i-1}a_i.
+\]
+The left part consists of the $a_i,d_i$ and the right part of the $b_i,c_i$. The left and right endpoints determine the edge. The graph $G$ is thus simple and bipartite, with $416$ vertices and $520$ edges.
+
+Write $P\subset\R^{E(G)}$ for the convex hull of \emph{all} matching indicators, including the empty matching. The origin and the coordinate vectors already span an affine space of dimension $520$. Put $E(t)=\#(tP\cap\Z^{E(G)})$ for $t\in\Z_{\ge0}$.
+
+\textbf{Theorem.} The linear coefficient of the Ehrhart polynomial satisfies
+\[
+                       -89<[t]E(t)<-88 .
+\]
+More precisely, every real polynomial of degree at most $520$ agreeing with the counts at $0,\dots,520$ satisfies these bounds. No real polynomial of any degree with nonnegative coefficients gives all the counts.
+
+\textbf{Capacity description.} A nonnegative vector lies in $tP$ if and only if the sum at each vertex is at most $t$. Each matching uses at most one edge at a vertex, so convex combinations and scaling by $t$ give necessity. When $t=0$ the inequalities force every entry to vanish. For $t>0$, divide by $t$ and put the edge entries in a matrix $M$ indexed by the two parts, with zeros elsewhere. Its row and column sums $r,c$ are at most one. The matrix
+\[
+ \begin{pmatrix}M & \operatorname{diag}(1-r)\\
+            \operatorname{diag}(1-c)&M^{\mathsf T}\end{pmatrix}
+\]
+is doubly stochastic. Decompose it into permutation matrices by the Birkhoff--von Neumann theorem. Any term with positive weight vanishes wherever the displayed matrix vanishes. Its upper left block specifies a matching. Restricting the convex combination to this block proves sufficiency.
+
+\newpage
+\secx{2. A trace for the full matching count}
+Give every edge its nonnegative integral weight. If $q_i$ is the weight of $b_{i-1}a_i$, put $u_i=t-q_i$. These $m$ numbers determine the remaining capacities at the two attachment vertices of each square. Given $u=u_i,v=u_{i+1}$, let $p,x,z$ be the weights at $a_ib_i,a_ic_i,d_ib_i$ respectively. The remaining edge has any integer weight from $0$ to $t-\max(x,z)$. Hence the local count is
+\[
+ K_{uv}=\sum_{p=0}^{\min(u,v)}
+       \sum_{x=0}^{u-p}\sum_{z=0}^{v-p}
+                (t+1-\max(x,z)),\qquad 0\le u,v\le t.
+\]
+Different squares are now independent. Sum the product of the local counts over all cyclic capacity lists. Matrix multiplication gives
+\[
+              E(t)=\tr(K^{104}).
+\]
+The index $i=0$ is fixed throughout. No division by the cycle length occurs.
+
+\secx{3. A band matrix of width seven}
+Set $n=t+1$ and $D=(I-S)^3$, where $S$ has ones on the first subdiagonal and zeros elsewhere. Write $B=DD^{\mathsf T}$ and $R=DKD^{\mathsf T}$. Since $\det D=1$,
+\[
+                 \det(I-yK)=\det(B-yR).
+\]
+The entries of $B$ are scalar products of rows of $D$, so $B_{ij}=0$ for $|i-j|>3$, and $B_{i,i+3}=-1$ when defined.
+
+For a matrix $T$ write $\delta T=(I-S)T(I-S)^{\mathsf T}$, with indices below zero interpreted as zero. For $W_{ij}=t+1-\max(i,j)$ and $U_{ij}=\sum_{x=0}^i\sum_{z=0}^jW_{xz}$, separating $p=0$ gives
+\[
+ K=U+SKS^{\mathsf T},\qquad \delta U=W.
+\]
+The operator $\delta$ commutes with the simultaneous shift. On the interior $\delta W_{ij}=\mathbf1_{i=j}$, on either open axis it equals $-1$, and at the origin it is $t+1$. Summing along diagonals gives
+\[
+ (\delta^2 K)_{ij}=(t+i+2)\mathbf1_{i=j}-1 .
+\]
+Taking one more difference yields the symmetric tridiagonal matrix $R$ with
+\[
+ R_{00}=t+1,\quad R_{ii}=2i+2t+3\ (i>0),\quad
+ R_{i,i+1}=-(i+t+2).
+\]
+These formulas include the boundary cases $n=1,2$.
+
+\newpage
+\secx{4. Evaluating the determinant}
+The following recurrence works over any commutative ring. Put $M=B-yR$. Extend $M$ on the right by three columns to an $n\times(n+3)$ matrix $T$, keeping $T_{i,i+3}=-1$ and $T_{ij}=0$ for $j>i+3$. For definiteness, continue the same band formulas past the right edge. Start the $(n+3)\times3$ matrix $Y$ with the three rows of $I_3$. For $0\le i<n$ set
+\[
+ Y_{i+3}=\sum_{j=\max(0,i-3)}^{i+2} T_{ij}Y_j .
+\]
+Then $TY=0$ and
+\[
+                    \det M=\det\begin{pmatrix}Y_n\\Y_{n+1}\\Y_{n+2}\end{pmatrix}.
+\]
+To prove this, append the three coordinate rows selecting the last three columns to $T$. The resulting square matrix has determinant $\det M$. Move columns $0,1,2$ to the end in that order. The sign is $(-1)^{3n}$. Add combinations of the first $n$ columns to the last three so those three columns become the original square matrix multiplied by $Y$. This is possible because the first three rows of $Y$ form the identity. The top right block is zero. The top left block is lower triangular with diagonal $-1$, so its determinant cancels the permutation sign.
+
+\secx{5. Recovering traces from a single evaluation}
+Take $b=2^{5000}$, $N=b^{105}$ and work over
+\[
+              (\Z/N\Z)[\epsilon]/(\epsilon^2).
+\]
+Use $y=b(1+\epsilon)$ and write $\det M=d+e\epsilon$. Since $b^{105}=0$ in the coefficient ring, $I-bK$ has a finite geometric inverse. Factor
+\[
+ I-b(1+\epsilon)K=(I-bK)
+       \left(I-\epsilon\sum_{j=1}^{104}b^j K^j\right).
+\]
+For any square matrix $Z$, $\det(I-\epsilon Z)=1-\epsilon\tr Z$ by the permutation expansion. As $d\equiv1\pmod b$, we obtain
+\[
+                -e/d=\sum_{j=1}^{104}b^j\tr(K^j)\pmod N .
+\]
+Each entry of $K$ is at most $(t+1)^4$. Thus $\tr(K^j)\le(t+1)^{5j}$ for $j\ge1$. For $0\le t\le520$ and $1\le j\le104$, this is at most $521^{520}<b$. There are no carries. The most significant base-$b$ digit of the least nonnegative residue is exactly $E(t)$.
+
+\newpage
+\secx{6. An integer certificate for the sign}
+Let $P_0$ be a real polynomial of degree at most $520$ with $P_0(i)=E(i)$ for $0\le i\le520$. Put
+\[
+                 Q(X)=\frac{P_0(X)-P_0(0)}{X}.
+\]
+The $520$th forward difference of $Q$ vanishes. Since $520$ is even and $Q(0)=[X]P_0$, this gives
+\[
+ -[X]P_0=\sum_{i=1}^{520}(-1)^{520-i}\binom{520}{i}
+                      \frac{E(i)-E(0)}{i}.
+\]
+The following computation uses integers throughout. Start with $c_0=d_0=1$, $s_0=0$ and run $i=1,\ldots,520$ in order:
+\begin{align*}
+ c_i&=c_{i-1}(521-i)/i, & d_i&=i\,d_{i-1},\\
+ s_i&=i\,s_{i-1}+(-1)^{520-i} c_i\,d_{i-1}\big(E(i)-E(0)\big).
+\end{align*}
+Here $c_i=\binom{520}{i}$ and $s_i/d_i$ is the partial sum through $i$. The counts of Sections 2--5 give
+\[
+                   88d_{520}<s_{520}<89d_{520}.
+\]
+This proves the asserted interval. Ehrhart's theorem identifies the lattice-counting polynomial, of degree $\dim P=520$, with $P_0$.
+
+One can refute positivity directly without invoking an existence theorem. If a polynomial with nonnegative coefficients agreed with $E(t)$ for every $t\ge0$ integral, it would have degree at most $520$ by the bound $E(t)\le(t+1)^{520}$. Indeed, any positive term of degree at least $521$ would eventually exceed that bound by itself. Its linear coefficient would therefore satisfy the negative upper bound above, a contradiction. \hfill$\square$
+
+\subsection{Formal verification}
+The accompanying Lean proof starts with the convex hull and the edge lattice. The table contains one integer per dilation. Each entry is checked by computing the two components of the determinant modulo $N$, checking the proposed inverse by multiplication, and comparing the extracted digit with the entry. The sign check uses the recursion above. The supplementary calculation expands a banded determinant by keeping track of the occupied columns, providing an independent check of the table.
+
+The theorem \texttt{LS.negative\_linear\_coefficient} bounds the linear coefficient of any interpolant of degree at most \(520\). The final declaration \texttt{LS.li\_shao} rules out every polynomial with nonnegative coefficients.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{LS} Y. Li and S. Shao, \href{https://arxiv.org/abs/2610.03122v1}{\emph{Series-parallel extensions and Ehrhart positivity}}, arXiv:2610.03122v1, 2026, Section~8.
+\end{thebibliography}
+\end{document}

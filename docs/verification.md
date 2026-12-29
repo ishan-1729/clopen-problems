@@ -2,39 +2,52 @@
 
 [Home](../README.md) · [Catalogue](../CONTENTS.md) · [Proof ledger](../LEDGER.md) · [History](../HISTORY.md)
 
-A **verified** entry has a Lean proof of its stated conclusion. The ledger counts each result once, even when its proof checks several intermediate declarations. Formal verification does not establish priority or peer review.
+## Read the ledger
 
-## Run Lean
+- **Replayed** means a full local Lean check matched the saved report on the date shown.
+- **Saved report** means that the complete proof and its axiom report are available. The date of the last full replay is undocumented.
+- **Written preprint** identifies a proposed proof without an accompanying Lean formalization. A formal result cited as an input covers only that input.
 
-Use a complete checkout on Linux with Bash, Git, GNU coreutils, diffutils and [elan](https://github.com/leanprover/elan). Run these commands from the repository root.
+A Lean check establishes the linked declaration under its stated hypotheses and axioms. The surrounding exposition, originality, priority and peer review are separate questions.
 
-| Scope | Command | Conclusion |
+## Check the files
+
+Run `bash verify.sh records` with Python 3.10 or newer, Bash and GNU coreutils. This checks file digests, the agreement of the ledger and indexes, and the listed endpoints in the saved reports. It works offline and does not start Lean.
+
+## Replay a proof
+
+From a complete Linux checkout with Git, [elan](https://github.com/leanprover/elan), Python 3.10 or newer, GNU patch, diffutils and GNU coreutils, run one of the following commands. Each project pins Lean 4.34.1 and [Mathlib](https://github.com/leanprover-community/mathlib4/commit/d13f23b723b8a846827a245b89c10fc7d3f11612). The first run downloads the toolchain and packages as needed. Replaying all eight can require considerable time and disk space.
+
+| Paper | Command | What to check |
 |---|---|---|
-| Both papers | `bash verify.sh` | Reproduce both axiom reports |
-| [CP-001](../LEDGER.md#cp-001) | `bash verify.sh symmetric` | [Amoroso.no_divergence](../results/small-galois-generators/lean/full/Divergence.lean#L25) |
-| [CP-002](../LEDGER.md#cp-002) | `bash verify.sh matrix` | [MatrixFourth.waring_number](../results/matrix-fourth-powers/lean/MatrixFourth.lean#L803) |
+| [CP-002](../LEDGER.md#cp-002) | `bash verify.sh matrix` | Sharp minimum of five fourth powers |
+| [CP-003](../LEDGER.md#cp-003) | `bash verify.sh graph-complements` | Complement sum and edge bound |
+| [CP-004](../LEDGER.md#cp-004) | `bash verify.sh hadwiger-product` | Minimum product and equality cases |
+| [CP-005](../LEDGER.md#cp-005) | `bash verify.sh mahler-asymptotics` | Parity constants and Gaussian comparison |
+| [CP-006](../LEDGER.md#cp-006) | `bash verify.sh matrix-three-cubes` | Sharp minimum over orders with discriminant prime to three |
+| [CP-007](../LEDGER.md#cp-007) | `bash verify.sh conductor-thirty` | Algebraic proof of the 36 required zeros |
+| [CP-008](../LEDGER.md#cp-008) | `bash verify.sh matching-polytopes` | Graph, lattice counts and negative coefficient |
+| [CP-009](../LEDGER.md#cp-009) | `bash verify.sh two-color-partitions` | Negative coefficients for every integer parameter greater than four |
 
-The first run needs network access for Lean 4.34.1 and the dependencies pinned in each Lake manifest. Both papers use [Mathlib at d13f23b](https://github.com/leanprover-community/mathlib4/commit/d13f23b723b8a846827a245b89c10fc7d3f11612). The [runner](../verify.sh) checks the file hashes before invoking Lean and stops if a new report differs from the recorded output.
+`bash verify.sh` runs all eight sequentially. Each replay compares Lean’s output with the corresponding recorded axiom report. The endpoint reports list `propext`, `Classical.choice` and `Quot.sound`. Use `bash verify.sh --list` to print the selectors without running Lean.
 
-## What the reports cover
+The [Hadwiger proof](../results/hadwiger-product/lean/full/) retrieves the pinned Wood source from arXiv and checks the adapted modules. Its replay script also accepts the local source archive as an argument. The [matching-polytope proof](../results/matching-polytopes/lean/full/) regenerates and checks the batch files. The [conductor-30 paper](../results/conductor-thirty/) includes a second, analytic argument outside the formal statement.
 
-### CP-001 · Integral generators
+## Rebuild a paper
 
-The [sixteen Lean modules](../results/small-galois-generators/lean/full/) construct a generator, identify its absolute logarithmic height and disprove a divergent lower bound. The [audit](../results/small-galois-generators/lean/full/Audit.lean) requests [ten axiom reports](../results/small-galois-generators/lean/full/axioms.txt).
+Each guide links the PDF and its LaTeX source. Run pdfLaTeX twice with shell escape disabled in the paper’s directory. Use a temporary output directory to preserve the distributed PDF. For example, from the repository root run
 
-### CP-002 · Fourth powers
+~~~sh
+cd preprints/loeser-mellin
+out=$(mktemp -d)
+for pass in 1 2; do
+  pdflatex -no-shell-escape -halt-on-error -output-directory="$out" paper/loeser-mellin.tex
+done
+cmp "$out/loeser-mellin.pdf" loeser-mellin.pdf
+~~~
 
-The [matrix proof](../results/matrix-fourth-powers/lean/MatrixFourth.lean) checks the obstruction, the construction and the least possible number of summands. The [three axiom reports](../results/matrix-fourth-powers/lean/axioms.txt) cover all three steps.
+Exact PDF bytes can depend on the TeX distribution and font versions.
 
-The recorded dependencies for both proofs are `propext`, `Classical.choice` and `Quot.sound`. The [symmetric-field guide](../results/small-galois-generators/) and [matrix guide](../results/matrix-fourth-powers/) give instructions for rebuilding the PDFs separately.
+## Update the indexes
 
-## Check the catalogue without running Lean
-
-- `sha256sum -c SHA256SUMS` checks file contents against the [manifest](../SHA256SUMS).
-- `python3 scripts/catalogue.py` checks that the ranked table and ledger agree with the [search index](../LEDGER.csv), the available manuscripts and the recorded theorem names. This check uses only the Python standard library.
-
-## Updating a record
-
-Keep the ID stable when the ranking changes. The row order in [LEDGER.csv](../LEDGER.csv) determines the display rank. Record a new replay date only after the proof succeeds. Public deposit and priority are separate fields.
-
-After editing the index, run `python3 scripts/catalogue.py --write` to regenerate the [homepage table](../README.md#results) and [proof ledger](../LEDGER.md). Update the subject catalogue and dated history for any change of scope. Refresh the checksums after reviewing the changed files.
+Edit [LEDGER.csv](../LEDGER.csv), then run `python3 -B scripts/catalogue.py --write`. Use `python3 -B scripts/catalogue.py` to check the generated views. The [root manifest](../SHA256SUMS) covers the tracked release files except itself and the Git ignore file.

@@ -1,0 +1,463 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+\fancyhead[L]{\small\scshape Sublinear complement sums}
+\hypersetup{pdftitle={Sublinear complement sums for the Colin de Verdière parameter}}
+\newcommand{\secx}[1]{\subsection{\texorpdfstring{\color{ink}#1}{#1}}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v1\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Sublinear complement sums for the\\Colin de Verdière parameter\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+For every $\varepsilon>0$ and every sufficiently large $L$, there is an $L$-vertex graph $G$ for which both $G$ and its complement are connected and
+\[
+                \mu(G)+\mu(\overline G)<\varepsilon L.
+\]
+In particular, there is no absolute constant $C$ such that every graph satisfies $|E(G)|\le C\mu(G)|V(G)|$. This answers the questions about a positive linear bound in McCarty \cite{M}.
+
+\secx{The matrix parameter and the argument}
+
+A real symmetric matrix $M$ on the vertices of $G$ is well signed if distinct indices satisfy $M_{ij}<0$ on edges and $M_{ij}=0$ on nonedges. There is no diagonal condition. Its Strong Arnold Property requires that the only symmetric $X$ with $MX=0$ and with zeros on the diagonal and on edges be $X=0$. The parameter $\mu(G)$ maximizes nullity among well-signed matrices with this property and exactly one negative eigenvalue, counted with multiplicity.
+
+Write $u(G)$ for the maximum nullity of any well-signed matrix with at most one negative eigenvalue. Every matrix allowed in the definition of $\mu(G)$ is also allowed for $u(G)$, so $\mu(G)\le u(G)$. We prove the displayed conclusion with $u$ in place of $\mu$.
+
+The starting point is the relation between graph constructions and large-rank well-signed matrices in \cite{O}. Vlasie \cite{V} obtains a fixed positive improvement over a half-order bound. Rangineeni \cite{R} gives counterexamples to the sharp complement and edge conjectures. Here the ratio of the sum to the order can be arbitrarily small. We use a finite rescaling argument. Positive definiteness on unions of boundedly many label classes controls the entire nullity. To impose this condition simultaneously in both colors, we first construct a coloring on a fixed set of labels. We can then use arbitrarily large, almost equal classes.
+
+\secx{A finite bound on matrix nullity}
+
+Let \(V\) be a finite set of size \(N\). Write \(M[S]\) for the principal
+submatrix of a real symmetric matrix \(M\) on a subset \(S\) of \(V\).
+Assume that \(M_{ij}\le 0\) for \(i\ne j\) and that there is a vector
+\(c\in\mathbb R^V\) such that
+\[
+   c^{\mathsf T}x=0 \quad\Longrightarrow\quad x^{\mathsf T}Mx\ge 0 .
+\]
+The latter condition is equivalent to having at most one negative
+eigenvalue, counted with multiplicity. A labelling \(p\) assigns each
+coordinate one of \(m\) labels. A label class consists of all coordinates
+with a given label.
+
+\medskip
+\noindent\textbf{Matrix theorem.}
+\emph{Let \(0<\delta<1\), choose an integer \(K>64/\delta\), and put
+\(h=2K^K\). For every \(m\) there is \(N_0\) such that the following holds
+for \(N\ge N_0\). If \(M\) is positive definite on every union of at most
+\(h\) label classes, then}
+\[
+                       \dim\ker M<\delta N .
+\]
+
+The order of the quantifiers matters. The number of labels may be
+chosen after \(h\) has been fixed. The proof allows \(N_0\) to depend
+on \(m\). We will assume \(\dim\ker M\ge\delta N\) and use this dimension
+at each of \(K\) successive stages. At every stage we combine disjoint
+sets of groups, reducing their number by at least \(\delta N/32\).
+A positive diagonal change of variables after each such operation
+allows the argument to continue on the original \(N\) coordinates.
+
+\secx{Groups and their quadratic form}
+
+A group \(A_u\) has a distinguished coordinate \(u\), called its root.
+The groups partition \(V\). Write \(R\) for the set of roots and \(r(i)\)
+for the root of the group containing \(i\). Define
+\[
+  \mathcal L_M(S,x)=\sum_{i,j\in S}(-M_{ij})(x_i-x_j)^2 .
+\]
+This is a sum over ordered pairs, with nonnegative summands. We say that
+the groups are normalized with parameters \(b,\varepsilon\) if each has
+at most \(b\) elements and, for every \(i\in A_u\),
+\begin{align}
+  \sum_{j\in A_u} M_{ij} &= \mathbf 1_{\{i=u\}}, \notag\\
+  (x_i-x_u)^2 &\le \varepsilon^2\mathcal L_M(A_u,x)
+                  \qquad (x\in\mathbb R^V).                 \tag{M1}
+\end{align}
+We use \(0<\varepsilon\le1\). Initially all groups are singletons.
+Positivity on one label class gives \(M_{ii}>0\). Applying the diagonal
+change with entries \(M_{ii}^{-1/2}\) gives (M1) for every
+\(\varepsilon>0\). In general, replacing \(M\) by \(SMS\) for a positive
+diagonal matrix \(S\) preserves the signs, nullity and local positive
+definiteness. The hyperplane condition holds with \(Sc\) in place of \(c\).
+
+On the roots put \(B_{uu}=0\) and
+\[
+ B_{uv}=\sum_{i\in A_u,\ j\in A_v}(-M_{ij})\quad (u\ne v),
+ \qquad Q(y)=y^{\mathsf T}(I-B)y .
+\]
+The matrix \(B\) is symmetric and entrywise nonnegative. By (M1),
+\[
+ (y\circ r)^{\mathsf T}M(y\circ r)=Q(y),\qquad
+ x_u=\sum_{i\in A_u}(Mx)_i+
+      \sum_{i\in A_u,\ j\notin A_u}(-M_{ij})x_j .          \tag{M2}
+\]
+The second identity follows by summing the rows and using symmetry.
+In particular, if \(Q(z)<0\), then for every \(y\) some real \(s\)
+satisfies \(Q(y+sz)\ge0\). Indeed \(c^{\mathsf T}(z\circ r)\ne0\), so
+we can choose \(s\) to place \((y+sz)\circ r\) in the given hyperplane.
+
+Suppose local positive definiteness holds for \(2b\) classes. Give
+each root the set of labels occurring in its group. There are at most
+\(2^m\) possible sets. For any two of these sets, let \(J\) contain all
+roots of either type. Their groups use at most \(2b\) labels. Applying
+(M2) to the indicator of \(J\) gives
+\(\sum_{u,v\in J} B_{uv}\le |J|\le N\). This also bounds the sum with
+the first root of the first type and the second root of the second
+type. Summing over ordered pairs of types gives
+\[
+ \sum_{u\in R} d_u\le CN,\qquad
+ d_u=\sum_{v\in R}B_{uv},\qquad C=2^{2m}.                  \tag{M3}
+\]
+
+\secx{Extracting nonnegative test vectors}
+
+Set
+\[
+        \alpha=\delta/8,\qquad D=\max\{1,8bC/\delta\}.
+\]
+We prove the following assertion for fixed \(b,m,\delta\). For any
+\(e>0\) and \(0<\kappa<1\), there is a positive input tolerance
+\(\varepsilon_0\) and a size threshold such that, whenever
+\(0<\varepsilon\le\varepsilon_0\) and \(N\) exceeds the threshold,
+there is a subset \(U\subseteq R\) with \(d_u\le D\) for \(u\in U\)
+and the following property. For any \(Z\subseteq U\) with
+\(|Z|<\alpha N\), there are \(a\in U\) and a vector \(f\) on \(R\)
+such that
+\begin{align}
+ & f\ge0,\qquad \|f\|_2\le1,\qquad f_a\ge\alpha,\qquad
+   f=0\ \text{on }(R\setminus U)\cup Z, \notag\\
+ & f_u\le (Bf)_u+e \quad(u\in U),\qquad
+   B_{uv}f_v\le f_u+\kappa\quad(u,v\in U).                 \tag{M4}
+\end{align}
+Here and below we assume the lower bound \(\dim\ker M\ge\delta N\).
+
+\medskip
+\noindent\textbf{Removal of a negative direction.}
+Put \(W=\{u\in R:d_u\le D\}\). By (M3), the groups outside \(W\)
+contain at most \(bCN/D\le\alpha N\) coordinates. Given \(L,g>0\),
+we can remove a further set \(H\subseteq W\), of size at most
+\((1+D)L^2/g\), so that every nonnegative vector \(y\) supported on
+\(U=W\setminus H\) with \(\|y\|_1\le L\) satisfies \(Q(y)\ge-g\).
+
+To see this, if the assertion already holds on \(W\), take \(H\) empty.
+Otherwise fix a nonnegative \(z\) supported on \(W\) with
+\(\|z\|_1\le L\) and \(Q(z)<-g\). Put \(v=z+Bz\) and remove those
+\(u\in W\) for which \(Lv_u>g\). Symmetry gives
+\(\sum_{u\in R}v_u\le(1+D)L\), proving the size bound. For a vector
+\(y\) as above, \(|y^{\mathsf T}(I-B)z|\le g\). If \(Q(y)<-g\), then
+for every real \(s\)
+\[
+       Q(y+sz)<-g+2|s|g-s^2g\le0 ,
+\]
+contrary to (M2).
+
+\medskip
+\noindent\textbf{Truncation and propagation.}
+Choose a positive integer \(J>8(1+D)/\kappa^2\) and set
+\[
+      \rho=\frac{\kappa}{D\,2^J},\qquad
+      L=\rho^{-1}+1,\qquad g=\kappa^2/2 .
+\]
+Use these \(L,g\) in the removal just proved. We claim that if
+\(f\ge0\) is supported on \(U\), has \(\|f\|_2\le1\), and satisfies
+\(f_u\le(Bf)_u+\rho\) on \(U\), then it satisfies the last inequality
+of (M4).
+
+For \(\lambda>0\) let \(w^{(\lambda)}_u=f_u\) when \(f_u\ge\lambda\)
+and zero otherwise. The geometric sum over
+\(\lambda=\rho\,2^j\), \(0\le j<J\), gives
+\[
+       \sum_{\lambda}\lambda\|w^{(\lambda)}\|_1
+       \le 2\sum_u f_u^2\le2 .
+\]
+Choose one such \(\lambda\) with
+\((1+D)\lambda\|w^{(\lambda)}\|_1\le\kappa^2/4\) and write
+\(w=w^{(\lambda)}\). We have \(D\lambda\le\kappa\),
+\(\|w\|_1\le 1/\rho\), and \(0\le f-w\le\lambda\) coordinatewise.
+Thus \(w_u-(Bw)_u\le(1+D)\lambda\) on \(U\), so
+\(Q(w)\le\kappa^2/4\).
+
+If \(B_{uv}f_v>f_u+\kappa\) for \(u,v\in U\), then \(f_v\ge\lambda\),
+since \(B_{uv}\le D\). Hence \(((I-B)w)_u<-\kappa\). As \(B_{uu}=0\),
+\[
+ Q(w+\kappa\mathbf e_u)
+   <\kappa^2/4-2\kappa^2+\kappa^2<-g .
+\]
+This nonnegative vector has support in \(U\) and has \(\ell^1\) norm
+at most \(L\), a contradiction.
+
+\medskip
+\noindent\textbf{A kernel vector with a large coordinate.}
+Take \(N>8b(1+D)L^2/(\delta g)\), so the groups with roots in \(H\)
+also contain at most \(\alpha N\) coordinates. Impose on \(\ker M\)
+the condition of vanishing on all groups with roots outside \(U\),
+and on the coordinates in \(Z\). These impose fewer than \(3\alpha N\)
+linear constraints. The remaining subspace has dimension greater than
+\(\delta N/4\). It has a unit vector \(x\) with \(x_i^2>\delta/4\) at
+some coordinate \(i\). Indeed, for an orthonormal basis \(v_1,\ldots,v_q\)
+of the subspace, the sum of \(\sum_j v_j(i)^2\) over \(i\) is \(q\).
+Choose \(i\) for which this inner sum exceeds \(\delta/4\) and normalize
+\(\sum_j v_j(i)v_j\).
+
+For \(u\in U\) the equation \(Mx=0\) gives
+\[
+ x_{A_u}^{\mathsf T}M[A_u]x_{A_u}
+    =\sum_{k\in A_u,\ j\notin A_u}(-M_{kj})x_kx_j\le d_u\le D .
+\]
+Expanding the squared differences and using (M1) gives
+\(\mathcal L_M(A_u,x)=2x_{A_u}^{\mathsf T}M[A_u]x_{A_u}-2x_u^2
+\le 2D\). Since \(D\ge1\), (M1) implies
+\[
+      |x_j-x_{r(j)}|\le 2D\varepsilon\quad(j\in V).
+\]
+This holds also in the groups where \(x\) vanishes. Put
+\(f_u=|x_u|\) for \(u\in R\). The second identity in (M2) implies
+\[
+      f_u\le (Bf)_u+2D^2\varepsilon \quad (u\in U).
+\]
+Choose \(\varepsilon_0=\min\{\alpha,e,\rho\}/(2D^2)\).
+At the coordinate \(i\) found above, \(|x_i|\ge x_i^2>\delta/4\),
+so \(a=r(i)\) belongs to \(U\) and \(f_a\ge\alpha\).
+The truncation argument gives the remaining bound in (M4).
+This proves the assertion, with \(U\) independent of \(Z\).
+
+\secx{Packing connected sets of small energy}
+
+Let \(G(t)>0\) be any prescribed function on \(0<t\le1\).
+We choose \(e,\kappa\) in (M4) so as to find at least \(\alpha N/4\)
+pairwise disjoint sets \(T\subseteq U\) with \(2\le |T|\le K\).
+Each will be connected by edges of weight \(B_{uv}\ge t\) for some
+\(t\in(0,1]\) depending on \(T\), and will have a root \(a\in T\) and
+a vector \(y\) supported on \(T\) with
+\[
+                        y_a=1,\qquad Q(y)\le G(t).          \tag{M5}
+\]
+
+Define \(\tau_0=1\) and, for \(1\le j\le K\), put
+\[
+ s_j=\min\left\{1,\frac{\alpha}{2(D+2)},
+       \frac{G(\tau_{j-1})\alpha^2}{(K+1)(D+2)}\right\},
+ \qquad \tau_j=\min\{\tau_{j-1},s_j^2\}.
+\]
+Write \(\tau=\tau_K\), take \(e=\tau\) and set
+\(\kappa=\alpha(\tau/2)^{2K}\). In the graph on \(U\) with edges
+\(B_{uv}\ge\tau\), the ball of radius \(2K\) about any anchor \(a\)
+from (M4) avoids \(Z\). In fact at distance \(j\le 2K\) the test
+vector is at least \(\alpha(\tau/2)^j\). At each step (M4) gives
+at least \(\tau\) times the preceding bound minus \(\kappa\),
+which proves the claim by induction.
+
+Start with no anchors. As long as their number is less than
+\(\alpha N\), take the current anchors as \(Z\) and add the anchor
+and test vector from (M4). Their balls of radius \(K\) are disjoint.
+At most \(N/K\le\alpha N/8\) can have more than \(K\) vertices,
+so at least \(\alpha N/4\) have size at most \(K\).
+Fix one such ball and its anchor \(a\).
+
+Starting with \(T=\{a\}\), when \(|T|=j\) adjoin a vertex in
+\(U\setminus T\) if it has an edge of weight at least \(\tau_j\)
+to \(T\). At size \(j\) every vertex lies within distance \(j-1\)
+of \(a\) in the graph at threshold \(\tau\), and \(T\) is connected
+at threshold \(\tau_{j-1}\). If an addition at size \(K\) were
+possible, the original ball would have at least \(K+1\) elements.
+Thus the process stops at some \(j\le K\). With \(s=s_j\) and
+\(t=\tau_{j-1}\) we have
+\[
+       B_{uv}<s^2\qquad(u\in T,\ v\in U\setminus T).
+\]
+Let \(z\) be \(f\) restricted to \(T\), extended by zero.
+For each \(u\in T\),
+\[
+ \sum_{v\in U\setminus T} B_{uv}f_v
+   \le s\sum_{v\in U\setminus T}(B_{uv}+f_v^2)
+   \le s(D+1).
+\]
+For the first inequality, use \(B_{uv}f_v\le s B_{uv}\) if \(f_v\le s\)
+and \(B_{uv}f_v\le s f_v^2\) otherwise. Since \(e\le s^2\le s\),
+\[
+           f_u-(Bz)_u\le s(D+2)\le\alpha/2 .
+\]
+A singleton would contradict \(f_a\ge\alpha\) and \(B_{aa}=0\).
+Multiplication by \(f_u\) and summation, using \(0\le f_u\le1\),
+give
+\[
+          Q(z)\le j s(D+2)\le G(t)\alpha^2 .
+\]
+Thus \(y=z/f_a\) satisfies (M5). The resulting sets in distinct
+balls are disjoint.
+
+\secx{Changing scale within a union of groups}
+
+Suppose that we want an output tolerance \(\eta\) with
+\(0<\varepsilon\le\eta\le1\). In the packing argument take
+\[
+                  G(t)=t^{2K}t\left(\frac{\eta}{3K+1}\right)^2 .
+                                                               \tag{M6}
+\]
+Assume local positive definiteness for \(Kb\) label classes.
+For one of the sets \(T\) from (M5), put \(S=\bigcup_{u\in T} A_u\).
+The principal matrix \(M[S]\) is positive definite since \(S\)
+uses at most \(Kb\) labels.
+
+There is a unique vector \(w\) supported on \(S\) such that
+\(w_a=1\) and \((Mw)_i=0\) for \(i\in S\setminus\{a\}\).
+The corresponding homogeneous problem has zero quadratic form
+and hence only the zero solution. Moreover,
+\[
+       0<\lambda=(Mw)_a=w^{\mathsf T}Mw\le Q(y)\le G(t).
+                                                               \tag{M7}
+\]
+Indeed \(w\) minimizes the quadratic form among vectors supported
+on \(S\) taking value one at \(a\). The difference from \(w\) is
+orthogonal to \(Mw\), and \(y\circ r\) is an admissible competitor
+by (M2).
+
+We need a lower bound at every coordinate of \(S\).
+For a positive definite principal matrix \(M[A]\), if a vector \(z\)
+on \(A\) satisfies \((M[A]z)_i\ge0\) wherever \(z_i<0\), then \(z\ge0\).
+To prove this, put \(v_i=\min\{z_i,0\}\). At each negative coordinate
+\((M[A]v)_i\ge (M[A]z)_i\) by the off-diagonal signs. Consequently
+\(v^{\mathsf T}M[A]v\le0\), as required.
+
+Apply this principle to \(w\) on \(S\), using (M7), to get \(w\ge0\).
+Within \(A_u\), \(u\in T\), we have \(M[A_u]w_{A_u}\ge0\) since
+the omitted terms are nonpositive. Apply the principle again, this
+time to \(w_{A_u}-w_u\mathbf 1\). Its negative coordinates are
+different from \(u\), so subtracting the constant has no effect
+on the corresponding matrix rows by (M1). We obtain
+\(w_i\ge w_u\) for \(i\in A_u\). It now follows from (M2) that
+\(w_u\ge B_{uv}w_v\) for \(u,v\in T\). Following paths from \(a\)
+at threshold \(t\) yields
+\[
+                              w_i\ge t^K\quad(i\in S).       \tag{M8}
+\]
+
+On \(S\) set \(s_i=w_i/\sqrt{\lambda}\). The new matrix
+\(M'_{ij}=s_iM_{ij}s_j\) satisfies
+\[
+       \sum_{j\in S} M'_{ij}=\frac{w_i(Mw)_i}{\lambda}
+       =\mathbf 1_{\{i=a\}}\qquad(i\in S).
+\]
+We verify the oscillation bound in (M1) for the new group \(S\).
+By (M6)--(M8),
+\[
+  1\le t \left(\frac{\eta}{3K+1}\right)^2 s_i s_j
+                   \qquad(i,j\in S).
+\]
+For arbitrary \(x\), put \(Y=\eta\sqrt{\mathcal L_{M'}(S,x)}/(3K+1)\).
+Termwise comparison gives \(\mathcal L_M(S,x)\le tY^2\).
+Since \(\varepsilon,t\le1\), the old oscillation bound gives
+\(|x_i-x_{r(i)}|\le Y\) for \(i\in S\). If \(u,v\) are joined in
+\(T\) at threshold \(t\), then there are \(i\in A_u,\ j\in A_v\)
+such that \(|x_i-x_j|\le Y\). Indeed the minimum squared difference
+over these pairs, multiplied by \(B_{uv}\ge t\), is at most
+\(\mathcal L_M(S,x)\). Thus \(|x_u-x_v|\le 3Y\). A path of length
+at most \(K\) within \(T\), followed by the bound inside one old
+group, gives
+\[
+     |x_i-x_a|\le(3K+1)Y=\eta\sqrt{\mathcal L_{M'}(S,x)}
+                      \qquad(i\in S).
+\]
+This proves (M1) at the new tolerance.
+
+The sets \(S\) are disjoint, so these changes define one positive
+diagonal matrix by taking \(s_i=1\) on the remaining coordinates.
+Each \(S\) becomes one group, rooted at \(a\). Every other group
+keeps its previous principal matrix and satisfies (M1) since
+\(\varepsilon\le\eta\). Group sizes are at most \(Kb\). Each merge
+removes at least one root since \(|T|\ge2\).
+
+\secx{Iteration and conclusion of the matrix theorem}
+
+For fixed \(m\) and \(\delta\), put \(b_i=K^i\) for \(0\le i\le K\).
+At stage \(i<K\) we require local positive definiteness for
+\(2b_i\) classes in (M3) and \(Kb_i\) classes in the merging step.
+Both requirements follow from \(h=2K^K\).
+
+Choose the tolerances backwards. Set \(\eta_K=1\).
+Given \(\eta_{i+1}\), use \(b=b_i\) to determine \(D\), then (M6)
+at tolerance \(\eta_{i+1}\) to determine the thresholds and \(e,\kappa\).
+The test vector argument gives \(\varepsilon_0>0\) and a finite
+size threshold for that stage. Put
+\(\eta_i=\min\{\varepsilon_0,\eta_{i+1}\}\).
+Choose \(N_0\) larger than all these thresholds and positive.
+
+Now proceed forwards, beginning with normalized singletons at
+tolerance \(\eta_0\). Each step preserves the hypotheses on \(M\)
+and gives normalized groups of size at most \(b_{i+1}\) with
+tolerance \(\eta_{i+1}\). If the nullity were at least \(\delta N\),
+each step would remove at least \(\alpha N/4=\delta N/32\) roots.
+After \(K\) steps their number would be at most
+\(N-K\delta N/32<0\). This contradiction proves the matrix theorem.
+\hfill\(\square\)
+
+\secx{A coloring of the labels}
+
+Fix $\delta=\min\{\varepsilon/8,1/2\}$. Choose $h$ by the matrix theorem and write $H=h+1$. Take an integer $t$ with
+\[
+        t\ge 3H+2,\qquad 2(2H+1)\le\delta t .
+\]
+There is a positive integer $k$ and a two-coloring of the pairs on $m=tk$ labels with the following property. Given $2k$ pairwise disjoint nonempty sets of at most $H$ labels each, listed as two families of $k$ sets, and a specified color, some set in the first family and some set in the second have all cross pairs of that color.
+
+Indeed, give the pairs independent fair colors. We can specify each of the $2k$ sets by a word of length $H$, repeating elements if needed. For each of the $k^2$ pairs of sets, there are at most $H^2$ cross pairs, and the cross pairs for different choices are disjoint. The probability of failure for some choice is at most
+\[
+         2m^{2Hk}(1-2^{-H^2})^{k^2}.
+\]
+This tends to zero as $k$ increases, since $(tk)^{2H}(1-2^{-H^2})^k$ tends to zero. Fix such a coloring. For convenience assign either color to each diagonal label pair as well.
+
+\secx{Deleting the exceptional classes}
+
+Place $N\ge m$ vertices cyclically into the $m$ label classes and color every edge according to the labels of its ends. Fix either color, and take a well-signed matrix $M$ of negative index at most one for that color graph. Call a set of at most $H$ labels bad if its union of classes supports a vector of negative energy $x^{\mathsf T}Mx$. Any two disjoint bad sets have an edge of our color between them. Otherwise the two vectors are orthogonal for the form and span a negative definite plane.
+
+Choose a maximal disjoint family of bad sets. It has fewer than $2k$ members by the coloring property applied to the opposite color. Its union $D$ has size at most $2kH$. Every set of at most $H$ labels outside $D$ now supports a positive semidefinite form.
+
+There are fewer than $k$ labels with at most $H$ neighbors of our color outside $D$, counting also the diagonal if it has that color. Otherwise choose $k$ such labels and exclude them, $D$ and all their external neighbors. At least $m-2kH-k-kH\ge k$ labels remain. This contradicts the coloring property on the two families of singletons. Enlarge $D$ by the labels with too few neighbors to obtain $T$, with $|T|\le(2H+1)k$.
+
+The matrix retained after removing $T$ is positive definite on every union of at most $h$ classes. Otherwise some nonzero $x$ supported there has energy zero. Replacing it by its entrywise absolute value cannot increase the energy, so we can assume $x\ge0$. A label supporting a positive coordinate has a neighbor of our color outside $D$ and outside the support labels. Take any coordinate $j$ of this neighbor. Then $(Mx)_j<0$. For small $s>0$, the vector $x+s e_j$ has negative energy, although it uses at most $h+1=H$ classes outside $D$. This contradicts positive semidefiniteness. The neighbor may lie in $T\setminus D$.
+
+\secx{The complement and edge bounds}
+
+Each class has at most $N/m+1\le 2N/m$ vertices. Thus at most $\delta N$ vertices were deleted. The retained order tends to infinity, with $m$ fixed. The matrix theorem bounds the retained nullity by $\delta N$. Restricting to a principal submatrix cannot increase rank, so the original nullity is at most $2\delta N$.
+
+Add four vertices inducing a path in the first color. They also induce a path in the second color. Join every original vertex to the first vertex of the path in the first color and to the other three in the second color. Both color graphs are connected. Each nullity bound increases by at most four, again by restriction. With $L=N+4$, the sum is at most $4\delta N+8<\varepsilon L$ for all sufficiently large $L$.
+
+Finally fix $C>0$ and take $\varepsilon=1/(4C)$. If both color graphs satisfied the proposed edge bound, the total number of edges would be strictly less than $L^2/4$, whereas it is $\binom L2$. This proves the edge assertion.\hfill$\square$
+
+\subsection{Formal verification}
+The Lean proof first establishes \texttt{CDV.strong\_complement} for the larger matrix parameter. In \texttt{CDV.mccarty} it passes to \(\mu\) for connected complementary pairs of every sufficiently large order. The theorem \texttt{CDV.edge\_failure} derives the corresponding failure of the uniform edge bound.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{M} R. McCarty, \href{https://arxiv.org/abs/1706.07451}{\emph{The extremal function and Colin de Verdière graph parameter}}, §1, arXiv:1706.07451.
+\bibitem{O} OpenAI, \href{https://doi.org/10.83295/wwtf-dtkm}{\emph{A counterexample to the Colin de Verdière chromatic conjecture}}, 2026.
+\bibitem{V} C. M. Vlasie, \href{https://zenodo.org/records/23589636}{quantitative extension of the matrix bound}, Theorem 3.1, Zenodo 23589636.
+\bibitem{R} S. S. Rangineeni, \href{https://zenodo.org/records/25059271}{\emph{Three consequences of the 2026 Colin de Verdière construction}}, Theorem 1, Zenodo 25059271.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+'Andrews.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Andrews.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Andrews.recur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Andrews.negative_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Andrews.infinitely_many_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Andrews.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Andrews.open_problem_one' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'OrderCubes.notTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderCubes.threeCubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderCubes.gadreKatre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderCubes.waring_number' depends on axioms: [propext, Classical.choice, Quot.sound]

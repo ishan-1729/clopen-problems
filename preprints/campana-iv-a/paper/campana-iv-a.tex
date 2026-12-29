@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\DeclareFontFamily{U}{scriptletters}{}
+\DeclareFontShape{U}{scriptletters}{m}{n}{<->rsfs10}{}
+\DeclareMathAlphabet{\mathscr}{U}{scriptletters}{m}{n}
+\providecommand{\passthrough}[1]{#1}
+\widowpenalty=5000
+\clubpenalty=5000
+\fancyhead[L]{\small\scshape Arithmetic non-density on the core}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={Arithmetic non-density on the core},pdfauthor={},pdfsubject={Mathematics preprint, version 2}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v2\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Arithmetic non-density on the core\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} We deduce Campana's Conjecture~9.21, \(\mathrm{IV}_A\), from the bounded-degree truncated Vojta inequality over number fields. A modification of the base controls intersections at contracted divisors. We pass to finitely generated fields by bounding degrees of specialized sections and interpolating on a fixed grid. The exceptional subset may depend on the field. All discrete valuations used to measure contact have value group \(\mathbb Z\).
+
+
+\subsection{1. The question and the result}
+
+\href{https://www.numdam.org/item/10.5802/aif.2027.pdf\#page=122}{Campana, \emph{Orbifolds, special varieties and classification theory} (2004), Conjecture 9.21, \(\mathrm{IV}_A\)}. Let \(X\) be a nonspecial complex projective manifold with core \(c_X:X\dashrightarrow C(X)\) defined over a subfield \(K\subset\mathbb C\) finitely generated over \(\mathbb Q\). For each finite extension \(K'/K\), does a proper algebraic subset of \(C(X)\) contain \(c_X(X(K'))\)?
+
+\textbf{Theorem.} Yes. More generally, let \(K\) be any finitely generated field of characteristic zero, \(X\) a smooth geometrically integral projective variety over \(K\), and \(f:X\dashrightarrow Y\) a dominant map of general type in Campana's sense with \(\dim Y>0\). Then the image of the \(K\)-rational points is Zariski nondense. This applies over every finitely generated extension separately. In particular potential density implies specialness.
+
+Here and below a rational map is evaluated where defined. One may also take all rational points on a smooth projective resolution of the map. This stronger convention is included. The proper algebraic subset may depend on the point field. In the number field case the same argument works for integral points of a smooth quasi-projective source, using the general-type condition below. No implication from specialness to potential density is asserted.
+
+For the arithmetic minimum taken over all components of a pullback, see \href{https://github.com/Dugongue/MathProofs/blob/3ea87aaa19972726d453370543b90e847a78f2d4/RationalPointsConcentrateOnArithmeticallySpecialVarieties/Proof.md}{Dugongue, \emph{Rational points concentrate on arithmetically special varieties}, Theorem~1 and Example~3}. A component contracted into codimension at least two can lower that minimum. Sections 2 and 3 address this issue with a modification of the base and a bound for truncated intersections.
+
+We use the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{bounded-degree truncated Vojta theorem, Theorem A} with the \href{https://math.mit.edu/~drew/vojta/\#TruncatedVojta}{reported Lean verification}. Section 4 gives the precise input. The argument needs neither an effective constant nor an arithmetic theorem over function fields.
+
+\textbf{The obstruction.} Campana's multiplicities are minima over components dominating a divisor. An arithmetic section can instead reduce on a component mapping into codimension two, including above a crossing. Thus it is insufficient just to apply the theorem about Campana points to an orbifold base. \href{https://www.math.brown.edu/dabramov/GOTTINGEN/claynotes.pdf\#page=38}{Abramovich, §4.5} singled out the problem of reduction into the singular locus of the boundary. We first isolate the finitely many contact vectors of weighted order less than one by blowing up intersections. To retain bigness we impose two different sets of pole bounds on the same rational differential tensors. The remaining defects occur in proper subsets of open divisors, where the log discrepancy contributes at least one to the required local bound. Over a finitely generated field we apply the number field theorem to one total space and interpolate the coordinates of sections over finite étale sheets.
+
+\subsection{2. Simultaneous pole bounds}
+
+The issue with contracted components persists even under neatness. The proof below only needs extension of globally defined tensors, as in \href{https://arxiv.org/pdf/2602.02314\#page=6}{Bartsch, Javanpeykar and Rousseau, Lemma 2.5}. A local tensor on the base need not have a regular pullback on the entire inverse of its chart.
+
+Work geometrically, allowing a finite extension to define the finitely many data and separate geometric components. It suffices to prove nondensity after extension. For a morphism \(g:V\to W\) between smooth varieties, dominant with \(W\) projective, define \(m_T\) for each prime divisor \(T\subset W\) as the least multiplicity in \(g^*T\) among components dominating \(T\), with minimum \(\infty\) for the empty set. Put \[
+                 \Delta_g=\sum_T(1-1/m_T)T,\qquad 1/\infty=0.
+\] Generic smoothness and dominance give finite support. A dominant rational map from a smooth source \(X\) is of \textbf{general type} if \(K_W+\Delta_g\) is big on every smooth projective model \(W\) of its target whenever \(g\) is made a morphism by a proper birational modification \(V\to X\) with \(V\) smooth. The condition is geometric, evaluated over \(\mathbb C\). For projective fibrations this is Campana's minimum over models. For the open case see \href{https://arxiv.org/pdf/2603.28745\#page=3}{Definitions 1.2--1.4 here}. For the nonspecial projective manifold in the question the core has precisely this property by \href{https://www.numdam.org/item/10.5802/aif.2027.pdf\#page=82}{Campana, Theorem 5.8} or \href{https://www.numdam.org/item/10.5802/aif.2027.pdf\#page=85}{Theorem 5.16}.
+
+Choose a model \(g:V\to W\) with \(V\) smooth and proper birational over \(X\) such that
+
+\begin{itemize}
+\tightlist
+\item
+  every prime of \(V\) mapping into codimension at least two in \(W\) is exceptional over a smooth model \(X_0\) proper birational over \(X\),
+\item
+  \(D=(\Delta_g)_{\rm red}=\sum_i D_i\) has simple normal crossings.
+\end{itemize}
+
+For clarity, first resolve the map on \(X_0\) and, for an open source, take a smooth compactification over the initial projective base. Apply flattening by modification of that base to the projective map, then take a smooth projective modification of the flattened base. The strict transform is still flat after this base change. Indeed the flat family after change to an integral base is the schematic closure of its generic fibre, since a function vanishing generically is torsion over the base. Choose a dense open of the base where the original map is smooth and surjective, and the modifications are isomorphisms. One may resolve the complement to simple normal crossings on the new base before resolving the total space. Resolve the flat transform, leaving it unchanged above that open, and restrict the resolution to the inverse image of \(X_0\). Every divisor there whose image on \(X_0\) is a divisor maps onto a divisor of the flat transform, by dimensions. Flatness excludes an image of codimension at least two on the base for such a divisor. The multiplicity divisor is supported on the resolved complement. This is the neat model construction of \href{https://www.numdam.org/item/10.5802/aif.2027.pdf\#page=10}{Campana, Lemma 1.3} with boundary resolution included.
+
+Write \(p=\dim W\) and \[
+          C_0=\sum_i\frac{D_i}{m_{D_i}},\qquad
+          L_0=K_W+D-C_0=K_W+\Delta_g .
+\] For sufficiently divisible \(N>0\) every section of \(NL_0\), viewed as a rational \(N\)-fold tensor of top forms on \(W\), pulls back to a regular section of \((\Omega^p_V)^{\otimes N}\). Indeed, along a prime over the generic point of \(T\) with multiplicity \(e\), the pullback of a local generator of \(K_W\) has order exactly \(e-1\). A parameter for \(T\) pulls back to a unit times the \(e\)-th power of a parameter and the other \(p-1\) differentials restrict independently to the prime by generic smoothness in characteristic zero. The pole order of the tensor on \(W\) is at most \(N(1-1/m_T)\), so the resulting order is at least \(N(e-1)-Ne(1-1/m_T)\ge0\). This also handles \(T\) outside \(D\), where \(m_T=1\). There is no pole on a prime dominating \(W\). Any other potential pole is exceptional over \(X_0\). The rational tensor on \(X_0\) therefore has no pole in codimension one and is regular by smoothness. Its pullback to \(V\) is regular as claimed.
+
+Let \(\pi:W_1\to W\) be \textbf{any} finite sequence of blowups of intersections of boundary components, always using the full reduced inverse boundary \(D_1\) on the current model. The compactness of \(X\) is unnecessary here. A blowup of a codimension-\(k\) crossing of \(k\) components has relative canonical coefficient \(k-1\), so \[
+                      K_{W_1}+D_1=\pi^*(K_W+D).
+\] Use compatible canonical divisors. Take a smooth resolution \(V_1\to V\) of the induced map \(g_1:V_1\to W_1\), and write \(m_T^{(1)}\) for its multiplicities. Put \[
+ B=\sum_{T\subset D_1} \max\left\{
+          \operatorname{ord}_T(\pi^* C_0),\ \frac{1}{m_T^{(1)}}\right\} T.       \tag{1}
+\] Then \(K_{W_1}+D_1-B\) is big. In fact every section above pulls back on \(W_1\) with the bounds of \(\pi^* C_0\) in the logarithmic canonical bundle. Its pullback to \(V_1\) is regular. Applying the exact order calculation with \(e=m_T^{(1)}\) gives the second bound in (1) whenever this multiplicity is finite. At infinite multiplicity that bound is automatic. Thus the sections satisfy both limits on their poles simultaneously. The injection of the spaces of sections preserves growth of order \(N^p\), proving bigness.
+
+Choose a small positive rational \(\eta\) with \(L_0-\eta D\) big. Put \(C=C_0+\eta D\) and \[
+ B_1=\sum_{T\subset D_1} \max\left\{
+          \operatorname{ord}_T(\pi^* C),\ \frac{1}{m_T^{(1)}}\right\} T.
+\] Thus \(B_1\ge\pi^* C\) and \(B_1\ge\sum_{T\subset D_1} T/m_T^{(1)}\). Also \[
+                         K_{W_1}+D_1-B_1\quad\text{is big}.                \tag{2}
+\] Indeed use the same proof on the subspace of sections of \(N(L_0-\eta D)\). It improves the first bound inside the maximum, keeping the second unchanged. Only the first bound is increased. The choice of \(\eta\) precedes all the crossing blowups. For projective \(X\) every multiplicity is finite, so one can equally take \(\eta=0\) in this case.
+
+\subsection{3. A single model controlling all truncated intersection counts}
+
+We now choose \(\pi\). Take a point over a discrete valuation ring whose generic value in \(W\) is outside \(D\), and write \(c_i\) for the nonnegative intersection orders with the \(D_i\). The argument concerns smooth normal crossing models of the indicated data. We will spread them out together. Write \(a_i\) for the coefficient of \(D_i\) in \(C\). Among nonzero vectors \(c\) there are only finitely many with \[
+                              \sum_i a_i c_i<1,                            \tag{3}
+\] since each \(a_i\) is positive.
+
+For all these vectors at once we may arrange that their lifts to \(W_1\) meet \textbf{only one} boundary component. Here is the algorithm. Whenever a chosen vector has at least two positive entries, blow up the intersection of the corresponding components. This is a smooth centre, possibly disconnected. In a chart indexed by a smallest positive entry \(b\), this entry becomes the order of the exceptional divisor and all the other positive entries are decreased by \(b\). Indeed the relevant coordinates are divided by the chosen coordinate. Ties give units for the other minimal entries. The sum of the entries drops strictly. If the intersection is empty the vector cannot occur. Repeat until there is only one positive entry, then process the next original vector in the list, transforming it first by the blowups already performed. A centre given by any subset of components changes a vector by this same rule on the subset if all its entries there are positive, and leaves it unchanged otherwise. Future crossing blowups cannot affect a vector already supported on one component. This proves termination and works over any residue field on the spread models. At a crossing all its components and all of their intersections can be used over the ground field after a finite extension.
+
+For this algorithm only, a disconnected exceptional divisor can be given one label, using its strict transform in subsequent steps and taking full intersections of the labelled divisors. At a point of reduction at most one component of each such smooth divisor is present. We use individual prime components again for the pole bounds and the following step.
+
+For a component \(T\) of \(D_1\) write \(T^\circ\) for the complement of the other components in \(T\). Consider every prime in \(g_1^*T\) that fails to dominate \(T\). Take the closures of their images in \(T\), retain those meeting \(T^\circ\), and let \(H\) be the union of these retained closed sets for all \(T\). It is contained in \(D_1\) and has codimension at least two in \(W_1\). Each irreducible component of \(H\) has generic point in some \(T^\circ\).
+
+Take a projective principalization \(\rho:W_2\to W_1\) of the ideal of \(H\), with boundary, isomorphic away from \(H\). Write \(D_2=(\rho^{-1}D_1)_{\rm red}\), with simple normal crossings, and \[
+ R=K_{W_2}+D_2-\rho^*(K_{W_1}+D_1),\qquad B_2=\rho^*B_1+R.
+\] Here \(R\) is effective. Moreover, every prime of \(\rho^{-1}H\) meeting the inverse image of any \(T^\circ\) has coefficient at least one in \(R\). Indeed a logarithmic top form on the smooth normal crossings pair pulls back with at most simple poles on the new boundary, by writing logarithmic differentials of products of powers times units in local coordinates. This proves effectivity. At a prime in question there is just one boundary component at the generic point of its image. The residue of the pulled-back local logarithmic generator there is the multiplicity times the pullback of a regular top form on that component. This pullback is zero since the image is in a proper closed subset of the component. Thus even the simple pole disappears. The support of \(\rho^{-1}H\) is a union of divisors by principalization.
+
+Consequently \[
+              K_{W_2}+D_2-B_2=\rho^*(K_{W_1}+D_1-B_1)
+                   \quad\text{is big}.                                  \tag{4}
+\] We claim that the following numerical implication holds for a valuation-ring point \(y\) of \(W_2\), with generic value off \(D_2\), whenever its image \(y_1\) in \(W_1\) is the image of a valuation-ring point \(x_1\) of \(V_1\): \[
+                   y\bmod v\in D_2\quad\Longrightarrow\quad
+                   \operatorname{ord}_v y^*B_2\ge1 .                    \tag{5}
+\] If the corresponding vector on \(W\) already has \(\sum a_i c_i\ge1\), this is immediate by \(B_2\ge\rho^*\pi^* C\). Otherwise it is a nonzero vector in (3), so \(y_1\) reduces in some \(T^\circ\). If it reduces in \(H\) then the extra unit from \(R\) proves (5). If it reduces outside \(H\), every component of \(g_1^*T\) through the reduction of \(x_1\) dominates \(T\) in the original diagram. There must be at least one such component. Each contributes at least \(m_T^{(1)}\) times an integral positive order to the pullback of \(T\). This follows from the Cartier divisor decomposition on the smooth source. In particular \(m_T^{(1)}\) is finite and \(\operatorname{ord}_v y_1^*T\ge m_T^{(1)}\). The second bound inside the maximum defining \(B_1\) proves (5).
+
+Only a finite diagram was used. All maps, divisors, their multiplicities in Cartier pullbacks, centre and support containments, smoothness and crossing conditions, and the designated isomorphism opens spread over a nonempty open of a finite type integral base in characteristic zero, and then outside finitely many primes of a number field model of those data. For example a component of \(g_1^*T\) with image contained in \(H\) or in the other boundary components still has that containment after spreading, since these are closed conditions imposed on the entire component and one can shrink the parameter base. Smoothness makes the individual horizontal prime divisors Cartier after shrinking. The principalized ideal has the same divisor expression there. One can keep all emptiness conditions by constructibility. Thus (5) holds for valuation-ring points over the resulting good base, including in mixed characteristic. We do not need a statement about the multiplicity computed anew on a special fibre.
+
+\subsection{4. Number fields}
+
+Write \(k\) for a number field. The arithmetic input is \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/TruncatedVojta.lean\#L281-L292}{the bounded-degree truncated height inequality}. For a smooth integral projective variety \(Z/k\), reduced simple normal crossings divisor \(D_Z\), very ample divisor \(A\), fixed model outside a finite set \(S\), degree bound \(d\) and \(\epsilon>0\), there are a proper closed subset and a constant such that outside this subset \[
+    h_{K_Z+D_Z}(P)\le N^{(1)}_S(D_Z,P)+\epsilon h_A(P)+d(F)+O(1),
+    \qquad d(F)=\frac{\log|\mathrm{disc}(F)|}{[F:\mathbb Q]} .             \tag{6}
+\] Here \(F=k(P)\) with \([F:k]\le d\), heights are absolute logarithmic, and the count is the sum of \(\log \#\kappa(v)/[F:\mathbb Q]\) over finite places of \(F\) outside \(S\) at which \(P\) reduces on the boundary, \textbf{once per place}.
+
+We recall the height facts used in applying this inequality. For an effective rational divisor \(B\) its sum of local orders at good finite places, with the same normalization, is at most \(h_B(P)+O(1)\) off the support. Indeed use the canonical section of a multiple, the model metric at good places and local norms bounded from above on the remaining compact projective analytic spaces. The constants can be taken uniform for bounded-degree points, or one may use a presentation by projective heights. The same lower bound \(h_B\ge -O(1)\) and additivity show that a big rational divisor \(L\) satisfies \(h_L\ge b h_A-O(1)\) off a proper closed subset for some \(b>0\). Take a positive multiple equal up to linear equivalence to \(A\) plus an effective divisor. We use functoriality of these heights up to bounded functions throughout.
+
+Over \(k\) apply (6) to \(W_2,D_2\) for the rational images under study. Restrict to the dense open on which the base modifications are isomorphisms and all boundaries are avoided. For a projective source the required lift \(x_1\) in (5) exists over every good valuation ring by properness. Indeed a rational point of the original smooth \(X\) lifts through a proper birational modification. One can take a smooth formal arc over its residue field through that point with generic point in the isomorphism open and use the valuative criterion. In smooth local coordinates a line with direction avoiding the lowest nonzero homogeneous term of a local equation of the complement works, since the field is infinite. Its lifted value gives the prescribed base point whenever the original map is defined, by separatedness. For the integral version it is enough to use points of a fixed finite type model of the open \(X\) over \(\mathcal O_{k,S}\). The proper map \(V_1\to X\) spreads as a proper map after enlarging \(S\). A lift at the generic point therefore extends at every remaining good place.
+
+Thus \(N^{(1)}_S(D_2,y)\le h_{B_2}(y)+O(1)\) by (5). From (4) and (6), choosing \(\epsilon<b\) in the height comparison, the heights of these rational images are bounded off a proper subset. Northcott's theorem gives finitely many there. The base has positive dimension, so adding those points to the exceptional set still gives a proper closed set. Returning through a birational map preserves nondensity on the common isomorphism open. This proves the theorem in transcendence degree zero.
+
+\subsection{5. The bound for a spread over a number field}
+
+Now \(X\) is projective and \(K\) is finitely generated of transcendence degree \(r>0\). We use (6) only over a number field, by varying the specialization point and tracking its height.
+
+Take \(k\) to be the relative algebraic closure of \(\mathbb Q\) in \(K\), a number field by finite generation. Choose a transcendence basis \(\mathbf t=(t_1,\ldots,t_r)\) and a primitive element \(u\) with \[
+              K=k(\mathbf t)[u],\qquad [K:k(\mathbf t)]=d .
+\] After inverting a nonzero polynomial in \(\mathbf t\), the monic minimal polynomial \(P(\mathbf t,U)\) of \(u\) defines a finite étale cover \(S\to T\) of degree \(d\) over an affine open \(T\subset\mathbb A^r_k\), with \(S\) smooth and integral. Spread the diagram of §§2--3 over \(S\), shrinking \(T\) further as necessary. This is possible since the image of any proper closed subset of \(S\) is closed of smaller dimension under a finite map. In particular \(V_1\) spreads to a projective family \(\mathcal V_1\to S\). Let \(\mathcal W\to S\) be the smooth projective spread of \(W_2\).
+
+Take a smooth projective compactification \(Z\) of \(\mathcal W\) over \(\mathbb P^r_k\), with projection \(q\), resolving the closure of the horizontal divisor \(D_2\) to a reduced simple normal crossings divisor \(D_Z\). We can arrange that \(q^{-1}(T)=\mathcal W\), unchanged on this open. Indeed \(\mathcal W\) is projective over \(T\) and its boundary divisor there is already simple normal crossings. Put \(B_Z\) equal to the closure of \(B_2\) with its rational coefficients. Its support is contained in \(D_Z\). Fix a very ample divisor \(A\) embedding \(Z\) in \(\mathbb P^l_k\), and let \(H_0\) be a hyperplane of \(\mathbb P^r\).
+
+For some integer \(M\) the divisor \[
+                 K_Z+D_Z-B_Z+M q^*H_0
+\] is big. Its restriction to the generic fibre over \(k(\mathbf t)\) is big by (4). In fact this fibre is \(W_2\) viewed over the smaller field via the finite separable extension \(K/k(\mathbf t)\), and the absolute canonical divisor restricts up to linear equivalence to the fibre's canonical class. To see bigness on \(Z\), some divisible multiple of \(K_Z+D_Z-B_Z\) minus \(A\) has a section on the generic fibre. This section as a rational section over \(Z\) has poles only along finitely many vertical divisors. Cancel them by pulling back a large multiple of a hypersurface containing their images. Enlarging \(M\) gives the claim.
+
+We show there is a proper closed subset \(E\subset Z\) and a constant \(C_*\) such that for every \(t\in T(k)\), every closed point \(s\) of \(S\) over \(t\) with any chosen embedding of its residue field into \(\bar k\), and every \(y\) over \(s\) in \(\mathcal W\setminus E\) whose projection \(y_1\) lifts to a \(\kappa(s)\)-point of the corresponding fibre of \(\mathcal V_1\), one has \[
+                          h_A(y)\le C_*(1+h(t)) .                          \tag{7}
+\] We require \(y\) itself to be defined over \(\kappa(s)\). Here \(h(t)\) is the projective height of \((1:t_1:\ldots:t_r)\). The point field of \(y\) over \(k\) is then \(F=\kappa(s)\) since \(y\) maps to \(s\). In particular \([F:k]\le d\).
+
+Choose a homogeneous polynomial \(Q\) such that \(T\) is the open \(Q\ne0\) in projective space, shrinking to a principal open if needed. Enlarge a fixed finite set of primes of \(k\) so that all the spread data of §3 are valid over this open of the model. At a remaining prime of \(F\) where \(t\) reduces in the open, the point \(s\) extends over the valuation ring by finiteness. The point of \(\mathcal V_1\) extends by properness over \(S\), and its projection still agrees with that of \(y\). Thus (5) applies. At the other primes in the truncated count the reduction of \(t\) lies on \(Q=0\), whose ordinary counting function is at most \((\deg Q)h(t)+O(1)\). Consequently \[
+              N^{(1)}(D_Z,y)\le h_{B_Z}(y)+(\deg Q)h(t)+O(1).             \tag{8}
+\]
+
+Also \(d(F)\le C(1+h(t))\). Indeed the primitive coordinate \(\alpha\) of \(s\) is a root of \(P(t,U)\), so \(h(\alpha)\le C'(1+h(t))\) by the local root bound for a monic polynomial and the fixed rational expressions for its coefficients. The absolute degree of \(\alpha\) is bounded. For details let \(a\) be the positive leading coefficient of its primitive integral minimal polynomial over \(\mathbb Q\). The usual height formula gives \(\log a\le[\mathbb Q(\alpha):\mathbb Q]h(\alpha)\). Then \(a\alpha\) is integral. Multiplying the powers \(1,a\alpha,\ldots,(a\alpha)^{[F:k]-1}\) by the members of a fixed integral basis of \(k\) gives a full lattice of algebraic integers in \(F=k(\alpha)\). Its discriminant is divisible by the field discriminant. All entries in the embedding matrix of this lattice have absolute values at most \(\exp(C''(1+h(\alpha)))\), by the degree bound. Taking its squared determinant gives the asserted estimate.
+
+Apply (6) with degree bound \(d\) to \(Z,D_Z,A\). Since \[
+       h_{K_Z+D_Z-B_Z}(y)+ M h(t)\ge b h_A(y)-O(1)
+\] outside a proper closed subset, (8), the discriminant estimate and \(\epsilon<b\) prove (7). Enlarge \(E\) to include all exclusions and the complement of any needed dense isomorphism opens. It remains proper. The bound, the spread and \(E\) are independent of the rational point of \(X\) that might produce \(y\).
+
+\subsection{6. Recovering the sections}
+
+A point of \(X(K)\) with defined base value in the common isomorphism open gives a point of \(W_2(K)\) and a lift in \(V_1(K)\) by the arc argument of §4. The former gives a rational section \(\sigma:S\dashrightarrow\mathcal W\). Discard base values whose generic sections lie in \(E\). This discards at most a proper closed subset of the generic fibre, since \(E\) misses the generic point of \(Z\). Work in one fixed nonempty affine chart \(Y_0\ne0\) of the projective embedding, discarding also its complement.
+
+\textbf{Specialization when the lift is indeterminate.} Whenever \(\sigma\) is regular at \(s\), the projected value \(y_1\) has a lift to \(\mathcal V_1\) over \(\kappa(s)\), even if the rational section of \(\mathcal V_1\) is undefined there. Indeed choose a formal arc in the smooth \(S\) through \(s\) over \(\kappa(s)\) with generic point in the domain of the lift and the equality of projections. As in §4 such an arc exists by smoothness in characteristic zero over an infinite field. Properness of \(\mathcal V_1\to S\) extends the lift along this arc, and separatedness identifies its projected value. This use of properness is why the argument for finitely generated fields assumes a projective source.
+
+Write the affine coordinates of the generic section in the primitive basis: \[
+             b_i=\frac{Y_i}{Y_0}(\sigma)
+                 =\sum_{j=0}^{d-1} b_{ij}(\mathbf t) u^j,\qquad
+             b_{ij}\in k(\mathbf t),\quad 1\le i\le l .                   \tag{9}
+\] For each \(\sigma\) there is a dense open of \(T\) over which all coefficients are defined and the section is regular, outside \(E\) and in the chart on \textbf{every} sheet. This follows by finiteness of \(S\to T\). At any \(k\)-rational \(t\) in this open, all \(d\) roots of \(P(t,U)\) are distinct and of height \(O(1+h(t))\). The values of \(b_i\) on them have the same height bound by (7) and specialization. Interpolation of the polynomials of degree less than \(d\) gives \[
+                     h(b_{ij}(t))\le C_1(1+h(t)).                         \tag{10}
+\] Indeed use Lagrange interpolation, with fixed numbers of additions, multiplications and inversions of nonzero differences. Standard absolute height inequalities give a constant \(C_1\) independent of \(\sigma\) and of the choice of the open.
+
+It follows that each \(b_{ij}\) is a quotient of polynomials of total degree at most a common integer \(L\). To prove this write a reduced quotient, homogenizing both terms to their maximum degree \(e\). A general projective line over \(k\) misses the common zero locus of codimension at least two, and can be chosen to meet the good open. When \(r=1\) take the line itself. The restricted morphism to \(\mathbb P^1\) has degree \(e\). On its \(k\)-points the height of the value is \(e\) times the line height up to a bounded function, and the ambient projective height differs from the line height by a bounded function. The constants here may depend on the section and line. Take points of arbitrarily large height outside the finitely many exclusions on that line. Equation (10) gives \(e\le C_1\). This also covers constant functions with \(e=0\).
+
+We finish with a finite grid. For each section there is a nonzero polynomial \(J_\sigma\) on \(\mathbb A^r\) of bounded degree, uniformly in all sections under consideration, such that \(J_\sigma(t)\ne0\) ensures all the good conditions for (10). To construct it include the fixed complement of \(T\) and the product of denominators in (9). Where these are nonzero the expressions give a regular section on the entire inverse image in \(S\). Indeed the equations of the projective target and of the projection hold generically and hence throughout this open by separatedness. Take \(E\) defined over \(k\), replacing it by the finite union of its conjugates if necessary. Next choose among a fixed finite list of equations of \(E\) one which is nonzero on the generic section. Evaluate it using \((1:b_1:\cdots:b_l)\) and take the norm from \(K\) to \(k(\mathbf t)\). This norm is nonzero. Include its numerator and denominator in \(J_\sigma\). Their degrees are uniformly bounded, since the norm is a determinant in the fixed primitive basis with multiplication given by the fixed polynomial \(P\). This determinant commutes with specialization. At a point of the finite étale locus the geometric fibre algebra is a product of fields, so the determinant is the product of the values on all sheets. Nonvanishing thus excludes \(E\) on every sheet. No condition on the domain of the rational lift to \(\mathcal V_1\) is necessary, by the specialization argument above.
+
+Let \(J\) be a bound for these degrees. Take a product grid \(G\subset k^r\) with more than \(2J+2L\) choices in each coordinate. Record for each section the grid points with \(J_\sigma=0\), and at each other point the values of all its coefficients \(b_{ij}\). There are only finitely many possible records by (10) and Northcott in the fixed number field \(k\). Two identical records force the same section. Indeed each cross-multiplied difference of coefficients has degree at most \(2L\). Its product with the two polynomials \(J_\sigma\) for the sections vanishes on the entire grid. This product has degree at most \(2L+2J\), so is identically zero by successive univariate interpolation. The coefficient difference vanishes identically. Thus (9) determines the same generic base value.
+
+Only finitely many image points remain outside the proper discarded subsets. Adding them preserves properness since the target has positive dimension. Nondensity is preserved on returning to the original birational model and descends from a finite extension, for instance by taking the finite union of Galois conjugates of an exceptional set. This proves the theorem and the stated conjecture. \(\square\)
+
+\end{document}

@@ -2,17 +2,12 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md) · [Proof ledger](LEDGER.md) · [Verification](docs/verification.md)
 
-Dates track changes to this collection. Public deposits are recorded separately in the proof ledger.
+## 29 December 2026 · Expanded collection
 
-## 29 December 2026 · Catalogue and proof ledger
+Added seven papers with Lean proofs, [CP-003 through CP-009](LEDGER.md#papers-with-lean-proofs), and five [written preprints](LEDGER.md#written-preprints), PP-001 through PP-005. The ledger distinguishes dated proof replays, saved axiom reports and proposed written proofs.
 
-Added a [searchable index](LEDGER.csv) and permanent result identifiers. Each record links the manuscript to its formal conclusion, replay instructions and axiom report. The ranking can change without changing an identifier.
+**CP-001 is retired.** Silas Hokanson’s [public manuscript on bounded-height generators](https://github.com/shok-ing/maths-2026/blob/c0dc6d1b5041cdf389f30a30d717c6539bab9df8/papers/bounded-height-generators/source/body.tex) already disproves Amoroso’s height-divergence conjecture. The earlier catalogue entry has been removed. Its identifier remains reserved. The formalization in the initial revision carries no priority claim.
 
-## 29 December 2026 · First two manuscripts
+## 29 December 2026 · Initial collection
 
-The [initial collection](CONTENTS.md) includes two preprints and their Lean proofs.
-
-- [CP-001 · Amoroso’s conjecture](results/small-galois-generators/) gives integral generators of bounded height in symmetric Galois extensions of arbitrarily large degree.
-- [CP-002 · Fourth powers](results/matrix-fourth-powers/) proves that five summands suffice for every two-by-two integer matrix and that four can fail.
-
-Both Lean replays matched the recorded axiom reports. Both PDFs rebuilt byte for byte from the accompanying LaTeX.
+The initial revision contained the bounded-height construction and [CP-002, the fourth Waring number of integral two-by-two matrices](results/matrix-fourth-powers/). Both Lean replays matched the recorded axiom reports. The dates here track changes to the collection. The ledger records public deposits separately.

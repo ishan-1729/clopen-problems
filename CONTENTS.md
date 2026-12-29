@@ -1,40 +1,135 @@
-# Catalogue of results
+# Catalogue
 
-[Home](README.md) · [Search index](LEDGER.csv) · [Proof ledger](LEDGER.md) · [Verification](docs/verification.md) · [History](HISTORY.md)
+[Home](README.md) · [Proof ledger](LEDGER.md) · [Search the CSV](LEDGER.csv) · [Verification](docs/verification.md) · [History](HISTORY.md)
 
-| Field | Problem | Answer |
+The written preprints present proposed arguments. The formal papers link to precise Lean statements in the [ledger](LEDGER.md).
+
+## Written preprints
+
+### PP-001
+
+**Arithmetic density and Kashiwara’s conjectures in positive characteristic** · Arithmetic geometry · v1
+
+This paper gives three linked arguments over fields of positive characteristic. The coefficient prime $\ell$ differs from the base characteristic. The paper includes the finite-image argument needed when $\ell=2$.
+
+| Start | Question | Proposed result |
 |---|---|---|
-| [Algebraic number theory](#algebraic-number-theory) | Amoroso’s height-divergence conjecture | Counterexample |
-| [Additive number theory](#additive-number-theory) | Fourth powers of integer matrices | Exact minimum of five |
+| [Chapter I · p. 2](preprints/density-and-monodromy/density-and-monodromy.pdf#page=2) | [de Jong, Conjecture 2.3](https://www.math.columbia.edu/~dejong/papers/ARITHFUN.dvi) | Finite geometric image for arithmetic representations with Laurent series coefficients. |
+| [Chapter II · p. 17](preprints/density-and-monodromy/density-and-monodromy.pdf#page=17) | [Esnault–Kerz, Conjecture 3.3](https://epiga.episciences.org/9177/pdf#page=4) | With fixed semisimple residual class, periodic points are dense in every closed subset stable under a positive Frobenius power preserving that class. |
+| [Chapter III · p. 26](preprints/density-and-monodromy/density-and-monodromy.pdf#page=26) | [Geometric Kashiwara assertions in Drinfeld, §1.7](https://arxiv.org/pdf/math/0108050#page=3) | Proper decomposition, relative hard Lefschetz for projective maps, and semisimplicity of the centered monodromy grades for nearby and vanishing cycles. |
 
-## Algebraic number theory
+Chapter I uses a compact Fourier calculation. [Rogerhu12, Volume III, Theorem 82.2](https://github.com/Rogerhu12/Langlands/blob/7e29f9088bc712c148a2b9c7c6b8619a7ac14b37/function-field-langlands/source/Arthur-III/82-modular-finiteness.tex#L82) proposes a separate proof of the projective curve input. Chapter II uses the argument in Chapter I. Chapter III then applies density to the specialization of perverse sheaves.
 
-### CP-001 · Amoroso’s height-divergence conjecture
+The assertions of Chapter III concern the geometric setting over a separably closed field of positive characteristic. Compatibility under proper maps of families requires a proper map of total spaces.
 
-**Question.** Must the absolute logarithmic Weil height of a generator of a Galois extension of $\mathbb{Q}$ with group $S_n$ tend to infinity with the degree $n!$? See [Amoroso, Conjecture 1.3](https://doi.org/10.1142/S1793042118500963) and [Jenvrin, Conjecture 1.2](https://arxiv.org/pdf/2403.00500#page=3).
+[PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) · [LaTeX](preprints/density-and-monodromy/paper/density-and-monodromy.tex) · [Guide](preprints/density-and-monodromy/) · [Ledger](LEDGER.md#pp-001)
 
-**Answer.** No. For every prime $n \ge 17$, the splitting field $K$ of $X^n-X-1$ over $\mathbb{Q}$ has Galois group $S_n$ and an algebraic integer $\alpha$ satisfying
+### PP-002
 
-$$
-\mathbb{Q}(\alpha)=K, \qquad h(\alpha)\le 500.
-$$
+**Arithmetic non-density on the core** · Diophantine geometry · v2
 
-The key point is that one element of bounded height generates the **entire splitting field**. Reduction at a prime above 2 distinguishes four monomials in the roots. Averaging over permutations bounds the height of their weighted sum.
+For a nonspecial complex projective manifold with core defined over a field finitely generated over $\mathbb Q$, [Campana, Conjecture 9.21, IV-A](https://www.numdam.org/item/10.5802/aif.2027.pdf#page=122) asks whether the images of the rational points over each finite extension lie in a proper algebraic subset of the core.
 
-*Integral generators of bounded height in symmetric Galois extensions* · v1 · 29 December 2026
+The paper deduces this from the [bounded-degree truncated Vojta inequality, Theorem A](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L223-L278). The exceptional subset may depend on the field extension. The [formal verification report](https://math.mit.edu/~drew/vojta/#TruncatedVojta) concerns the Vojta input only.
 
-[Paper](results/small-galois-generators/small-galois-generators.pdf) · [LaTeX](results/small-galois-generators/paper/small-galois-generators.tex) · [Proof guide](results/small-galois-generators/) · [Lean](results/small-galois-generators/lean/full/Divergence.lean) · [Ledger](LEDGER.md#cp-001)
+[Campana, Remark 12.22(2)](https://arxiv.org/pdf/0705.0737v8#page=146) already relates orbifold Bombieri–Lang to finiteness of core images on an open set. The argument here modifies the base to control contact at contracted divisors and uses bounded-degree specialization and interpolation to pass to finitely generated fields.
 
-## Additive number theory
+[PDF](preprints/campana-iv-a/campana-iv-a.pdf) · [LaTeX](preprints/campana-iv-a/paper/campana-iv-a.tex) · [Guide](preprints/campana-iv-a/) · [Ledger](LEDGER.md#pp-002)
 
-### CP-002 · Fourth Waring number of two-by-two integer matrices
+### PP-003
 
-**Question.** What is the smallest $s$ for which every $A \in M_2(\mathbb{Z})$ can be written as $A=X_1^4+\cdots+X_s^4$ with each $X_i \in M_2(\mathbb{Z})$? Powers use ordinary matrix multiplication.
+**Freeness of Mellin transforms on the full comparison locus** · Algebraic geometry · v2
 
-**Answer.** Exactly five. A construction using matrices with a common characteristic polynomial gives the upper bound. Congruences on traces and entries rule out a four-term representation of $\operatorname{diag}(1,5)$. Zero matrices would pad any shorter representation to four terms.
+Loeser’s 1996 question concerns a perverse sheaf on a torus over an algebraically closed field with the coefficient prime invertible in the field. The paper constructs a global basis on the locus where the compact and ordinary Mellin transforms agree. For a constructible complex the argument works on the individual cohomology modules.
 
-[Gadre and Katre, §7](https://arxiv.org/pdf/math/0702445#page=6) give background on representability by fourth powers over orders. This paper determines the optimal uniform number of summands over the integers in size two.
+[Gabber and Loeser, Theorem 3.4.3](https://webusers.imj-prg.fr/~francois.loeser/gabber_loeser.pdf) establish local freeness. [Ji, Lemma 2.13](https://arxiv.org/pdf/2408.08482#page=9) gives the mixed extension with field coefficients. The proposed argument performs the extension on the universal integral twist, chooses a basis over a local coefficient ring and restricts it to the entire comparison open.
 
-*Five fourth powers of integral matrices in size two* · v1 · 29 December 2026
+[PDF](preprints/loeser-mellin/loeser-mellin.pdf) · [LaTeX](preprints/loeser-mellin/paper/loeser-mellin.tex) · [Guide](preprints/loeser-mellin/) · [Ledger](LEDGER.md#pp-003)
 
-[Paper](results/matrix-fourth-powers/matrix-fourth-powers.pdf) · [LaTeX](results/matrix-fourth-powers/paper/matrix-fourth-powers.tex) · [Proof guide](results/matrix-fourth-powers/) · [Lean](results/matrix-fourth-powers/lean/MatrixFourth.lean) · [Ledger](LEDGER.md#cp-002)
+### PP-004
+
+**Projective realization of compact Kähler orbifold groups** · Complex geometry · v3
+
+The proposed construction realizes the fundamental group of every connected compact complex Kähler orbifold as the fundamental group of a smooth connected complex projective surface. It permits arbitrary finite isotropy. It makes no assertion that the orbifold admits a finite manifold cover.
+
+The construction uses the core, a finite gerbe and meridian relations. Its inputs include [Liu, Theorem 1.2](https://jihaoliu.org/pdf/2610.0006.pdf#page=4) on abelianity for special orbifolds and [Jiang and Li, Theorem A](https://arxiv.org/pdf/2611.39577v2) on relative projective realization.
+
+[PDF](preprints/orbifold-realization/orbifold-realization.pdf) · [LaTeX](preprints/orbifold-realization/paper/orbifold-realization.tex) · [Guide](preprints/orbifold-realization/) · [Ledger](LEDGER.md#pp-004)
+
+### PP-005
+
+**Integrality of isolated local systems with fixed boundary classes** · Complex geometry · v3
+
+Let $X$ be smooth, connected and quasi-projective over $\mathbb C$, with a smooth projective compactification whose boundary has simple normal crossings. The paper treats an irreducible complex local system with fixed torsion determinant and fixed quasi-unipotent conjugacy classes around the boundary.
+
+The proposed conclusion is a lattice over the ring of integers of a number field when the class is isolated with these data fixed. The argument uses ordinary isolation. It builds finite approximations to transport on local ramified covers, using the local proofs in [Litt, §§3–5](https://hexagonmath.org/pdf/2612.01289v1). Litt treats the compact case.
+
+[PDF](preprints/simpson-integrality/simpson-integrality.pdf) · [LaTeX](preprints/simpson-integrality/paper/simpson-integrality.tex) · [Guide](preprints/simpson-integrality/) · [Ledger](LEDGER.md#pp-005)
+
+## Papers with Lean proofs
+
+<a name="additive-number-theory"></a>
+
+### CP-002
+
+**Five fourth powers of integral matrices in size two** · Additive number theory · v1
+
+How many fourth powers suffice for every $2\times2$ integer matrix? Five suffice by the common-characteristic-polynomial construction. Trace and entry congruences show that $\operatorname{diag}(1,5)$ cannot be a sum of four. See [Gadre and Katre, §7](https://arxiv.org/pdf/math/0702445#page=6) for representability over orders.
+
+[PDF](results/matrix-fourth-powers/matrix-fourth-powers.pdf) · [LaTeX](results/matrix-fourth-powers/paper/matrix-fourth-powers.tex) · [Guide](results/matrix-fourth-powers/) · [Ledger](LEDGER.md#cp-002)
+
+### CP-003
+
+**Sublinear complement sums for the Colin de Verdière parameter** · Spectral graph theory · v1
+
+[McCarty](https://arxiv.org/abs/1706.07451) asks about linear bounds for the Colin de Verdière parameter. For every $\varepsilon>0$ and all sufficiently large $n$, a connected graph $G$ of order $n$ has connected complement and $\mu(G)+\mu(\overline G)<\varepsilon n$. There is also no universal $C>0$ giving the edge bound $|E(G)|\le C\mu(G)n$.
+
+[PDF](results/graph-complements/graph-complements.pdf) · [LaTeX](results/graph-complements/paper/graph-complements.tex) · [Guide](results/graph-complements/) · [Ledger](LEDGER.md#cp-003)
+
+### CP-004
+
+**The minimum product of Hadwiger numbers** · Graph minors · v1
+
+For every $n\ge1$ and $r\ge2$, the minimum product of Hadwiger numbers over $r$-part decompositions of the edges of $K_n$ is $n$. Empty parts are allowed. The lower bound even applies to overlapping covers. This answers [Hogben, Lin and Young, Conjecture 1.7](https://arxiv.org/pdf/1604.08817#page=4).
+
+[PDF](results/hadwiger-product/hadwiger-product.pdf) · [LaTeX](results/hadwiger-product/paper/hadwiger-product.tex) · [Guide](results/hadwiger-product/) · [Ledger](LEDGER.md#cp-004)
+
+### CP-005
+
+**Mahler asymptotics for all conductors** · Number theory · v1
+
+For the Mahler measure of the cyclovariety at conductor $k$, subtract $\frac12\log k$. The remainder tends to $-\gamma/2$ for odd $k$ and $-(\gamma+\log 2)/2$ for even $k$, with $\gamma$ Euler’s constant. This is the first-order expansion in [Cornelissen, Hokken and Ringeling, §10(vi)](https://arxiv.org/abs/2507.09303v3). The weaker logarithmic comparison is due to Vaseghi.
+
+[PDF](results/mahler-asymptotics/mahler-asymptotics.pdf) · [LaTeX](results/mahler-asymptotics/paper/mahler-asymptotics.tex) · [Guide](results/mahler-asymptotics/) · [Ledger](LEDGER.md#cp-005)
+
+### CP-006
+
+**Three cubes over number-field orders** · Additive number theory · v1
+
+For every number-field order $R$ with discriminant prime to three, every element of $M_2(R)$ is a sum of three cubes. Two cubes cannot represent $\operatorname{diag}(3,0)$. The result answers [Gadre and Katre, Remark 5.6](https://arxiv.org/pdf/math/0702445#page=5).
+
+[PDF](results/matrix-three-cubes/matrix-three-cubes.pdf) · [LaTeX](results/matrix-three-cubes/paper/matrix-three-cubes.tex) · [Guide](results/matrix-three-cubes/) · [Ledger](LEDGER.md#cp-006)
+
+### CP-007
+
+**Nonreal singularities of the conductor-thirty period** · Differential equations · v1
+
+Can a scalar period at even conductor have a differential annihilator with only real singularities? At conductor 30 every annihilator of actual order $r$ has 36 prescribed zeros of its leading polynomial, including nonreal zeros. The algebraic argument addresses [Cornelissen, Hokken and Ringeling, §10(vii)](https://arxiv.org/abs/2507.09303v3). The paper also gives a separate analytic argument outside the Lean proof.
+
+[PDF](results/conductor-thirty/conductor-thirty.pdf) · [LaTeX](results/conductor-thirty/paper/conductor-thirty.tex) · [Guide](results/conductor-thirty/) · [Ledger](LEDGER.md#cp-007)
+
+### CP-008
+
+**A negative Ehrhart coefficient for a matching polytope** · Discrete geometry · v1
+
+[Li and Shao, Conjecture 8.3](https://arxiv.org/html/2610.03122v1#S8) asks whether the matching polytope of every simple graph is Ehrhart positive. A bipartite graph on 416 vertices with 520 edges has a linear Ehrhart coefficient strictly between $-89$ and $-88$. The construction includes 521 certified lattice-point counts.
+
+[PDF](results/matching-polytopes/matching-polytopes.pdf) · [LaTeX](results/matching-polytopes/paper/matching-polytopes.tex) · [Guide](results/matching-polytopes/) · [Ledger](LEDGER.md#cp-008)
+
+### CP-009
+
+**Negative coefficients in the two-color series of Andrews and El Bachraoui** · Partition theory · v1
+
+For $k=2$, can any $m>4$ make all coefficients in the two-color series nonnegative? [Andrews and El Bachraoui, Open Problem 1](https://arxiv.org/pdf/2507.09276#page=10) records a negative coefficient for $m=5$. For every $m\ge6$ the series has infinitely many negative coefficients.
+
+[PDF](results/two-color-partitions/two-color-partitions.pdf) · [LaTeX](results/two-color-partitions/paper/two-color-partitions.tex) · [Guide](results/two-color-partitions/) · [Ledger](LEDGER.md#cp-009)

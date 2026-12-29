@@ -1,0 +1,22 @@
+import Result
+#print axioms C30.period_roots
+#print axioms C30.period_map
+#print axioms C30.raw
+#print axioms C30.scaled_system
+#print axioms C30.initial
+#print axioms C30.egf
+#print axioms C30.aeval_A
+#print axioms C30.krylov
+#print axioms C30.derivative_unit
+#print axioms C30.commutes
+#print axioms C30.comm_diff
+#print axioms C30.tripotent
+#print axioms C30.nilpotent
+#print axioms C30.low_series
+#print axioms C30.independent
+#print axioms C30.cardinality
+#print axioms C30.leading
+#print axioms C30.quartic_and_quadratic
+#print axioms C30.leading_degree
+#print axioms C30.no_real_only_operator
+#print axioms C30.conductor_thirty

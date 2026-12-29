@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+\fancyhead[L]{\small\scshape Conductor thirty}
+\hypersetup{pdftitle={Nonreal singularities of the conductor-thirty period}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v1\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Nonreal singularities of the conductor-thirty period\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+At conductor 30 no annihilator of the scalar period can have only real singularities. We treat the question in §10(vii) of \href{https://arxiv.org/abs/2507.09303v3}{Cornelissen, Hokken and Ringeling}. The critical-point calculation is followed by a stationary-phase argument and descent to the conjugate critical values. Section 5 gives an independent algebraic proof and forces thirty-six distinct singularities.
+
+\subsection{1. The scalar period}
+
+Let \(T\) be the character torus of the additive lattice \(\mathbb Z[\zeta_{30}]\), with Haar probability measure \(d\theta\). Put \(F=F_{30}=\sum_{u\in\mu_{30}}\chi(u)\) at a character \(\chi\in T\). We study the analytic germ
+\[
+H_{30}(t)=\int_T\frac{d\theta}{1-tF}=\sum_{j\ge0}\operatorname{CT}(F^j)t^j,\qquad |t|<1/30,
+\]
+where \(\operatorname{CT}\) extracts the trivial character. The identity follows by uniform convergence and character orthogonality.
+
+\textbf{Theorem 1.1.} Put \(R(v)=v^4-12v^3-180v^2+2147v+2705\). For each root \(v\) of \(R\), the local monodromy at \(1/v\) acts nontrivially on branches continued from the germ \(H_{30}\) at zero. In particular every scalar polynomial-coefficient operator annihilating \(H_{30}\) is singular at both nonreal reciprocals. In the period coordinate they are the nonreal roots of \(2705t^4+2147t^3-180t^2-12t+1\), approximately \(0.07345251\pm0.01423334i\).
+
+The appendix constructs ordinary double points on these four complex fibers. To detect singularities of the period from the nonreal fibers in {[}CHR, §10(vii){]}, we first detect the lowest real conjugate in the distribution of \(F_{30}\) on the compact unit torus. This step must account for all the real stationary points at that value, since a local contribution from one critical point can cancel another.
+
+\textbf{Prime-line presentation.} Put \(r=\operatorname{rad}(k)\). Group powers of \(\zeta_k\) by their exponent modulo \(k/r\). Each group is a copy of the roots of order dividing \(r\), multiplied by a fixed root of unity. In each block label the roots by tuples of residues modulo the primes dividing \(r\), using products of the corresponding prime roots. The sum on each coordinate line is zero. Deleting the last position on each axis leaves a spanning set over the integers by these line relations. Its total size is \((k/r)\varphi(r)=\varphi(k)\), so it is an integral basis. Thus a prescribed array of values extends to an integer functional exactly when all its line sums vanish.
+
+The character values thus have product one on each prime line. In the direction of length two, one slice is the inverse of the other. Write \(z_{ij}=e^{i\theta_{ij}}\) in the \(3\times5\) model of {[}RF{]}. Each row and each column has product one, and \[\fitmath{F=\sum_{i,j}2\cos\theta_{ij}.}\] The real torus \(T\) has dimension eight. Its tangent space in angle coordinates is the space of arrays with zero row and column sums. Let \(v_*\) denote the root of \(R\) in \((-14,-13)\) and put \(I=[-13.085936,-13.085933]\). In {[}RF{]} the fixed curve has three row exponents \((1,1,-2)\) and five column exponents \((1,1,1,1,-4)\). For a root \(z\) of \(z^4-2z^3-2z^2+5z-1\), its critical value on the curve is \(z^2+8z-3\). Opposite signs of the quartic at \(z=-1.568114860\) and \(z=-1.568114859\) bracket a root. On that interval \(z^2+8z-3\) is increasing and lies strictly inside \(I\). Since \(-2<z<2\), the equation \(x+x^{-1}=z\) has solutions on the unit circle. Consequently \(F^{-1}(v_*)\) contains a real stationary point.
+
+\subsection{2. A certificate for every real stationary point in the band}
+
+\textbf{Lemma 2.1 (finite check).} At every stationary point of \(F\) on \(T\) with \(F\in I\), one can permute rows and columns so that every cosine lies within \(1/20\) (strictly) of its entry in the matrix below. \[\fitmath{\begin{pmatrix}
+ .23&.23&.23&.23&.60\\
+ -.78&-.78&-.78&-.78&-.90\\
+ -.78&-.78&-.78&-.78&-.90
+ \end{pmatrix}.}\]
+
+\emph{Reduction to two common gradient coordinates.} In column \(j\) let the phases in turns be \((a_j,b_j,-a_j-b_j)\) and write \(s(x)=\sin(2\pi x)\). The remaining constraints are \(\sum_j a_j,\sum_j b_j\in\mathbb Z\). By varying two columns in opposite directions, stationarity is equivalent to the pairs \[\fitmath{(u,v)=\big(s(a_j)+s(a_j+b_j),\ s(b_j)+s(a_j+b_j)\big)}\] being independent of \(j\). They are the row sine differences relative to the third row. A permutation puts the largest row first and the smallest last, since the ordering is the same in every column. If the middle row is closer to the largest, invert every phase and reverse the row order. Cosines are preserved up to permutation. Thus it suffices to cover \(0\le2v\le u\le2\).
+
+\emph{Exhaustive interval test.} The following gives the complete decision rule used by the verifier. All decimal bounds in the rule are rational.
+
+\begin{enumerate}
+\tightlist
+\item
+  Start with the common gradient box \([0,2]^2\) and the \(8\times8\) closed phase squares partitioning \([0,1]^2\). Enclose both gradient components, the three cosines and their doubled sum \(e\) on each square using endpoint trigonometric bounds and all interior extrema. Discard a square if a gradient interval is disjoint from the common box or if \(\inf e-12>\sup I\). Each other column contributes at least \(-3\), by \(3+2\cos A+2\cos B+2\cos(A+B)=|1+e^{iA}+e^{-iB}|^2\).
+\item
+  Group adjacent surviving phase squares, allowing corner contact. Use the interval hull of each group in the six coordinates \(a,b,e,\cos(2\pi a),\cos(2\pi b),\cos(2\pi(a+b))\). Grouping can only enlarge the possibilities. Enumerate all multisets of five groups, including repetitions. Discard a multiset when its sum interval for \(a\) or \(b\) contains no integer, or its sum interval for \(e\) misses \(I\).
+\item
+  For each remaining multiset test the cosine intervals against the displayed matrix, allowing a choice of the distinguished row and the exceptional column. The regular and exceptional column tests are disjoint in their distinguished row. Accept the gradient box if every remaining multiset passes, including the empty list of multisets. Otherwise bisect both gradient coordinates, subdivide each retained phase square into quarters, and apply the test to each child intersecting the necessary half-plane. The implementation may retain boxes touching its boundary and rounds gradient bisections to a shared fixed-point endpoint.
+\end{enumerate}
+
+The exhaustive check terminates at depth 16. It records 12 gradient boxes at depth 9 and 12 at depth 10 with surviving, certified multisets. Every other terminal box excludes all candidates. The complete output by depth records zero unresolved boxes. Coverage follows by induction. At each split a true common gradient and each of its five true column phases belong to at least one retained child box and its retained phase squares. Row and energy sums then keep that multiset until it is certified.
+
+For the trigonometric enclosures the program reflects an endpoint to the first quadrant, bounds \(\pi\) by alternating Machin series, and encloses the Taylor sum through degree 21 with outward integer rounding. The alternating omitted term has size less than \((\pi/2)^{23}/23!<10^{-12}\). Bisections, intersections, periodic extrema and margin tests use integers. This proves the lemma by finite computation. \(\square\)
+
+\textbf{Lemma 2.2.} Every real stationary point with \(F\in I\) is nondegenerate with Morse index one.
+
+\emph{Proof.} On the tangent space the angular Hessian is \(-2\) times the restriction of the diagonal cosine form. In the model of Lemma 2.1, decompose the row zero-sum space into contrasts between the two ordinary rows and the line with weights \((1,1,-2)\) in ordinary-first order. In the column zero-sum space use contrasts among four ordinary columns and the line with weights \((1,1,1,1,-4)\). Their tensor products are orthogonal for both the Euclidean form and the restricted cosine form. If \(a=-.78,b=-.90,c=.23,d=.60\), its eigenvalues on these subspaces are \[\fitmath{a,\qquad (4a+16b)/20,\qquad (2a+4c)/6,\qquad
+ (8a+32b+16c+64d)/120 .}\] The multiplicities are \(3,1,3,1\). The first three are negative, and the last is \(7.04/120>1/20\). All four have absolute value greater than \(1/20\). An entrywise perturbation of the diagonal coefficients by less than \(1/20\) changes the norm of the restricted operator by less than \(1/20\). Thus its signs persist, and multiplication by \(-2\) gives one negative direction. \(\square\)
+
+\textbf{Corollary 2.3.} There are exactly thirty real stationary points in the band. All have value \(v_*\) and are the row permutations, column permutations and inverses of the real point in §1.
+
+\emph{Proof.} Fix the distinguished row and the exceptional column of Lemma 2.1. In principal angles in \((-\pi,\pi]\), every ordinary row entry has absolute angle in \((3\pi/4,\pi)\), while every distinguished row entry has absolute angle in \((\pi/4,\pi/2)\). The two ordinary angles in a column cannot have opposite signs. Their absolute difference would be less than \(\pi/4\), and adding the distinguished angle could not give a multiple of \(2\pi\). If they have the same sign, the distinguished angle must share that sign as well, since subtracting its absolute value from the sum of the two ordinary magnitudes gives a number strictly between \(0\) and \(2\pi\). The sine of the distinguished angle minus the sine of an ordinary angle has the sign of that column. This difference is common across columns at a stationary point. Hence all fifteen angles share the same sign.
+
+By inversion take the sign to be positive. The angle ranges force ordinary row sums of \(4\pi\), a distinguished row sum of \(2\pi\), and column sums of \(2\pi\). On this affine subspace the cosine intervals of Lemma 2.1 cut out a convex set in angle coordinates, since cosine is monotone on \((0,\pi)\). If two stationary points belonged to this set, integrate the tangent Hessian along the segment joining them. Its average divided by \(-2\) is still within \(1/20\) in operator norm of the fixed model in Lemma 2.2, and so is invertible. Applied to the difference of the points, the average Hessian gives the difference of their restricted gradients, which is zero. Hence the two points coincide. The same holds for negative sign.
+
+The point in §1 belongs to one of these sets. Row permutations, column permutations and inversion give one point for each of the \(3\cdot5\cdot2\) choices. Distinct choices give distinct points by the disjoint cosine ranges for the distinguished row and the exceptional column, and by the common sign. \(\square\)
+
+\subsection{3. From stationary phase to a singular branch}
+
+Write \(\mu=F_*(d\theta)\) for the pushforward of Haar probability. Corollary 2.3 identifies all thirty real critical points above the closed band. Take \(\chi\in C_c^\infty(\operatorname{int} I)\) which equals one near \(v_*\) and has no other critical value in its support. Stationary phase in dimension eight gives, as \(\lambda\to+\infty\), \[\fitmath{\int_T e^{i\lambda F}\chi(F)\,d\theta
+ =e^{i\lambda v_*}e^{6\pi i/4}(2\pi/\lambda)^4
+   \sum_{p:\,dF(p)=0,\ F(p)=v_*}
+   \frac{w_p}{\sqrt{|\det\operatorname{Hess}_p F|}}+O(\lambda^{-5}).}\] Here \(w_p>0\) is the Haar density in local coordinates. The formula follows from the nondegenerate stationary-phase theorem {[}Hörmander, Theorem 7.7.5{]}, with integration by parts off the stationary points. The signature is six at every contributing point. The sum is positive since §1 produces at least one such point. This argument works with \(\chi\) supported in an arbitrarily small neighborhood of \(v_*\). If \(\mu\) had a smooth density there, the Fourier transform of \(\chi\mu\) would decay faster than every inverse power. The displayed nonzero term rules this out.
+
+For \(s\) off the real support put \(h(s)=\int (s-y)^{-1}\,d\mu(y)\). The difference of its lower and upper boundary values, divided by \(2\pi i\), equals \(\mu\) as a distribution. Indeed at distance \(\epsilon>0\) the difference is the convolution with the Poisson kernel \(\epsilon/(\pi(y^2+\epsilon^2))\), which tends weakly to the identity. If both boundary germs extended holomorphically across \(v_*\), their difference would give an analytic density there. Consequently at least one fails to extend holomorphically. It also fails to extend meromorphically. In fact \(\mu(\{v_*\})=0\) because \(F-v_*\) is a nonzero real analytic function on the connected torus, whose zero set has Haar measure zero. Along the vertical approach, \(\epsilon h(v_*\pm i\epsilon)\to0\) by dominated convergence, using \(|\epsilon/(v_*\pm i\epsilon-y)|\le1\). This excludes every pole. Both half-plane germs are continuations of the integral at infinity. Since \(h(1/t)=tH_{30}(t)\), we have obtained a singular branch of the scalar period at \(1/v_*\).
+
+\subsection{4. Why algebraic conjugates are detected by the same period}
+
+\textbf{Lemma 4.1.} Let \(f\in\mathbb Q[[t]]\) be a nonzero \(G\)-function. If some continuation of \(f\) is singular at a finite algebraic point \(\alpha\), some continuation of \(f\) is singular at every conjugate of \(\alpha\). The same assertion holds for failure to extend meromorphically.
+
+\emph{Proof.} Let \(L\) be the monic minimal annihilator over \(\mathbb Q(t)\), of order \(r\). Its order is also minimal over \(\mathbb C(t)\). Indeed after clearing polynomial denominators in a complex relation, expand its finitely many coefficients in a basis of their rational linear span. Coefficient comparison against \(f\) gives rational relations, one retaining the highest derivative. By the André--Chudnovsky--Katz theorem \(L\) is regular singular on the projective line {[}André, §3{]}. Minimality over \(\overline{\mathbb Q}(t)\) follows by the same descent and uniqueness of the monic operator.
+
+At an ordinary base point let \(V\) be the complex span of all branches of \(f\) reached by continuation. We claim \(\dim V=r\). For a basis of \(V\), the monic Wronskian differential operator having this basis as solutions has single-valued meromorphic coefficients away from the singular points of \(L\). Its coefficients are ratios of derivative determinants. Under continuation every such determinant is multiplied by the same determinant of the monodromy on \(V\). Around a puncture, multiply all of them by a common power of the local parameter to cancel this multiplier. They become single-valued and grow at most polynomially there, by regular singularity and the local Frobenius expansions. They extend meromorphically, so the determinant ratios do too. The same argument in a parameter at infinity gives rational coefficients on the sphere. This operator annihilates \(f\), whereas a basis of \(V\) consists of solutions of \(L\). Minimality forces \(\dim V=r\).
+
+The dimension of the space of formal Taylor series solutions of \(L\) at \(\alpha\) equals that at any conjugate \(\beta\). Apply a field automorphism of \(\mathbb C\) carrying \(\alpha\) to \(\beta\) to every coefficient in the formal series and equation. At a regular singular point such Taylor solutions converge by Frobenius theory. Thus the dimensions of the holomorphic solution spaces agree as well. At \(\alpha\) the dimension is strictly less than \(r\) by hypothesis. At \(\beta\) the full solution space therefore also contains a nonholomorphic solution. The continued branches span it by the preceding paragraph, so at least one such branch fails to extend holomorphically. Replacing Taylor series by formal Laurent series with finite principal part proves the meromorphic assertion. These series also converge at a regular singular point, by multiplying by a suitable integral power of the local parameter and applying the same convergence theorem. \(\square\)
+
+The coefficients \(\operatorname{CT}(F^j)\) are integers between \(0\) and \(30^j\). The period is D-finite by the rational-period Picard--Fuchs theorem {[}CHR, §7.1{]}. These facts give the defining denominator, conjugate-size and differential conditions of a \(G\)-function. The polynomial \(R\) is irreducible and has two nonreal roots {[}RF{]}, so Lemma 4.1 applies to the four reciprocals. At a regular singular point a single-valued solution on a punctured disk is meromorphic, by the moderate growth bound. Thus some continued branch has nontrivial local monodromy at each reciprocal. This proves Theorem 1.1 at the level of the scalar period, without needing to identify an individual complex vanishing cycle. On the original branch \(H_{30}(t)=\int_T(1-tF)^{-1}\,d\theta\) remains holomorphic at every nonreal \(t\), since \(F\) is real on \(T\).
+
+\subsection{5. A second proof by polynomial relations}
+
+We now prove a stronger constraint on the leading coefficient directly from the Taylor series. This section is independent of the analytic continuation argument of Sections 2--4.
+
+\textbf{Theorem 5.1.} Define
+\[
+\begin{aligned}
+J={}&\{16,-6,-4,-12,14,30,12,-15,6,-10,-9,3,-2,-1,-13\},\\
+f(v)={}&(8v+97)R(v)\prod_{a\in J}(v-a)\\
+&\cdot (v^2-v+7)(v^2+15v+25)(v^2-10v-100)\\
+&\cdot (v^2+13v+11)(v^2-2v-124)\\
+&\cdot (v^3+19v^2+102v+101)(v^3+4v^2-152v-571).
+\end{aligned}
+\]
+For every $r\ge0$ and $P_i\in\mathbb C[t]$,
+\[
+ \sum_{i=0}^r P_i(t)\partial_t^i H_{30}=0
+ \quad\Longrightarrow\quad
+ P_r(1/v)=0\quad\text{for every root }v\text{ of } f.
+\]
+In particular the leading polynomial of a nonzero operator has degree at least $36$. The reciprocals of the two roots of $v^2-v+7$ give another pair of nonreal singularities. The assertion concerns the singularities of operators, including apparent ones. It makes no assertion about the local monodromy at this additional pair.
+
+\textbf{A finite connection.}
+Write $V$ for the thirty steps
+\[
+ \pm(3e_i-\mathbf1)\otimes(5e_j-\mathbf1)
+ \qquad(0\le i<3,\ 0\le j<5)
+\]
+in a $3\times5$ integer array. Substituting these steps for the thirty roots of unity preserves zero sums. Indeed the first two powers starting with $1$ of a primitive cube root times the first four powers starting with $1$ of a primitive fifth root span the cyclotomic field by the geometric sums. They form a basis by degree eight. The first two and first four centered vectors in the two factors are likewise bases of their zero-sum spaces, and the omitted vector in each factor is minus the sum of the others.
+
+For an array $u$, put $Y_u=\operatorname{CT}(X^u\exp(z\sum_{v\in V}X^v))$ using fifteen Laurent variables. Permuting rows, permuting columns or negating the array preserves $Y_u$. Differentiation and extraction of the constant term of a logarithmic derivative give
+\[
+ Y'_u=\sum_{v\in V}Y_{u+v},\qquad
+ z^{-1}\langle h,u\rangle Y_u+\sum_{v\in V}\langle h,v\rangle Y_{u+v}=0.
+\]
+The latter equality holds for every integer array $h$.
+
+We use forty distinguished states beginning with zero. Write $Y$ for the column of their series and $w_i$ for the assigned nonnegative weights. The finite data are in the accompanying
+connection certificate in \texttt{checks/connection}. Each state is recorded by the first two entries of each of its five columns, the third entry being minus their sum. In row $i$ multiply the first identity by the stored positive denominator. For every tuple $(j,k,h)$ in this row subtract $z^{-k}$ times the second identity at state $j$. The eight components of $h$ occupy the first two rows of the first four columns, in column order, with zeros elsewhere. Grouping by symmetry and dividing by the denominator gives
+\[
+ Y'=\sum_{k=0}^{9} z^{-k}N_kY,\qquad A=N_0,\quad B=N_1.
+\]
+All entries of $640N_k$ are integers. For $U_i=z^{w_i}Y_i$ this reads $zU'=M(z)U$ with
+\[
+ M_{ij}(z)=w_i\delta_{ij}+\sum_{k=0}^9 z^{1+w_i-w_j-k}(N_k)_{ij}.
+\]
+The exponent is nonnegative whenever the corresponding entry is nonzero, $M(0)^9=0$, and $U(0)=e_0$.
+
+\textbf{Finite rank tests.}
+For $1\le n\le49$ the recursion
+\[
+ (nI-M(0))[z^n]U=\sum_{k=1}^n [z^k]M\,[z^{n-k}]U
+\]
+is invertible modulo $83$ by nilpotence. The fifty rows of coefficients of $z^d U_i$, $0\le d\le4-w_i$, through degree $49$ have rank fifty modulo $83$. Thus there is no nonzero relation $pU=0$ of weighted degree $\max_{p_i\ne0}(\deg p_i+w_i)\le4$ over $\mathbb Q$.
+
+Put $f_k=[v^k]f$ and define
+\[
+ \mathcal D_{C,A}(W)=\sum_{k=1}^{36} f_k\sum_{j=0}^{k-1}C^j WA^{k-1-j}.
+\]
+The remaining finite identities are
+\[
+\begin{gathered}
+ f(A)=0,\qquad f'(A)\text{ invertible},\qquad
+ \operatorname{rank}(e_0^t A^j)_{0\le j<36}=36,\\
+ 6\mathcal D_{A,A}(B+4I)=E f'(A),\qquad E^3=E .
+\end{gathered}
+\]
+The certificate supplies $E$ with a common denominator. The verifier uses Horner evaluation of $640^{36}f(v/640)$ at $640A$ with perturbation $640(B+4I)$, and reduces the two rank tests modulo $83$. These tests are sufficient for the stated equalities and rank bounds over $\mathbb Q$. The row rank and $f(A)=0$ show that $f/8$ is the minimal polynomial of $A$. Invertibility of $f'(A)$ then implies that $f$ is squarefree.
+
+\textbf{All weighted degrees.}
+Suppose a nonzero polynomial relation exists. Choose rows $P_i$ of relations successively, at each stage taking one of least weighted degree $d_i$ whose leading row lies outside the span of those previously chosen. Here the leading row is the coefficient at $d_i$ after multiplying column $j$ by $z^{w_j}$. There are at most forty choices. Denote their number by $s>0$ and put
+\[
+ Q=P\operatorname{diag}(z^{w_j}),\qquad
+ L_i=[z^{d_i}]Q_i,\qquad H_i=[z^{d_i-1}]Q_i,\qquad D=\operatorname{diag}(d_i).
+\]
+Every relation of weighted degree $n$ is a combination $\sum a_j(z)P_j$ with $\deg a_j\le n-d_j$, using zero for negative bounds. Indeed its leading row is in the span of the $L_j$ with $d_j\le n$ by the choice rule. Subtract the corresponding combination of $z^{n-d_j}P_j$ and descend. Independence of the $L_i$ also gives uniqueness by taking the highest weighted degree. In particular $P(0)$ has full row rank. If a nonzero constant combination vanished at zero, division by $z$ would give another polynomial relation, contradicting uniqueness after multiplication back by $z$.
+
+Differentiate $PU=0$ to obtain $zP'+PM=FP$ for a polynomial matrix $F$. The weighted degree of row $i$ on the left is at most $d_i+1$ by the formula for $M$. Thus $\deg F_{ij}\le d_i+1-d_j$. From $P(0)M(0)=F(0)P(0)$ we get $F(0)^9=0$ by full row rank. Put
+\[
+ C_{ij}=[z^{d_i+1-d_j}]F_{ij},\qquad
+ T_{ij}=[z^{d_i-d_j}]F_{ij},
+\]
+again taking negative coefficients to be zero. In particular $\operatorname{tr}T=\operatorname{tr}F(0)=0$. Comparing the top two coefficients in
+$zQ'+Q(zA+B+\sum_{k\ge2}z^{1-k}N_k)=FQ$ gives
+\[
+ CL=LA,\qquad L(B+4I)=(T-D+4I)L+CH-HA.
+\]
+Put $Z=T-D+4I$. The intertwining identity and full row rank give $f(C)=0$ and invertibility of $f'(C)$. Apply $6\mathcal D_{C,A}$ to the second identity. The term in $H$ telescopes to $6(f(C)H-Hf(A))=0$. Moving powers past $L$ gives
+\[
+ LE=SL,\qquad S=6\mathcal D_{C,C}(Z)f'(C)^{-1}.
+\]
+Consequently $S^3=S$, so $\operatorname{tr} S\ge-s$. On the other hand $f'(C)^{-1}$ commutes with $C$. Cyclicity of trace makes each of the $k$ terms at index $k$ contribute $\operatorname{tr}(Z C^{k-1}f'(C)^{-1})$ before the scalar factors. We conclude
+\[
+ -s\le\operatorname{tr} S=6\operatorname{tr} Z=6(4s-\textstyle\sum_i d_i)\le -6s,
+\]
+because every $d_i\ge5$. This contradiction proves independence of $U$, hence of $Y$, over $\mathbb Q(z)$.
+
+\textbf{From exponential to ordinary series.}
+It suffices to prove the assertion for rational coefficients. For complex coefficients, expand their finite set in a basis of their rational span and project the operator onto each basis direction. Each projection still annihilates $H_{30}$ because the Taylor coefficients of $H_{30}$ are rational, and vanishing of all projected leading polynomials at the same point implies the desired complex vanishing.
+
+Write $b=\max_i\deg P_i$, omitting zero polynomials, $p_{ij}=[t^j]P_i$, and $\theta=z\partial_z$. The zero operator is immediate. Since $[z^m]Y_0=[t^m]H_{30}/m!$, extracting the coefficient of $t^{m+b}$ and summing with weights $z^m/m!$ yields
+\[
+ \sum_{i=0}^r\sum_{j=0}^b p_{ij}
+ \left(\prod_{\ell=1}^i(\theta+b-j+\ell)\right)
+ \partial_z^{b-j+i}Y_0=0.
+\]
+The connection writes the left side as a Laurent polynomial row on $Y$, which must vanish identically by independence. In $\partial_z^kY_0$ the row has highest possible exponent zero, with coefficient $e_0^t A^k$. This follows by induction since differentiation of a Laurent polynomial lowers its exponent, and the connection has no positive power. Each Euler factor raises the bound by one and multiplies the row at the bound on the right by $A$. The coefficient at $z^r$ therefore gives
+\[
+ e_0^t\sum_{j=0}^b p_{rj}A^{b-j+2r}=0.
+\]
+Divide $\sum_j p_{rj}v^{b-j+2r}$ by $f$. Its remainder is zero by $f(A)=0$ and the independence of the thirty-six rows $e_0^t A^j$. Since $f(0)\ne0$, evaluation at each root gives $P_r(1/v)=0$. This proves Theorem 5.1.\hfill$\square$
+
+For a rational-function operator ordinary at a specified point, divide by its leading coefficient and clear denominators regular and nonvanishing there. The resulting leading polynomial does not vanish there. Hence the same obstruction applies to ordinary points in the rational-function formulation.
+
+\subsection{Appendix. The critical curve}
+
+\textbf{Theorem A.1.} For \[\fitmath{R(v)=v^4-12v^3-180v^2+2147v+2705,}\] each of the four fibers \(F_{30}=v\) with \(R(v)=0\) contains an ordinary double point in the algebraic torus. Exactly two of these fiber values are nonreal.
+
+\emph{Proof.} Eliminate the two-axis from the \(2\times3\times5\) prime-line model. The torus coordinates are now \(z_{ij}\) in a \(3\times5\) array whose row and column products are one, and \(F_{30}=\sum_{ij}(z_{ij}+z_{ij}^{-1})\). Set \[\fitmath{A=(1,1,-2),\qquad B=(1,1,1,1,-4),\qquad z_{ij}=x^{A_i B_j}.}\] These points are fixed by permuting the first two rows and the first four columns. The full logarithmic tangent space consists of arrays with zero row and column sums. The fixed tangent subspace is the line spanned by \(A_iB_j\). The differential of the invariant function \(F_{30}\) at a fixed point is invariant, so it vanishes on the full tangent space exactly when it vanishes on this line, by averaging each tangent vector over the finite permutation group.
+
+Write \(z=x+x^{-1}\) and \(D_j(z)=x^j+x^{-j}\). The recurrence \(D_0=2\), \(D_1=z\), \(D_{j+1}=zD_j-D_{j-1}\) gives the restriction \[\fitmath{P(z)=8D_1+2D_4+4D_2+D_8=z^8-8z^6+22z^4-20z^2+8z-2.}\] Its derivative is \(8(z+1)(z^2+z-1)H(z)\), with \(H(z)=z^4-2z^3-2z^2+5z-1\). For each zero of \(H\) choose \(x\) by \(x+x^{-1}=z\). These are torus critical points. Modulo \(H\), \(P(z)=z^2+8z-3\), and elimination gives \(\operatorname{Res}_z(H(z),v-P(z))=R(v)\). Both quartics reduce modulo two to \(z^4+z+1\) in their respective variables, irreducible over \(\mathbb F_2\) since it has no linear factor and is not divisible by \(z^2+z+1\). The discriminant of \(R\) is \(-78257788855051\). Its sign gives exactly one nonreal conjugate pair for this real quartic.
+
+To check the singularity type, the Hessian in logarithmic torus coordinates is the restriction of the diagonal form \(\sum_{ij}D_{|A_iB_j|}(z)\,h_{ij}^2\). In the row zero-sum space split off the line spanned by \(A\), with complement the contrasts within the first two rows. Split the column zero-sum space similarly using \(B\). Their tensor product is the full tangent space. These four summands are orthogonal for the displayed form, since its weights are constant within each of the four rectangular blocks. Relative to the ordinary dot products on the contrast factors, the scalar factors, up to constant nonzero normalizations, are \[\fitmath{D_1,\quad 4D_1+16D_4,\quad 2D_1+4D_2,\quad
+ 8D_1+32D_4+16D_2+64D_8.}\] Their respective remainders modulo \(H\) are \(z\), \(32z^3-32z^2-76z+48\), \(4z^2+2z-8\), and \(-192z^3+16z^2+488z\). Each is nonzero of degree less than the irreducible quartic. The entire Hessian is therefore nonsingular at each indicated critical point. The complex Morse lemma identifies the fiber singularity locally with a nondegenerate quadratic cone. \(\square\)
+
+\subsection{Formal verification}
+The Lean proof follows the algebraic argument of Section 5. The theorem \texttt{C30.leading} shows that the leading polynomial vanishes at each of the 36 specified reciprocals. The declaration \texttt{C30.conductor\_thirty} rules out an annihilator with only real singularities. The separate analytic argument for local monodromy in Sections 1--4 lies outside the formal statement.
+
+\subsection{References}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}André{]}} Y. André, \emph{Séries Gevrey de type arithmétique, I. Théorèmes de pureté et de dualité}, Ann. of Math. 151 (2000), 705--740, §3. \href{https://annals.math.princeton.edu/2000/151-2/p05}{Article}
+\item
+  \textbf{{[}CHR{]}} G. Cornelissen, D. Hokken and B. Ringeling, \emph{The asymptotic Mahler measure of Gaussian periods}, §7.1 and §10(vii). \href{https://arxiv.org/html/2507.09303v3}{Article, version 3}
+\item
+  \textbf{{[}Hörmander{]}} L. Hörmander, \emph{The Analysis of Linear Partial Differential Operators I}, §7.7. \href{https://doi.org/10.1007/978-3-642-61497-2}{Book}
+\item
+  \textbf{{[}RF{]}} The critical curve calculation in the appendix above.
+\end{itemize}
+
+\end{document}

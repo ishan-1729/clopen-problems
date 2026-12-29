@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+\fancyhead[L]{\small\scshape All conductors}
+\hypersetup{pdftitle={Mahler asymptotics for all conductors}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v1\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Mahler asymptotics for all conductors\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+We obtain the parity-dependent constant term for all conductors in §10(vi) of \href{https://arxiv.org/abs/2507.09303v3}{Cornelissen, Hokken and Ringeling}. The argument gives a uniform Gaussian approximation on the character torus. The weaker logarithmic bound in Conjecture 9.2.1 was proved by \href{https://doi.org/10.5281/zenodo.23138518}{Vaseghi}.
+
+\subsection{1. Statements and notation}
+
+Let \(k\ge2\), let \(\mu_k\) be the complex \(k\)-th roots of unity, let \(L_k=\mathbb Z[\zeta_k]\) for a primitive root \(\zeta_k\), and give \(T_k=\mathrm{Hom}(L_k,\mathbb T)\) its Haar probability measure. A character acts on the \textbf{additive} group of \(L_k\). Write
+
+\[\fitmath{F_k(\chi)=\sum_{u\in\mu_k}\chi(u),\qquad W_k=F_k/\sqrt{k},\qquad
+ m(C_k)=\mathbb E\log\max(1,|F_k|).}\]
+
+The formula for the logarithmic Mahler measure is Jensen's formula in the extra variable of the cyclovariety {[}CHR, §3.1{]}. Write \(\omega(k)\) for the number of distinct prime factors, \(\mathrm{rad}(k)\) for their product, and \(\gamma\) for Euler's constant. All logarithms are natural. Let \(G_k\) be a real standard Gaussian for even \(k\) and \((N_1+iN_2)/\sqrt2\) for odd \(k\), with \(N_1,N_2\) independent real standard Gaussians. Put \(c_k^\ast=\mathbb E\log|G_k|\).
+
+\textbf{Prime-line presentation.} Put \(r=\operatorname{rad}(k)\). Group powers of \(\zeta_k\) by their exponent modulo \(k/r\). Each group is a copy of the roots of order dividing \(r\), multiplied by a fixed root of unity. In each block label the roots by tuples of residues modulo the primes dividing \(r\), using products of the corresponding prime roots. The sum on each coordinate line is zero. Deleting the last position on each axis leaves a spanning set over the integers by these line relations. Its total size is \((k/r)\varphi(r)=\varphi(k)\), so it is an integral basis. Thus a prescribed array of values extends to an integer functional exactly when all its line sums vanish.
+
+\subsection{2. A uniform Gaussian approximation}
+
+In the standard complex embedding, distinct lattice elements of \(L_k\) are distinct complex numbers. In particular, the following geometric fact bounds \textbf{Fourier multiplicities on \(T_k\)}. For \(s\in\mathbb C\setminus\{0\}\) there are at most two ordered pairs of unit complex numbers with \(u+v=s\). Indeed \(u\) belongs to the intersection of the unit circles centered at \(0\) and at \(s\), and \(v=s-u\).
+
+\textbf{Lemma 2.1 (a partition with nonzero weights).} The roots in \(\mu_k\) admit a partition into boxes \(D\) with \(|D|\le M=3^{\omega(k)}\). Each box has an integer homomorphism \(w_D:L_k\to\mathbb Z\) whose support on \(\mu_k\) is exactly \(D\). For even \(k\) each box is closed under negation.
+
+\emph{Proof.} By the prime-line presentation above, \(\mu_k\) is a disjoint union of \(k/\mathrm{rad}(k)\) grids with one axis of length \(q\) per prime \(q\mid k\). An integer function extends to \(L_k\) if and only if its sum on each full prime line vanishes. In an odd axis partition the positions into \((q-3)/2\) pairs and one triple. In the axis of length two take its unique pair. Put weights \((1,-1)\) on each pair and \((1,1,-2)\) on each triple. Within a grid take one part per axis and form their Cartesian product \(D\). Multiply the selected weights on \(D\) and set the function to zero elsewhere. Along a line the sum is either zero term by term or a constant times the sum of one weight vector. Thus it extends. Every entry in the product is nonzero, and the size bound follows. For even \(k\), multiplication by \(-1\) interchanges the two positions in the axis of length two within the same grid. \(\square\)
+
+\textbf{Lemma 2.2 (conditional covariance).} Independently of a Haar character \(\chi\), choose independent Haar phases \(z_D\) on \(\mathbb T\). Put
+
+\[\fitmath{X_D=\sum_{u\in D}\chi(u)z_D^{w_D(u)},\qquad
+ \Sigma_\chi=\mathrm{Cov}_z\!\left(\sum_D X_D\ \middle|\ \chi\right).}\]
+
+Use one real coordinate if \(k\) is even and two real coordinates if \(k\) is odd. The \(X_D\) are conditionally independent and centered, \(|X_D|\le M\), and \(\sum_D X_D\) has the law of \(F_k\). With \(\Sigma_0=\mathbb E\Sigma_\chi\) and the Frobenius matrix norm,
+
+\[\fitmath{\Sigma_0=k\quad(k\text{ even}),\qquad
+ \Sigma_0=(k/2)I_2\quad(k\text{ odd}),\qquad
+ \mathbb E\|\Sigma_\chi-\Sigma_0\|_F^2\ll kM. \qquad\text{(2.1)}}\]
+
+All implied constants in §2 are absolute.
+
+\emph{Proof.} For fixed phases the product \(\chi'=\chi\prod_D z_D^{w_D}\) is a translate of Haar measure, and \(F_k(\chi')=\sum_D X_D\). Conditional independence uses disjoint phase variables. Centering follows by integrating each nonzero integer power. For even \(k\), conjugate terms occur in pairs inside each box by Lemma 2.1, so \(X_D\) is real. Character orthogonality gives \(\mathbb E|F_k|^2=k\) and \(\mathbb E F_k^2=\#\{(u,v)\in\mu_k^2:u+v=0\}\), equal to \(k\) for even \(k\) and zero for odd \(k\). The covariance formulas now follow from conditional centering.
+
+For the last bound, fix a unit real projection \(P\) (the identity in dimension one). Set \(V_P=\sum_D\mathbb E_z[(P X_D)^2\mid\chi]\). Write \(P X_D=\mathrm{Re}(e^{-i\theta}X_D)\) and expand it using signed roots \(\sigma u\) with \(\sigma=\pm1\). After squaring and integrating in \(z_D\), each term is a multiple of \(\chi(s)\) with
+
+\[\fitmath{s=\sigma u+\tau v,\qquad u,v\in D,\qquad
+ \sigma w_D(u)+\tau w_D(v)=0.}\]
+
+Its coefficient has modulus at most one. There are at most \(4\sum_D |D|^2\le4kM\) ordered terms. For \(s\ne0\) the circle intersection bound gives at most two ordered pairs of signed roots as complex numbers. Each signed root has at most two presentations as \((\sigma,u)\), and the underlying \(u\) determines its box. Thus every nonconstant Fourier coefficient has modulus at most eight. The sum of the moduli is at most \(4kM\), so Parseval gives \(\mathrm{Var}(V_P)\le32kM\). In two dimensions apply this to the two coordinate vectors and their normalized sum, recovering the off-diagonal entry by polarization. This proves (2.1). \(\square\)
+
+\textbf{Theorem 2.3 (all conductors).} For measurable convex sets in the real dimension of \(W_k\),
+
+\[\fitmath{\sup_A|\mathbb P(W_k\in A)-\mathbb P(G_k\in A)|\ll M/\sqrt{k}.
+ \qquad\text{(2.2)}}\]
+
+Consequently
+
+\[\fitmath{m(C_k)=\tfrac12\log k+c_k^\ast+O(M\log k/\sqrt{k}),\qquad
+ c_k^\ast=\begin{cases}-\gamma/2&k\text{ odd},\\
+ -(\gamma+\log 2)/2&k\text{ even}.\end{cases} \qquad\text{(2.3)}}\]
+
+\emph{Proof.} Let \(E=\{\|\Sigma_\chi-\Sigma_0\|_F\le k/4\}\). By (2.1), \(\mathbb P(E^c)\ll M/k\). On \(E\) the eigenvalues of \(\Sigma_\chi\) are between \(k/4\) and \(5k/4\). Conditional on \(\chi\), set \(Y_D=\Sigma_\chi^{-1/2}X_D\) in real coordinates. Their sum has identity covariance. In dimension \(d\in\{1,2\}\) we have
+
+\[\fitmath{\sum_D\mathbb E_z|Y_D|^3\le(2M/\sqrt{k})\sum_D\mathbb E_z|Y_D|^2
+ =2dM/\sqrt{k}.}\]
+
+Raič's convex-set Berry--Esseen inequality {[}Rai, Theorem 1.1{]} compares the conditional sum of the \(X_D\) with \(N(0,\Sigma_\chi)\) with this order of error, since linear images of convex sets are convex.
+
+For clarity, put \(A_t=\Sigma_0+tH\), \(H=\Sigma_\chi-\Sigma_0\), \(0\le t\le1\). On \(E\) the centered Gaussian density \(g_t\) has derivative
+
+\[\fitmath{\partial_t g_t(x)=\tfrac12 g_t(x)
+ \big(x^T A_t^{-1}H A_t^{-1}x-\mathrm{tr}(A_t^{-1}H)\big).}\]
+
+Integrating its absolute value and writing \(x=A_t^{1/2}y\) bounds its \(L^1\) norm by \(C_d\|H\|_F/k\). Integration in \(t\), followed by Cauchy--Schwarz and (2.1), gives an average error on \(E\) of \(O(\sqrt{M/k})\). On \(E^c\) the probability error is at most one. Combining bounds and dividing the random sums by \(\sqrt{k}\) proves (2.2).
+
+Set \(\epsilon=k^{-1/2}\), \(R=\sqrt{k}\) and \(h(w)=\log\max(\epsilon,\min(R,|w|))\). For any probability measure \(\mu\),
+
+\[\fitmath{\int h\,d\mu=\log\epsilon+\int_\epsilon^R\mu\{|w|>s\}\,\frac{ds}{s}.
+ \qquad\text{(2.4)}}\]
+
+The identity also holds for a finite signed measure of mass one by linearity. Since \(|W_k|\le R\), Jensen's formula gives \(m(C_k)-\tfrac12\log k=\mathbb E h(W_k)\). Balls are convex, so (2.2) bounds the discrepancy in (2.4) by \(O(M\log k/\sqrt k)\). For \(G_k\) the omitted lower tail contributes \(\int_0^\epsilon\mathbb P(|G_k|\le s)\,ds/s=O(\epsilon)\) in both dimensions, and the upper tail contributes \(O(e^{-c k})\) for an absolute \(c>0\). The Gaussian logarithmic means follow from \(|G_k|^2\sim\mathrm{Exp}(1)\) or \(\chi_1^2\). Finally \(M=k^{o(1)}\) since, for any \(\eta>0\), \(3\le q^\eta\) for all but finitely many primes, so \(M\le C_\eta k^\eta\). This proves the asserted asymptotic along all sequences. \(\square\)
+
+For the standard real normal variable the square has a gamma law of shape \(1/2\) and scale 2. For the circular complex normal the squared radius is standard exponential. Differentiating the gamma integral gives \(c_k^\ast=-(\gamma+\log 2)/2\) in even conductor and \(-\gamma/2\) in odd conductor.
+
+\subsection{Formal verification}
+The Lean proof of (2.3) uses the gamma Stein equation to bound the radial discrepancy directly. In \texttt{Asymptotic.lean}, the declarations \texttt{quantitative} and \texttt{asymptotic} give the error estimate and the limiting expansion. The companion file \texttt{Gaussian.lean} treats the Borel-set comparison separately.
+
+\subsection{References}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}CHR{]} \href{https://arxiv.org/abs/2507.09303v3}{Cornelissen, Hokken and Ringeling}, \emph{The asymptotic Mahler measure of Gaussian periods}.
+\item
+  \textbf{{[}Rai{]}} M. Raič, \emph{A multivariate Berry--Esseen theorem with explicit constants}, Bernoulli 25 (2019), 2824--2853, Theorem 1.1. \href{https://arxiv.org/abs/1802.06475}{Article}
+\end{itemize}
+
+\end{document}

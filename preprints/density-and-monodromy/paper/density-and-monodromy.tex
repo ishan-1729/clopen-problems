@@ -1,0 +1,795 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\providecommand{\passthrough}[1]{#1}
+\widowpenalty=5000
+\clubpenalty=5000
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={Arithmetic density and Kashiwara's conjectures in positive characteristic},pdfauthor={},pdfsubject={Mathematics preprint, version 1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v1\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Arithmetic density and Kashiwara's conjectures\\in positive characteristic\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+\textbf{Abstract.} We present a proposed proof of strong arithmetic density and of the geometric positive-characteristic assertions on semisimplicity, Lefschetz isomorphisms and monodromy. We include the finite-image argument for the coefficient prime two. The three chapters can be read separately. All section and equation numbers are local to the chapter, or to the indicated part of Chapter~III.
+
+\subsection{Main results}
+
+Fix distinct primes \(p,\ell\). No restriction on the rank is imposed.
+
+\textbf{A. Strong arithmetic density.} Let \(X_0\) be a smooth geometrically connected variety over a finite field of characteristic \(p\). Fix a semisimple residual representation of the geometric fundamental group over a finite field of characteristic \(\ell\). In the space of semisimple \(\overline{\mathbf Q}_\ell\)-representations with that semisimplified reduction, with the topology of \href{https://epiga.episciences.org/9177/pdf\#page=4}{Esnault--Kerz, Conjecture 3.3}, the periodic points are dense in every closed subset stable under a positive power of Frobenius preserving the residual class.
+
+\textbf{B. Geometric Kashiwara assertions.} Over a separably closed field of characteristic \(p\), take separated schemes of finite type and coefficients in \(\overline{\mathbf Q}_\ell\). Proper direct images of semisimple perverse sheaves split into shifted semisimple perverse sheaves. For projective morphisms relative hard Lefschetz holds for every relatively ample class of a line bundle. For a morphism to a smooth curve with a chosen geometric closed point, the centered monodromy grades of shifted nearby cycles of a semisimple perverse sheaf on the punctured family, and of shifted vanishing cycles of a semisimple perverse sheaf on the total space, are semisimple. Chapter~III, Part~II, §§5--7 treats infinite-order eigenvalues and proper maps of total spaces.
+
+\subsection{Proof of the reduction and order of reading}
+
+\hyperref[chap:dj]{Chapter I} proves finite geometric image in equal characteristic by a compact Fourier calculation. In particular it gives the projective curve input in \hyperref[chap:ek]{Chapter II}, §1, in every required rank. A finite-residue local field of characteristic \(\ell\) is a Laurent series field by choosing its coefficient field and a uniformizer. The projective input has also been claimed independently in \href{https://github.com/Rogerhu12/Langlands/blob/7e29f9088bc712c148a2b9c7c6b8619a7ac14b37/function-field-langlands/source/Arthur-III/82-modular-finiteness.tex\#L82}{Rogerhu12, vol.~III, Theorem~82.2}. Chapter~I does not use that proof.
+
+Chapter~II, §3.1 passes to open curves. Lemma~3.1 gives the finite special fixed fibres. Lemmas~2.1 and 4.1 then give A by §5, even on singular closed subsets. Apply A on each smooth open support over a finite field in \hyperref[chap:ka]{Chapter III}, Part~I, §5 and Part~II, §§4 and 6. Specialization of the finite diagrams of Part~I, §6 and recovery of the other inertia summands in Part~II, §5 give the nearby assertion. For vanishing cycles use §7, taking the quotient before changing traits. Thus neither conjecture is assumed in the combined proof. In particular the finite-image argument uses characteristic-zero geometric Langlands for curves, independently of A and B.
+
+\clearpage
+\fancyhead[L]{\small\scshape I. Finite geometric image}
+\phantomsection\label{chap:dj}\pdfbookmark[1]{I. Finite geometric image}{ch-dj}
+
+\thispagestyle{plain}
+{\small\scshape\color{ink} Chapter I\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Finite geometric image in positive characteristic\\by a compact Fourier test\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} We propose a proof of de Jong's conjecture for arithmetic fundamental groups with Laurent series coefficients, including coefficient characteristic two. The argument transfers a characteristic-zero descent theorem through the traces of compactly supported cohomology on a pencil. A cancellation at a regular point of a geometric deformation ring removes the contribution of complexes supported in the special fibre.
+
+\subsection{De Jong's arithmetic fundamental group conjecture}
+
+\textbf{Full statement.} For a normal integral separated scheme of finite type over a finite field of characteristic \(p\), any finite coefficient field \(k\) of characteristic \(\ell\ne p\), and every continuous representation of the arithmetic étale fundamental group into \(\mathrm{GL}_m(k((t)))\), \(m\ge1\), the geometric image is finite. For \(\ell>2\) compare \href{https://arxiv.org/abs/math/0402184}{Gaitsgory, Theorem 3.6 and Appendix A} with \href{https://www.math.columbia.edu/~dejong/papers/ARITHFUN.dvi}{de Jong, Theorem 2.17}. We give a uniform argument which uses the characteristic-zero vanishing theorem and avoids the modular eigensheaf construction. The arithmetic image may be infinite. In ranks at most two see de Jong, Corollary~4.10. The case of particular interest is \(\ell=2\) in ranks greater than two.
+
+\textbf{Related work.} A separate public draft by \href{https://github.com/Rogerhu12/Langlands/blob/7e29f9088bc712c148a2b9c7c6b8619a7ac14b37/function-field-langlands/source/Arthur-III/82-modular-finiteness.tex\#L82}{Rogerhu12, vol.~III, Theorem~82.2}, proposes the reduced curve case in all coefficient characteristics distinct from the base characteristic, via modular eigensheaves. The argument below is independent of that draft.
+
+Our approach uses the characteristic-zero geometric vanishing theorem and the descent of the primed flag construction. One can ask for much less than descent with modular coefficients. The required equality is between two traces. Over a space of framed \textbf{geometric} deformations, a semilinear Frobenius fixes the given equal-characteristic point. A perfect obstruction complex supported over \(\ell\) has trace zero on the derived fiber there. This allows use of characteristic-zero points without requiring \emph{any} of those points to be fixed by Frobenius.
+
+\subsection{1. Reduction and the arithmetic point}
+
+In \href{https://www.math.columbia.edu/~dejong/papers/ARITHFUN.dvi}{de Jong, Conjecture 2.3 and Theorem 2.17}, let \(X\) be normal, integral, separated and of finite type over \(\mathbf F_q\), with \(q\) a power of \(p\). Let \(k\) be a finite field of characteristic \(\ell\ne p\), \(K=k((t))\), \(D=k[[t]]\), and \[
+ \rho:\pi_1(X)\longrightarrow \mathrm{GL}_m(K)
+\] continuous. We seek finiteness on the geometric fundamental group. Replace the ground field by its algebraic closure in the function field of \(X\). De Jong's reduction allows us to assume \(X\) is a smooth projective geometrically connected curve, \(\det\rho=1\), and \(\rho\) is absolutely irreducible on every open subgroup of the geometric fundamental group. Rank one, genus zero and genus one follow respectively from this determinant condition and the triviality or commutativity of the geometric group. Write \(g\ge2\) for the genus and assume \(m\ge2\).
+
+We spell out the passage through extensions in this reduction (de Jong, Lemma~2.16). In a short exact sequence with both subquotients of finite geometric image, take the intersection of their kernels \emph{inside the geometric group}. This is open there. In a basis compatible with the sequence, its image lies in the additive upper right block, of exponent \(\ell\). The maximal elementary abelian pro-\(\ell\) quotient of this subgroup is finite, since its continuous dual is \(H^1_{\mathrm{\acute et}}(Y,\mathbf F_\ell)\) for the corresponding connected finite étale cover \(Y\) of the geometric curve. Thus the whole geometric image is finite. No finiteness on the constant-field quotient is needed.
+
+By compactness the span of the translates of a lattice is a stable lattice. Pass to a connected finite étale cover killing its full residual action and take the further finite étale cover of §8 with positive \(p\)-rank. Enlarge constants as necessary for geometric connectedness, a rational point \(z\), the auxiliary data of §8 and \(q\equiv1\bmod\ell\), possible since \(p\ne\ell\). Rename the curve and constants. These steps preserve geometric absolute irreducibility and geometric finiteness descends by finite index. Enlarge \(k\) finitely so there is a nontrivial additive character \(\psi:\mathbf F_q\to k^\times\). We use its Teichmüller lift over \(O=W(k)\) and fix the embedding of \(O\) into \(\overline{\mathbf Q}_\ell\) when using characteristic-zero coefficients. Denote the arithmetic \(D\)-system by \(E\).
+
+The geometric action factors through the maximal pro-\(\ell\) quotient \(\Pi\) of \(\pi_1(X_{\overline{\mathbf F}_q})\), since \(1+t\mathrm{Mat}_m(D)\) is pro-\(\ell\). Use the surface presentation (SGA 1, XIII, Corollary 2.12, followed by maximal pro-\(\ell\) quotient) \[
+ \Pi=\langle a_i,b_i,\ 1\le i\le g\mid \prod_i [a_i,b_i]=1\rangle_{\mathrm{pro}\text{-}\ell}.
+\] Choose a lift \(h\) of geometric Frobenius in the arithmetic group, for instance using \(z\), and put \(\theta(\gamma)=h\gamma h^{-1}\) on \(\Pi\).
+
+\subsection{2. An equivariant trace calculation}
+
+Let \(A\) be a noetherian regular local ring, \(\ell\) a nonzero divisor in its maximal ideal, and \(A_0=A/\ell\) regular. Let \(\sigma\) be a local automorphism of \(A\) inducing the identity on its residue field \(L\). For a perfect complex \(C\) equipped with a \(\sigma\)-semilinear isomorphism \(\Phi\), write \[
+ \tau(C)=\sum_i(-1)^i\operatorname{tr}(\Phi,H^i(C\otimes_A^{\mathbf L}L)).
+\] If \(C[1/\ell]=0\), then \[
+ \tau(C)=0. \tag{1}
+\] Indeed \(\tau\) is additive on equivariant triangles by the long exact sequence. The ordinary truncations over \(A\) are perfect by regularity. Their cohomology modules are finite and killed by powers of \(\ell\). Filtering by these powers leaves a finite \(A_0\)-module \(M\) with semilinear isomorphism. It is perfect over \(A_0\). In \[
+ M\otimes_A^{\mathbf L}L
+ \simeq M\otimes_{A_0}^{\mathbf L}(A_0\otimes_A^{\mathbf L}L),
+\] the parenthesis has cohomology \(L\) in degrees \(-1,0\) with the same action, because the resolution by multiplication by \(\ell\) is equivariant with \(\sigma(\ell)=\ell\). Use its truncation triangle over \(A_0\) and tensor by \(M\). Both resulting terms are bounded and give equal traces with opposite signs. One can equally perform this truncation with the commuting right \(L\)-action retained, so the triangle computes traces over \(L\). No equivariant splitting is used.
+
+In detail, to avoid any coefficient issue in the last step one can compute the derived tensor by free resolutions of \(A_0\)-modules and of \(L\) over \(A\). The change-of-rings spectral sequence \[
+ \operatorname{Tor}^{A_0}_i(M,\operatorname{Tor}^{A}_j(A_0,L))
+ \Longrightarrow \operatorname{Tor}^{A}_{i+j}(M,L)
+\] is natural in all modules, including endomorphisms of \(L\) by scalar multiplication and transport by \(\sigma\). Its two rows on page two are identical as \(L\)-spaces with action. It is finite by regularity. This also proves (1) directly. In particular an equivariant map whose cone vanishes after inverting \(\ell\) has equal source and target traces on this derived fiber.
+
+\subsection{3. The framed deformation ring}
+
+Let \(S\) be the formal power series ring over \(O\) in the entries of matrices \(X_i,Y_i,U\) of size \(m\). Put \(A_i=I+X_i\), \(C_i=I+Y_i\), \(B=I+U\) and \[
+ R=S/\big(\prod_i[A_i,C_i]-I\big)
+\] using the entries of the indicated matrix. The tautological geometric representation \(T\) sends \(a_i,b_i\) to \(A_i,C_i\). It is continuous for the maximal ideal topology since the congruence group is pro-\(\ell\). The matrix \(B\) is an independent variable. There is an \(O\)-algebra automorphism \[
+ \sigma(B)=B,\qquad
+ \sigma(T(\gamma))=B^{-1}T(\theta\gamma)B . \tag{2}
+\] Indeed the displayed images are congruent to the identity, satisfy the relation and give the required map by continuity. The inverse uses \(\theta^{-1}\) and the opposite conjugation.
+
+The \(O\)-algebra map \(r:R\to D\) given by \(T=\rho|_\Pi\), \(B=\rho(h)\) is continuous and local, with \(r\sigma=r\). Set \(\mathfrak p=\ker r\), \(A=R_{\mathfrak p}\), \(L=\kappa(\mathfrak p)\subset K\). Thus \(\sigma\) acts trivially on \(L\). On the geometric system with fiber \(R^m\), (2) gives the semilinear action \(B\sigma\) of \(h\) since \[
+ (B\sigma)T(\gamma)(B\sigma)^{-1}=T(\theta\gamma).
+\] Here the base action is Galois transport by geometric Frobenius on the curve over the algebraic closure. Equivalently, at each finite level the congruence quotient of the ring is finite, and the semilinear operator and the matrices have finite order as permutations of the fiber. The splitting by \(h\) then extends continuously to \(\widehat{\mathbf Z}\) and the intertwining relation extends from its dense cyclic subgroup. This describes the descent maps, including their direction. It suffices to use just the single automorphism. Scalar extension by \(r\) gives the actual geometric Frobenius on \(E\).
+
+\textbf{Regularity at \(\mathfrak p\).} The lower right relation is redundant by determinant one of the commutator word, since its cofactor is a unit at the origin. We show that the remaining \(m^2-1\) equations have independent differentials modulo \(\ell\) at the point over \(K\). For the single pair \(a,b\) write \(d=aba^{-1}\), \(c=[a,b]\). Under infinitesimal variations \((I+\epsilon X)a,(I+\epsilon Y)b\) the logarithmic differential \(\delta c\,c^{-1}\) is \[
+ (1-\operatorname{Ad}_d)X+(\operatorname{Ad}_a-\operatorname{Ad}_c)Y .
+\] A matrix \(H\) annihilating this image under the full trace pairing centralizes \(d\) and satisfies \(a^{-1}Ha=c^{-1}Hc=bHb^{-1}\). Thus it centralizes \(ab\) and \(d\), hence \(a,b\). In the product the contributions are conjugated by the preceding partial products. Starting from the first pair an annihilator centralizes each successive pair, so is scalar by geometric absolute irreducibility. The full trace pairing is nondegenerate also when \(\ell\mid m\). The differential has rank \(m^2-1\) and image the traceless matrices. Deleting the lower right coordinate is an isomorphism on the latter.
+
+In the localization of \(S/\ell\) at the contracted prime the formal partial derivatives followed by evaluation in \(K\) annihilate the square of the maximal ideal. Hence these equations are independent in its cotangent space, including at this possibly nonclosed prime. Both ambient localizations of \(S\) and \(S/\ell\) are regular, with \(\ell\) part of a regular system of parameters of the former. Together with \(\ell\) the equations are part of such a system. This proves precisely the hypotheses on \(A,A/\ell\) in §2.
+
+By absolute irreducibility there are \(m^2\) elements of \(\Pi\) whose matrices span \(\mathrm{Mat}_m(K)\) after applying \(r\). Let \(\delta\) be the determinant of their coordinate columns over \(R\), so \(\delta\notin\mathfrak p\). For any continuous local homomorphism from \(R\) to the valuation ring of a finite extension of \(\operatorname{Frac}O\) where \(\delta\) is nonzero, the resulting geometric characteristic-zero system is absolutely irreducible.
+
+We will use the following detection criterion. If a perfect \(R\)-complex vanishes rationally under all such homomorphisms, it vanishes over \(A[1/\ell]\). Indeed \(S\otimes_O\overline{\mathbf Q}_\ell\) is Jacobson with closed points given by evaluations of the finitely many variables in the maximal ideal of \(\overline{\mathbf Z}_\ell\) (see \href{https://epiga.episciences.org/9177/pdf}{Esnault--Kerz, §2 before Proposition 2.1 and proof of Proposition 6.2}, citing Gabber--Loeser, Propositions A.2.2.2 and A.2.2.3). These values lie in a common finite extension. Take the quotient for \(R\) and invert \(\delta\). A nonempty support there contains a closed point, at which derived Nakayama detects nonvanishing. Faithful flatness on extending the fraction field and then localization give the assertion. Frobenius need not preserve \(\delta\).
+
+\subsection{4. Coefficients and the torsion kernel}
+
+Let \(\Lambda\) be a complete noetherian local ring with finite residue field of characteristic \(\ell\). Put \(\Lambda_a=\Lambda/\mathfrak m_\Lambda^a\). We first construct a kernel at each finite level. All compact cohomology used for the comparison will be taken on schemes.
+
+Let \(V\) be a free lisse \(\Lambda\)-system of rank \(m\) on the geometric curve. On a scheme carrying a family of torsion sheaves of length \(d\) we need the pullback of the Laumon kernel \(\mathcal L^d_V\). Its normalization on the locus of distinct support is degree zero, the tensor product of the fibers at the points, descended by permutation. The following construction also specifies its functoriality.
+
+Work first at a finite coefficient level \(\Lambda_a\). Frame the \(d\)-dimensional vector space of sections of the torsion sheaf to obtain a scheme chart of the torsion stack, smooth of dimension \(D_0=d^2\). One can use the open in the Quot scheme of \(\mathcal O_X^d\) where the induced map on sections is an isomorphism. Étale locally on the support divisor space choose lifts of the support points in a trivializing étale neighborhood of \(V_a\), with separate labels for the distinct points. The corresponding map on symmetric powers is étale around the chosen divisor. Indeed the completed local description at the divisor is the product of the corresponding symmetric powers of the formal neighborhoods, unchanged by the chosen lifts. Restrict to the open where distinct support points have distinct images. Torsion sheaves and their flags over the divisor then transfer by the same identification on infinitesimal neighborhoods.
+
+With these trivializations, for each allocation \(d_1+\cdots+d_m=d\) of nonnegative lengths take the proper map of partial flags of the torsion sheaf with successive quotient lengths \(d_i\). Take the sum of the direct images of the constant \(\Lambda_a\) from these sources. On the distinct locus this is precisely the prescribed tensor system in the chosen basis. Both source and target on framed charts are smooth of dimension \(D_0\). For a scheme calculation choose a function regular and étale near the support and taking distinct values at the distinct points, by Riemann--Roch with prescribed first jets and poles elsewhere. The framed chart maps étale locally to \(\mathrm{Mat}_d\) by the multiplication operator. The étale assertion follows from unique lifting along the identified infinitesimal support neighbourhoods. Flags correspond to invariant flags. The incidence scheme is the vector bundle of endomorphisms preserving the flag over the partial flag variety, of total dimension \(d^2\). In stack terms the successive extension stacks are smooth with relative dimension zero by \(\operatorname{Ext}^2=0\) and torsion Euler pairing zero on a smooth curve, and framing adds \(d^2\). The maps are small. For partitions \(\nu_x\) of the local lengths at \(b\) distinct support points, put \(s(\nu)=\sum_i(i-1)\nu_i\). The codimension is \[
+ d-b+2\sum_x s(\nu_x).
+\] Indeed the dimension of the automorphism group at one support point is \(\sum_{i,j}\min(\nu_i,\nu_j)=|\nu|+2s(\nu)\) and each point contributes one moving parameter. The fiber dimension is at most \(\sum_x s(\nu_x)\), by refinement to full flags and the Springer fiber dimension formula. This gives strict smallness off the distinct locus.
+
+Here is the integral descent argument. On a common chart \(Y\), let \(f_j:X_j\to Y\) be two flag maps as above, \(j=1,2\), let \(Z=X_1\times_Y X_2\) and let \(U\) denote distinct support. Thus \(\dim Z\le D_0\) and \(\dim(Z-Z_U)\le D_0-1\). For any finite \(\Lambda_a\)-module \(H\), consider restriction from \(Y\) to \(U\) in \[
+ R\operatorname{Hom}_Y(Rf_{1!}\Lambda_a,Rf_{2!}H).
+\] Its source has no negative cohomology and its homotopy fibre lies in degrees at least two. Indeed, for \(H\) the residue field \(\kappa\), derived scalar adjunction and proper coefficient change \href{https://stacks.math.columbia.edu/tag/0GL6}{Stacks, 0GL6} reduce to \(\kappa\) throughout. By proper adjunction, base change and smooth duality on \(X_2\) the source becomes \[
+ R\operatorname{Hom}_{\kappa}
+       (R\Gamma_c(Z,\kappa)[2D_0](D_0),\kappa).
+\] Restriction is dual to extension by zero from \(Z_U\), so the fibre has the same formula with the boundary in place of \(Z\). Both bounds follow from cohomological dimension. A composition series for \(H\) now gives the bounds over the original ring by exact triangles. In particular take \(H=\Lambda_a\).
+
+Restriction to the distinct locus is an isomorphism on degree zero, and negative Hom groups vanish. This computation requires no self-injectivity of \(\Lambda_a\). It applies also on smooth frame overlaps with an adjusted common dimension.
+
+For clarity, the uniqueness used here is on the smooth charts of the
+torsion stack before pullback to a parameter scheme. Take two choices of
+frame and of local bases and form their common smooth refinement. There
+the prescribed change of basis on the distinct locus and its inverse
+extend uniquely by the Hom calculation. Their composites are the
+identities by the same uniqueness, and on triple overlaps it gives the
+cocycle condition. The spaces of such equivalences have no higher
+homotopy groups, since their positive homotopy groups are negative Hom
+groups. Thus this descent datum gives a complex by descent for complexes
+of sheaves. Its transition maps can now be pulled back even to a family
+supported entirely over the collision locus. No faithfulness of
+restriction to the distinct locus on such a family is required.
+
+One can also trivialize the frame torsor Zariski locally on each scheme carrying a family and use the unique equivariance over the change-of-frame scheme. Proper base change and uniqueness give compatibility with derived coefficient changes and with isomorphisms of lisse systems, including semilinear ones. The finite-level objects are constructible of finite Tor dimension by proper pushforward and finite cohomological dimension. Their compatible system gives the adic kernel. For the limit and rationalization see also Bhatt--Scholze, Lemma 3.5.5, Example 6.5.2, Proposition 6.8.14 and Remark 6.8.15. For \(d=0\) take the constant line.
+
+\textbf{Rational comparison using ordered flags.}
+Let \(\Lambda\) now be a coefficient DVR of mixed characteristic. On a smooth framed chart let \(f\) forget a full flag of the torsion sheaf and let \(h_i\) record the support of its \(i\)-th length-one quotient. Form
+\[
+ S_a=Rf_!\left(\bigotimes_{i=1}^d h_i^*V_a\right),
+ \qquad L_a=\mathcal L^d_{V_a}.
+\]
+On distinct support \(S_a\) is a direct sum over all orderings of the points. Each summand identifies canonically with \(L_a\) by permuting the degree-zero factors. Thus there are a diagonal map \(i_a:L_a\to S_a\), a sum map \(r_a:S_a\to L_a\), and an action of \(\mathfrak S_d\) on \(S_a\) permuting the orderings with their factors.
+
+All these maps extend uniquely to the chart. Indeed, use the same local trivializations as above. The supports of the successive quotients lift on the chosen neighborhoods, and there \(S_a\) becomes a sum of full-flag direct images of constants. The Hom calculation applies to any pair of full or partial flag maps, so the extensions agree on overlaps, commute with reductions and satisfy
+\[
+ r_a i_a=d!\operatorname{id}_{L_a},\qquad
+ i_a r_a=\sum_{\gamma\in\mathfrak S_d}\gamma .
+\]
+The group law extends by the same uniqueness. This uses no division at finite level.
+
+Take the compatible limit. The negative Hom vanishing also removes ambiguity in passing these maps and identities to the limit. More explicitly, for any two such adic complexes \(P,Q\), mapping from \(P\) into \(Q=\mathbf R\!\varprojlim Q_a\) and applying derived coefficient adjunction gives the homotopy limit of the levelwise mapping complexes. The possible \(\varprojlim^1\) term in degree zero vanishes because the degree \(-1\) groups vanish. The full-flag complex in this limit is the proper pushforward of the corresponding tensor system by proper coefficient change. See Bhatt--Scholze, Lemmas~3.5.5--6 and Proposition~6.6.11.
+
+After extending to the characteristic-zero field divide the sum map by \(d!\). The rationalized \(L_a\)-system is therefore the summand of the full-flag complex cut out by the averaging idempotent. The full-flag complex, shifted by \([D_0]\), is the intermediate extension of its distinct-support restriction. Indeed the full-flag source is smooth and the coefficient system lisse, and strict smallness gives the strict stalk bounds for this pushforward and its Verdier dual. The same intermediate extension property holds for its direct summand. Removing the common shift gives precisely the Laumon kernel of \href{https://arxiv.org/pdf/math/0012255\#page=6}{Frenkel--Gaitsgory--Vilonen, §2.1}. The comparison is compatible with frame changes and transport by uniqueness on distinct support. Only finite-level trivializations were needed.
+
+For the finite-ring trace formula we also need the arithmetic finite-level object itself. When \(V_a\) is arithmetic make the same construction over \(\mathbf F_q\) on étale charts (the sheaf of bases of \(V_a\) is finite étale). The Hom calculation is geometric. Taking derived Galois invariants gives the required arithmetic calculation in degree zero, since both geometric negative Hom groups vanish. Thus degree-zero maps are precisely the invariant maps and existence and uniqueness pass to these charts. The descended arithmetic complex has the geometric pullback and Frobenius action constructed above. At a \(k_v\)-rational point one can use the finite étale sheaf of isomorphisms between \(V_a\) and the pullback of its arithmetic fibre to the curve over \(k_v\), taking the identity point over the given point. This gives the local germ comparison equivariantly. These constructions apply at every finite level of \(E\).
+
+Two consequences will be used for traces. Disjoint supports give the exterior tensor product, by the flag descriptions or uniqueness from the distinct locus. At one point the stalk with its action depends only on the local torsion module and the action on the coefficient fiber. To see the arithmetic assertion, work on the strict neighborhood of the divisor concentrated there, with the trivialization lifted from the fiber at the support point. At each finite level this is possible on an étale neighborhood. Its Frobenius transport differs by the corresponding fiber matrix, since the coefficient system is locally constant and the lifts have the same germ at the support point. The unique extension argument gives the action on the kernel. Thus for a rational torsion sheaf, the trace is the product over closed places \(v\) of the local traces for the single matrix \(\rho(\operatorname{Fr}_v)\) and the local module at \(v\). For a Frobenius orbit this uses the alternating trace of a cyclic permutation of tensor factors with transport, equal to the alternating trace of the composite on one factor. This identity follows on finite free complexes by the signed permutation rule. It applies after passing to \(K\) as well.
+
+\subsection{5. Descent in characteristic zero and equality of traces}
+
+Write \(\Omega=\Omega_X^1\). For a bundle \(M\) of rank \(m\) over \(\mathbf F_q\) put \(d=\deg M-m(m-1)(g-1)\). For a nonzero map \(s:\Omega^{m-1}\to M\) take the scheme \(Y_{M,s}\) of
+
+\begin{itemize}
+\item
+  full-rank coherent subsheaves \(J\subset M\) of colength \(d\),
+\item
+  flags \(0=J_0\subset J_1\subset\cdots\subset J_m=J\) with chosen identifications \(\Omega^{m-i}\simeq J_i/J_{i-1}\) giving \(s\) on the first piece.
+\end{itemize}
+
+For \(d<0\) this is empty. These are separated schemes of finite type also in families of \(s\), by the torsion Quot scheme, then flag Quot schemes with the subbundle conditions and the isomorphisms of the graded lines. The embedding in the fixed \(M\) leaves no automorphisms. Let \(\operatorname{ev}\) sum the adjacent two-step extension classes in \(H^1(X,\Omega)\) using the trace to the ground field. Fix the sign of this identification to agree with the residue character of §6, equivalently choose the additive character or its inverse throughout. Use the unshifted integrand \[
+ \mathcal I_V=\operatorname{ev}^*\mathrm{AS}_{\psi}\otimes \mathcal L^d_V(M/J).
+\] All cohomology here and below is taken geometrically. For a family over a scheme of sections \(H\), with flag projection \(u\), set \(P_V=Ru_!\mathcal I_V\). At an arithmetic pair write \(p_E(M,s)\) for the alternating Frobenius trace on the \(K\)-fiber.
+
+\textbf{Characteristic-zero input.} Call \(M\) high if \(d\ge d_0\) and \(\operatorname{Hom}(M,L_{\mathrm{est}})=0\) for the sufficiently positive line and sufficiently large bound in \href{https://arxiv.org/abs/math/0012255}{Frenkel--Gaitsgory--Vilonen (FGV), §§3.1--3.4}. Choose \(\deg L_{\rm est}>3m(g-1)\) over the ground field, with \(\deg\) here the usual line bundle degree. Indeed in rank \(k\le m\) with \(\operatorname{Hom}(M,L_{\rm est})=0\) Riemann--Roch gives \(\deg_{\rm usual} M\ge k(\deg L_{\rm est}+1-g)\). Subtracting \(k(k-1)(g-1)\) still gives more than \(mk(2g-2)\), and a nonzero map \(M\to\Omega^k\) would yield a nonzero map to \(L_{\rm est}\), contradicting the hypothesis. This gives the other condition in FGV §3.2 by Serre duality. Choose the bound over the ground field, increasing \(d_0\) to make \(\dim\operatorname{Hom}(\Omega^{m-1},M)\ge2\) by Riemann--Roch. Every fixed \(M\) becomes high after sufficiently positive twisting by \(z\). For \emph{every} absolutely irreducible geometric \(\overline{\mathbf Q}_\ell\)-system \(V\) of rank \(m\), the complex \(P_V\) over nonzero sections of a fixed high \(M\) is geometrically constant, meaning pulled back from the point. Indeed it is FGV §3.1 with the componentwise shift and twist omitted. FGV Lemma 3.5, Theorem 3.9 and §3.10 give the assertion using their Conjecture 2.3, proved for characteristic-zero coefficients by \href{https://arxiv.org/abs/math/0204081}{Gaitsgory, §§1--2 and Appendix}. To match the two conventions for the averaging functor, Gaitsgory Lemma 1.5(2) gives the vanishing of the two-variable kernel on the product of bundle stacks. Its transpose vanishes as well, so either orientation gives the required vanishing. Neither an arithmetic structure on \(V\) nor an integral form of the FGV descent is involved. A detail concerning the auxiliary arithmetic example in FGV §6.9 is addressed in §8 below.
+
+\subsubsection{5.1. Compact cohomology in the pencil}
+
+For two independent rational sections \(s_0,s_1\) of a fixed high \(M\), put \(s(u)=(1-u)s_0+us_1\). This is nonzero for every geometric \(u\). Let \(Y\to\mathbf A^1\) be the resulting family of flag schemes. For each \(b\in\mathbf F_q\) take the integrand on the geometric \(Y\) at level \(\Lambda_i=R/\mathfrak m_R^i\) to be \[
+ \mathcal I_{T_i}\otimes \mathrm{AS}_{\psi}(bu),
+\] where \(T_i\) is the reduction of \(T\) and the last factor is pulled back from the pencil. These are constructible, uniformly bounded with finite Tor amplitude by the proper flag descriptions, and carry the semilinear transport of §3 by §4. Their scalar changes are the corresponding integrands over the new rings. Write \(O'\) for a complete coefficient DVR receiving a continuous local map from \(R\), and \(K'\) for the integrand over its fraction field obtained by applying that map. We use either the characteristic-zero maps of §3 or \(r\) in this notation.
+
+For the whole space, a fibre, or a tensor product with an integral Artin--Schreier line, form the finite-level compact cohomologies \(C_i\). They are perfect over \(\Lambda_i\). Indeed \href{https://stacks.math.columbia.edu/tag/0GLH}{Stacks, 0GLH} gives finite cohomology, and \href{https://stacks.math.columbia.edu/tag/0GL5}{0GL5} plus finite cohomological dimension bounds the Tor amplitude by testing on modules. \href{https://stacks.math.columbia.edu/tag/0GL6}{0GL6} gives derived coefficient change for \textbf{arbitrary} maps to finite torsion rings. In particular \[
+                    C_{i+1}\otimes^{\mathbf L}\Lambda_i\simeq C_i.
+\] All operations here are on finite-type separated schemes over an algebraically closed field with \(\ell\) invertible.
+
+For precision, these data give a bounded finite free \(R\)-complex \(C\) with an actual semilinear chain map representing transport. Choose minimal finite free representatives at each level by cancelling unit entries of the differential. Their degrees and ranks are identical because reduction to \(k\) has zero differential. Represent each transition after reduction by a chain map. It is an isomorphism of modules termwise since its reduction to \(k\) is, so choose lifting bases to make the reductions identical. Now pass to the inverse limit. To lift transport, represent its derived class at level \(i+1\) by a chain map. Its reduction and the already chosen map at \(i\) are homotopic, since the source after scalar twist is bounded free. Lift the homotopy matrices and subtract the corresponding homotopy boundary upstairs. This makes the maps agree strictly. Taking the limit gives the claimed map, with no regularity requirement on \(R\).
+
+After a continuous local map \(R\to O'\) as above, reduce modulo each power of the target uniformizer. The map factors through a finite level of \(R\) and 0GL6 computes the reduction of \(C\otimes_R O'\) there. Hence rationalizing gives the usual compactly supported cohomology of \(K'\) by the adic definition over a DVR. One can see the inverse limit directly on bounded finite free terms, which have surjective transitions. There is no use of an ordinary direct image on the affine base with universal coefficients.
+
+\subsubsection{5.2. Vanishing of nonconstant modes}
+
+Write \(C_b\) for the resulting perfect complex on the total space, with its semilinear endomorphism. If \(b\ne0\), every characteristic-zero evaluation with \(\delta\ne0\) is acyclic after rationalization. Indeed projection to the pencil and the projection formula reduce this assertion to the compact cohomology of the affine line with a nontrivial Artin--Schreier character times a constant complex. On the covering affine line \(x\mapsto x^q-x\) the only compact cohomology is the top class, on which all translations act trivially. The required character summand therefore vanishes.
+
+By the criterion of §3, \(C_b\) vanishes over \(A[1/\ell]\) for \(b\ne0\). Equation (1), applied over \(A\), makes its alternating trace on the derived \(L\)-fibre zero. Extending to \(K\) gives the same trace as the specialization through \(D\), since \(r\sigma=r\). To calculate it, first reduce through \(D/(t^N)\) for each \(N\). The arithmetic kernels of §4 give precisely this specialization with linear Frobenius. Apply the \href{https://stacks.math.columbia.edu/tag/03V3}{finite-ring trace formula} on \(Y\) and on each rational fibre. Grouping rational points according to \(u\) gives the trace on \(Y\) as the sum of the fibre traces multiplied by \(\psi(bu)\). The identities pass to \(D\) by completeness, since the traces are alternating traces on finite free representatives and commute with reduction. Thus in \(K\), \[
+ \sum_{u\in\mathbf F_q}\psi(bu)p_E(M,s(u))=0
+ \qquad(b\in\mathbf F_q^\times).
+\] Fourier inversion uses only that \(q\) is invertible. The function of \(u\) is constant. Compare dependent nonzero sections through a third independent section, available by the dimension bound. This proves
+
+\[
+ p_E(M,s_0)=p_E(M,s_1)\qquad\text{for all rational nonzero sections of a high }M. \tag{3}
+\] The calculation used compact cohomology on the pencil and compared the resulting fibre traces. The complexes \(C_i\) themselves need not vanish after reduction.
+
+\subsection{6. Identifying the trace and constructing the function}
+
+Let \(F=\mathbf F_q(X)\), \(\mathbf A\) its adeles, and \(F_v,\mathcal O_v,\pi_v,q_v\) the completion, valuation ring, uniformizer and residue cardinality at \(v\). Use the convention of \href{https://arxiv.org/abs/alg-geom/9703022}{Frenkel--Gaitsgory--Kazhdan--Vilonen (FGKV), §§2--5}. For \(J^0=\bigoplus_{i=0}^{m-1}\Omega^i\) use the twisted matrix group \(G\) with \((i,j)\)-entry in \(\Omega^{j-i}\). Its matrices are transposes of the maps on \(J^0\) with the usual column convention. Let \(N\) be the upper unipotent, \(K_v=G(\mathcal O_v)\), and \[
+ \Psi_v(n)=\psi\left(\operatorname{Tr}_{k_v/\mathbf F_q}
+                 \operatorname{Res}_v\sum_{i=1}^{m-1}n_{i,i+1}\right).
+\] Here indices for matrix entries run from 1 to \(m\). The product \(\Psi\) is trivial on \(N(F)\) by the residue theorem and on \(N(\prod_v\mathcal O_v)\). A rational differential identifies the rational and adelic groups with ordinary general linear groups. Integral subgroups are specified by the indicated local lattices.
+
+\subsection{\texorpdfstring{6.1. A local identity over \(D\)}{6.1. A local identity over D}}
+
+For \(C=\rho(\operatorname{Fr}_v)\in\mathrm{GL}_m(D)\) put \[
+ W_{C,v}(n\pi^\lambda k)=
+ \begin{cases}
+ \Psi_v(n)\,q_v^{\sum_i(i-1)\lambda_i}\,s_\lambda(C),
+             &\lambda_1\ge\cdots\ge\lambda_m,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\] Here \(n\in N(F_v)\), \(k\in K_v\), and \(s_\lambda\) is the integral Schur character, allowing determinant powers of either sign. This is the characteristic-zero character polynomial evaluated over \(D\). The powers of \(q_v\) are all 1 in \(D\). Iwasawa decomposition gives the expression and dominance makes it well defined, since the stabilizer in \(N\) is in the kernel of \(\Psi_v\). In the nondominant case the stabilizer already contains a simple-root entry on which the character is nontrivial.
+
+For an integral nonsingular matrix \(H\) let \(L_{C,v}(H)\) be the trace of the local kernel of §4 on the torsion module of its cokernel with fiber Frobenius \(C\). Set it to zero for nonintegral matrices. Transposition does not change the elementary divisors. We need \[
+ \sum_{u\in N(F_v)/N(\mathcal O_v)}
+ \Psi_v(u)\,L_{C,v}(u^{-1}H)=W_{C,v}(H)
+ \qquad\text{if the last row of }H\text{ is integral}. \tag{4}
+\] The support of the summands is finite, since \(u^{-1}H\) integral bounds the entries of \(u^{-1}\) by \(H^{-1}\). Both sides transform by \(\Psi_v\) on the left under \(N\) and are invariant on the right under \(K_v\). The final Iwasawa exponent is the minimum valuation of the last row in local frames. Thus for the stated domain it is enough to consider dominant nonnegative \(\lambda\), the other cases being forced to zero. We also need the right standard double coset operator, the sum over right \(K_v\)-cosets in \(K_v\operatorname{diag}(\pi_v,1,\ldots,1)K_v\), to act on \(W_{C,v}\) by \(\operatorname{tr} C\).
+
+Here is an integral transfer of (4). Its characteristic-zero version is FGKV (4.4)--(4.6), with the value specified by FGKV, equation (2.3). The local computation uses only the fiber matrix. More explicitly, FGKV Proposition 3.1 gives the local IC expansion (4.6) with coefficients the Schur characters of the matrix, and their §5 proves the Whittaker integral for each basis function. This applies also to a geometrically constant coefficient system with an arbitrary single Frobenius matrix. The local expansion comes from the tensor power and symmetric group decomposition in characteristic zero and imposes no global irreducibility condition. A nonsemisimple matrix has the same character values as its semisimplification.
+
+Lift the entries of \(C\) to a matrix \(\widetilde C\) over \(O[[w]]\) reducing to \(C\) modulo \(\ell\), \(w\mapsto t\). The determinant is a unit. Take the geometrically constant system over the residue field \(k_v\) with geometric Frobenius \(\widetilde C\). This is continuous since the finite coefficient quotients have finite groups of invertible matrices. The local kernel may be evaluated at the rational point over \(k_v\) on the base changed curve. By §4 the local traces are traces of endomorphisms of perfect \(O[[w]]\)-complexes and specialize as such. For each \(w=\ell^j\), \(j\ge1\), (4) holds on inverting \(\ell\) by the characteristic-zero formula, with the lifted additive character. Both sides for any fixed matrix argument are finite expressions in \(O[[w]]\), including the integral Schur characters and any negative determinant powers. A nonzero bounded power series cannot vanish at all \(\ell^j\), as seen from its lowest nonzero term for large \(j\). The identity therefore holds over \(O[[w]]\) and reduces to (4) over \(D\). This step lifts just one local matrix at a time.
+
+One can also justify the use of the local expansion directly. Choose the lifts of the entries at \(w=0\) with nonzero discriminant, possible since the allowed products of residue classes are Zariski dense in characteristic zero. At all sufficiently large \(j\) the specializations then have distinct eigenvalues \(c_i\). Diagonalize over a finite extension. In the constant geometric system the Frobenius on the summand of §4 for lengths \(d_i\) acts on its coefficient by \(\prod_i c_i^{d_i}\), first on distinct support and then by uniqueness. The trace on the flag fibre is this weight times the number of rational flags, by the trace formula. With spherical measure giving \(K_v\) volume one this count is the convolution of the indicators \(Z_{d_i}\) of integral nonsingular matrices of determinant valuation \(d_i\), by the chain of lattices description. In FGKV §5 notation, \[
+       Z_r=q_v^{(m-1)r/2}H_{(r,0,\ldots,0)} .
+\] Indeed at a dominant integral diagonal of nonnegative weight \(\lambda\) with \(|\lambda|=r\), the Whittaker integral of \(Z_r\) is one for \(\lambda=(r,0,\ldots,0)\) and zero otherwise. Integrality of \(u\pi^\lambda\) amounts to \(u_{ij}\in\pi^{-\lambda_j}\mathcal O_v\), so a positive \(\lambda_j\) for \(j\ge2\) kills the corresponding simple character integral. Negative diagonal valuations give zero. Apply FGKV Theorem 5.2, including its normalization (5.4). Under normalized Satake, multiplying the single-row characters and summing with the weights \(\prod_i c_i^{d_i}\) gives \(s_\lambda(C)\) as the coefficient of the character indexed by \(\lambda\), by the Cauchy identity. Inverting the transform by (5.4) gives exactly (4), since \((m-1)|\lambda|/2-\langle\lambda,\varrho\rangle=\sum_i(i-1)\lambda_i\). This verification only uses the local spherical transform and the partial flag construction.
+
+For the standard Hecke eigenvalue one can calculate directly. The right cosets have upper triangular representatives with \(\pi_v\) in diagonal position \(i\), all other diagonal entries 1, and arbitrary residue representatives in row \(i\) strictly to the right, all remaining entries zero. Indeed these correspond to the hyperplanes modulo \(\pi_v\) by the first nonzero coordinate of the defining linear form. At \(\pi^\lambda\) with \(\lambda\) dominant, these \(q_v^{m-i}\) representatives contribute the value at \(\pi^{\lambda+e_i}\) since the resulting left unipotent entries are integral by dominance. The other \(\lambda\) need no check by left equivariance and right invariance of the Hecke transform. Thus the integral Pieri identity gives the eigenvalue \(q_v^{m-1}\operatorname{tr} C=\operatorname{tr} C\) over \(D\). This explicit calculation keeps track of the volume convention. For the unscaled right coset sum, the extra \(q_v^{m-1}\) relative to the eigenvalue printed in FGKV Theorem 2.1 matters in characteristic zero. It is a degree twist and disappears over \(D\).
+
+\subsubsection{6.2. The adelic sum}
+
+Put \(W(x)=\prod_v W_{\rho(\operatorname{Fr}_v),v}(x_v)\), and write \(G_r,N_r\) for the first \(r\) indices. Define \[
+ f(x)=\sum_{\gamma\in N_{m-1}(F)\backslash G_{m-1}(F)}
+                   W(\operatorname{diag}(\gamma,1)x). \tag{5}
+\] We check finiteness and the identity \[
+ f(x)=p_E(M,s) \tag{6}
+\] whenever \(x\) represents a bundle with regular nonzero section. Choose a generic frame \(J^0_F\simeq M_F\) and local integral frames \(J^0_{\mathcal O_v}\simeq M_{\mathcal O_v}\), so \(x_v\) is the transpose of the generic-to-local matrix. The last generic basis map is a rational \(s:\Omega^{m-1}\dashrightarrow M\). It is regular precisely when the last row is integral everywhere. The left rational action changes the generic frame and the right integral action changes the local frames.
+
+For this fixed \((M,s)\) the generic complete flags with graded identifications and specified last basis map are parametrized by the cosets in (5). Indeed all changes preserving that map form the rational mirabolic, and quotient by upper unitriangular changes eliminates the translations in its last column, leaving the indicated quotient. For a representative set \(H=\operatorname{diag}(\gamma,1)x\). An actual flag in §5 with this generic data is specified by the local choices \[
+ u_v\in N(F_v)/N(\mathcal O_v),\qquad u_v^{-1}H_v\ \text{integral}.
+\] Indeed take frames of \(J\) adapted to the flag and graded identifications. In transposed coordinates the factorization into generic-to-local transition for \(J\) and inclusion into \(M\) is \(H_v=u_v(u_v^{-1}H_v)\). Changes of adapted integral frames are exactly the indicated quotient. Conversely these lattices, equal to the given ones almost everywhere, glue to \(J\) and its flag by intersecting the generic flag with the local lattices. The graded identifications are integral isomorphisms by the unipotent form. The determinant fixes the prescribed colength. The local torsion modules are the cokernels just used. The adjacent extension classes are represented by the first superdiagonal entries of the transition matrices, and the trace on \(H^1(\Omega)\) is the sum of local traced residues. This is also the computation of FGKV Proposition 4.1.
+
+More explicitly, this is the fibre of the representable morphism of
+FGV \S3.1 over a \emph{specified} pair. An identification of the target
+with that pair is part of a point of the fibre. Taking the image of the
+embedding therefore identifies the source with a subsheaf of the fixed
+bundle. Its flag is saturated in that subsheaf, with no saturation
+condition in the ambient bundle. For each coset fix a rational adapted
+frame once. The local lattices just constructed give a subsheaf by taking
+the kernel of the map from \(M\) to the direct sum of their finite-length
+local quotients. These quotients are defined over the local rings since
+each is killed by a power of the corresponding maximal ideal.
+Intersection with the rational flag recovers its saturated steps inside
+this subsheaf, and the graded identifications are determined by their
+generic values. This inverts the construction on rational points without
+a further quotient.
+
+For each fixed \(H\) all but finitely many factors have just the trivial choice. The flag scheme has finitely many rational points. By (4) each nonzero summand in (5) requires actual choices at every place, so the sum is finite. The compact-support trace formula over the finite rings \(D/t^a\) (\href{https://stacks.math.columbia.edu/tag/03V3}{Stacks Project, Theorem 64.20.4}), followed by the compatibility of perfect traces with reduction for all \(a\), identifies \(p_E(M,s)\) with the sum over the actual rational flags. No automorphism orders are divided out because \(M,s\) are fixed. Apply §4 and then (4) to the local choices for each generic flag to get (6).
+
+For arbitrary \(x\), multiply by a central idele with effective divisor large enough to clear the poles of its rational section. By the determinant shift in the Schur formula and \(\det\rho=1\), \(W\) is invariant by every central idele, since \(q_v=1\) in \(D\). This proves finiteness in general and central invariance of \(f\). Right spherical invariance holds termwise. The standard Hecke eigenvalue is \(\operatorname{tr}\rho(\operatorname{Fr}_v)\) by §6.1, since applying a finite right coset sum involves only a finite union of contributing indices.
+
+For \(\alpha\in G(F)\) the frames \(x,\alpha x\) give the same \(M\) with two rational sections. A common effective central twist makes both regular, and adding a sufficiently large multiple of \(z\) puts the twisted bundle in the high open. A central matrix \(\pi_v^j I\) gives the twist by \(jv\) in the chosen transposed convention. Equations (3), (6) and central invariance give \(f(\alpha x)=f(x)\).
+
+\subsubsection{6.3. Nonvanishing and cuspidality}
+
+For \(0\le r<m\) let \(f_r\) be the sum in (5) with \(G_r,N_r\) and the remaining identity block, so \(f_0=W\) and \(f_{m-1}=f\). These are finite subsums by the injection on rational cosets. Take \(u(a)\) with entries \(a_i\) above the diagonal in column \(r+1\), \(1\le i\le r\), and identity elsewhere. Average \(f_r(u(a)x)\Psi(u(a))^{-1}\) on the additive adelic quotient by rational points, with total mass 1. In a term \(\gamma\) the resulting character is the residue pairing of the last row of \(\gamma\) minus the last unit row with \(a\). This character is trivial exactly when that difference is zero. For a nonzero row difference choose a single local entry making its traced residue nontrivial. The expression is periodic by the residue theorem. The surviving cosets, with last row the unit row, are parametrized by \(N_{r-1}(F)\backslash G_{r-1}(F)\) by eliminating their last column. The average equals \(f_{r-1}(x)\). All averages are finite on compact quotients after passing to open subgroups, with denominators powers of the ground characteristic. On a compact set of representatives only finitely many summands contribute, by right spherical invariance of each term and pointwise finiteness. Since \(W(1)=1\), \(f\) is nonzero.
+
+For completeness, fix a maximal parabolic radical \(U\) consisting of the upper right \(r\) by \(m-r\) block, \(0<r<m\). It is additive. Group the summation indices of (5) into orbits under the rational subgroup of \(U\) in the first \(m-1\) indices acting on the right. Each orbit sum is invariant under left translation of its argument by \(U(F)\), since the remaining last-column translation conjugates into \(N(F)\) and contributes character 1. Only finitely many orbits matter on a compact set of representatives of \(U(F)\backslash U(\mathbf A)\).
+
+For a representative \(\gamma\) write the rational Bruhat decomposition \[
+ \operatorname{diag}(\gamma,1)=n\,d\,w\,b
+\] in the first \(m-1\) indices, where \(n\) is upper unitriangular, \(d\) diagonal, \(w\) a permutation and \(b\) upper triangular. The permutation fixes the last index. In the ordered set \(1,\ldots,m\) mark the images under \(w\) of \(1,\ldots,r\). Some marked position \(i\) is followed by an unmarked position \(i+1\), since the final position is unmarked. Consequently \(wUw^{-1}\) contains the simple root subgroup \(i,i+1\), and \(b\) normalizes \(U\). There is a rational one-parameter subgroup of \(U\) conjugated by \(\operatorname{diag}(\gamma,1)\) into \(N\) with nontrivial \(\Psi\) on its adelic points. Indeed take the inverse image of that simple root under \(wb\), and use that \(d\) scales its parameter by a nonzero rational scalar while \(n\) does not change the character. This same character works for every representative \(\gamma u'\) in the orbit because \(u'\in U(F)\) commutes with \(U\). Left changes by \(N_{m-1}(F)\) also preserve the character. Thus translating the orbit integral by an element of that subgroup multiplies it by a scalar different from 1. The integral vanishes. Summing the orbits proves cuspidality, using only additive averaging.
+
+\subsection{7. Finiteness}
+
+Thus \(f\) is a nonzero spherical cuspidal automorphic function with trivial central character over \(K\). The transposed conventions of FGKV identify its double quotient with bundles. We give the support argument explicitly to avoid assuming a characteristic-zero finiteness result for functions with these coefficients.
+
+A gap greater than \(2g-2\) between two consecutive Harder--Narasimhan slopes yields a rational short exact sequence with high-slope subbundle \(M_1\) and low-slope quotient \(M_2\), by uniqueness of the filtration. The group \(\operatorname{Ext}^1(M_2,M_1)\) vanishes by Serre duality and the slope bound. Hence every extension of this form splits. In the transposed frame convention put the subbundle at the last indices. Acting on the left by the corresponding upper right block changes just the extension class, as one sees from the block triangular transition matrices. The constant term is the value on this bundle times the nonzero volume of the unipotent quotient, so that value vanishes. Here one may use Haar probability on this additive quotient, since all relevant indices are powers of the ground characteristic \(p\ne\ell\).
+
+Consequently the support has bounded slope spread. Central twisting by \(z\) reduces degrees to \(0,\ldots,m-1\). In these degrees the slope bounds give a uniform twist making the bundles generated by sections with vanishing \(H^1\) by Serre duality applied also after subtracting one point. Framing the sections gives points of finitely many finite type Quot schemes over the finite field. There are only finitely many rational isomorphism classes in the support modulo the center. Thus the set of values of \(f\) is finite.
+
+Choose \(x\) with \(f(x)\ne0\). For every \(v\), \[
+ \operatorname{tr}\rho(\operatorname{Fr}_v)f(x)=T_v^1 f(x)
+\] belongs to the \(\mathbf F_\ell\)-span of that finite set, hence takes only finitely many values. By Chebotarev density and continuity the entire arithmetic trace set is finite. Choose \(m^2\) geometric image matrices \(H_i\) forming a basis of \(\mathrm{Mat}_m(K)\) by absolute irreducibility. The map \(H\mapsto(\operatorname{tr}(HH_i))_i\) is injective by nondegeneracy of the trace pairing. For image elements its coordinates belong to the finite trace set. This proves finiteness in the reduced case and hence the claimed geometric finiteness by §1.
+
+\subsection{8. A pure auxiliary local system in characteristic zero}
+
+FGV §6.9 needs one pure rank-\(m\) example with cuspidal eigenfunctions after every finite extension of constants. This example is completely separate from the representation being tested. A cyclic étale cover of degree \(m\) may be unavailable on the initial curve when \(p\mid m\). We exploit the freedom to pass to another finite étale cover \textbf{before} applying FGV.
+
+Over the algebraic closure of the constants, apply \href{https://www.numdam.org/article/BSMF_1982__110__103_0.pdf\#page=22}{Raynaud, Sections des fibrés vectoriels sur une courbe, Théorème 4.3.1 and proof of Corollaire 4.3.2} to the genus-\(g_0\ge2\) curve after killing the residual image. For a sufficiently large prime \(N\ne p\) there is a connected étale cyclic cover of degree \(N\) whose new Jacobian quotient is ordinary. Thus its \(p\)-rank is at least \((N-1)(g_0-1)>0\). Descend it over a finite extension of constants. This is the curve renamed \(X\) in §1. On this curve the geometric Jacobian has a positive-rank étale \(p\)-adic Tate module. Its other Tate modules have rank \(2g\). By geometric abelian class field theory, or the fundamental group map of the Abel--Jacobi embedding, the geometric fundamental group has a cyclic quotient of order \(m\) for every \(m\). This argument works in characteristic two as well.
+
+Take the resulting geometric cyclic étale cover \(Z\to X\) of degree \(m\). Choose a prime \(r>m\), \(r\ne p,\ell\). For each nonidentity deck transformation \(a\) the fixed subspace of \(H^1(Z,\mathbf F_r)\) equals the pullback from \(Z/\langle a\rangle\) by averaging. It is proper by Riemann--Hurwitz and the dimension formula for \(H^1\). Fewer than \(r\) proper linear subspaces cannot cover this vector space. Choose a character with trivial stabilizer, identifying the additive group of \(\mathbf F_r\) with the \(r\)th roots of unity in \(\overline{\mathbf Q}_\ell\). Inducing from the subgroup gives a geometrically irreducible representation of rank \(m\) and finite image. Its restriction is the sum of the distinct conjugate characters, transitively permuted. After extending constants the finite geometric representation is fixed as a based representation by a power of Frobenius, since the geometric group is topologically finitely generated. Send that Frobenius lift to the identity. This yields a finite-image arithmetic system which is pure of weight zero and remains irreducible after every constant extension. The extension can also ensure \(z\) rational and \(q\equiv1\bmod\ell\). The only use of \(Z\) is for this auxiliary example. The curve in the rest of the proof remains \(X\).
+
+Apply \href{https://www.laurentlafforgue.org/math/fulltext.pdf\#page=198}{Lafforgue, Théorème VI.9 and VII.6} over each such extension to obtain the spherical cuspidal eigenfunction. Its determinant character has finite order. The construction requires neither a density assertion nor a modular Langlands correspondence.
+
+For the nonvanishing in each degree used by FGV one can also check the degree shifts directly. Enlarge constants to have a rational point. Choose a matrix basis in the geometric image of the characteristic-zero example. On the compact arithmetic image the traces against this basis cannot all vanish, so a common finite lattice reduction detects at least one nonzero trace for each image element. Every constant-field coset of this finite monodromy quotient therefore has a representative with nonzero trace, by multiplication by a basis element. Finite-cover Chebotarev in prescribed sufficiently large degree realizes such a class in each large degree. For instance apply the curve bound to the corresponding Frobenius twist on a geometric component of the cover. The contribution from points of degree a proper divisor of \(l\) is \(O(lq^{l/2})\) in degree \(l\), whereas the leading term is \(q^l\). Starting with one degree where the spherical cuspidal function is nonzero, the standard eigenrelation with these places forces nonvanishing in every sufficiently large degree. The determinant operator at the rational point shifts by \(m\) with nonzero eigenvalue, giving every degree. In high degrees the complement of the FGV open contributes zero by FGV Lemmas 3.3 and 6.11. Only constancy along section fibers and nonvanishing in each high degree enter this argument, so scalar factors depending on degree in the comparison of FGKV and the usual normalized Satake convention are harmless. More explicitly, the usual normalized spherical Whittaker value on a dominant weight is \(q_v^{-\langle\lambda,\varrho\rangle}s_\lambda(C)\) for \(\varrho\) the half-sum of positive roots. The value in FGKV, equation (2.3), is this times \(q_v^{(m-1)|\lambda|/2}\), depending only on the determinant valuation. Globally this rescales (5) by a fixed nonzero factor in each degree since the rational factors have determinant divisor of degree zero. This provides the auxiliary characteristic-zero example required for geometric descent. Passing to a finite extension of constants here does not affect that geometric conclusion.
+
+\subsection{References and dependencies}
+
+\begin{itemize}
+\item
+  \href{https://www.math.columbia.edu/~dejong/papers/ARITHFUN.dvi}{A. J. de Jong, A conjecture on arithmetic fundamental groups}, Israel J. Math. 121 (2001), Conjecture 2.3 and Theorem 2.17. This supplies the reduction to projective curves with determinant one and absolute Lie irreducibility.
+\item
+  \href{https://arxiv.org/abs/math/0402184}{D. Gaitsgory, On de Jong's conjecture}, §§1.4--1.6 and Theorem 3.6, for the earlier odd-prime result and the role of modular coefficients. The present argument uses his different, characteristic-zero paper \href{https://arxiv.org/abs/math/0204081}{On a vanishing conjecture appearing in the geometric Langlands correspondence}, Conjecture 1.3, Lemma 1.5 and proof of vanishing.
+\item
+  \href{https://arxiv.org/abs/math/0012255}{E. Frenkel, D. Gaitsgory and K. Vilonen, On the geometric Langlands conjecture}, §§3.1--3.10 and §6, for geometric descent. \href{https://arxiv.org/abs/alg-geom/9703022}{E. Frenkel, D. Gaitsgory, D. Kazhdan and K. Vilonen, Geometric realization of Whittaker functions and the Langlands conjecture}, §§2--5, for the local formula with the volume convention addressed in §6.1 above.
+\item
+  \href{https://arxiv.org/abs/1309.1198}{B. Bhatt and P. Scholze, The pro-étale topology for schemes}, §§3.5 and 6.5--6.8, and \href{https://stacks.math.columbia.edu/tag/03V3}{Stacks Project, Theorem 64.20.4} for the finite-level trace formula.
+\item
+  \href{https://www.numdam.org/article/BSMF_1982__110__103_0.pdf\#page=22}{M. Raynaud, Sections des fibrés vectoriels sur une courbe}, §4.3, for the auxiliary cover. \href{https://www.laurentlafforgue.org/math/fulltext.pdf\#page=198}{L. Lafforgue, Chtoucas de Drinfeld et correspondance de Langlands}, VI.9 and VII.6, for the pure arithmetic example.
+\item
+  \href{https://arxiv.org/abs/2005.12819}{H. Esnault and M. Kerz, Density of arithmetic representations of function fields}, §§2 and 8, for coefficient points and fixed deformation rings. \href{https://arxiv.org/abs/2612.37126}{Y. Luo, Lifting mod \(p\) Galois representations over global fields with prescribed ramification}, §§1--2, for the outstanding range and the lifting consequence.
+\end{itemize}
+
+\clearpage
+\fancyhead[L]{\small\scshape II. Strong arithmetic density}
+\phantomsection\label{chap:ek}\pdfbookmark[1]{II. Strong arithmetic density}{ch-ek}
+
+\thispagestyle{plain}
+{\small\scshape\color{ink} Chapter II\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Strong arithmetic density on singular\\pseudodeformation spaces\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} We deduce the strong density conjecture of Esnault and Kerz from finite geometric image for geometrically absolutely irreducible representations on smooth projective curves. This gives the result for odd coefficient primes in all ranks and at two in ranks at most two. For higher ranks at two we isolate the precise external input. Arithmetic points are Zariski dense in every closed subset stable under a positive power of Frobenius, including when the residual representation has repeated constituents. The main steps concern uniform torsion in projected intersections and weights on the first radical layer of the algebra of a trace deformation.
+
+\subsection{1. Statement and strategy}
+
+Let \(X_0\) be a smooth geometrically connected variety over \(\mathbb F_q\) of characteristic \(p\). Write \(X=X_0\otimes\overline{\mathbb F}_q\) and \(G=\pi_1^{\mathrm{et}}(X,\bar x)\). Fix a prime \(\ell\ne p\), a finite field \(k\) of characteristic \(\ell\) and a continuous semisimple representation \(\bar\rho:G\to\mathrm{GL}_r(k)\), \(r\ge1\). Let \(S_{\bar\rho}\) be the set of isomorphism classes of continuous semisimple \(\overline{\mathbb Q}_\ell\)-representations of \(G\) whose semisimplified reduction is isomorphic to \(\bar\rho\) after extending residue fields. Use the Zariski topology of \href{https://epiga.episciences.org/9177/pdf}{Esnault--Kerz, §§2--5, hereafter EK}. This topology uses bounded-coefficient formal equations. Choose a power \(\Phi\) of arithmetic Frobenius preserving the residual class. The arithmetic points are the periodic points of \(\Phi\), equivalently those extending across the arithmetic fundamental group after a finite extension of constants \href{https://epiga.episciences.org/9177/pdf\#page=4}{EK, Remark 3.1}.
+
+\textbf{Projective finiteness input \(\mathrm{DJ}^{\rm proj}_{\ell,r}\).} For every smooth projective geometrically connected curve over any finite field of characteristic \(p\), let \(b\) be a continuous representation of its arithmetic fundamental group into \(\mathrm{GL}_s(F)\), where \(1\le s\le r\) and \(F\) is a local field of characteristic \(\ell\) with finite residue field. If its geometric restriction is absolutely irreducible, that restriction has finite image.
+
+\textbf{Theorem.} Assume \(\mathrm{DJ}^{\rm proj}_{\ell,r}\). For every closed subset \(Z\subset S_{\bar\rho}\) stable under a positive power of \(\Phi\), the arithmetic points in \(Z\) are dense in \(Z\). This is \href{https://epiga.episciences.org/9177/pdf\#page=4}{EK, Conjecture 3.3}, with arbitrary residual multiplicities. Taking \(Z=S_{\bar\rho}\) gives Conjecture 3.2.
+
+\textbf{Range.} For odd \(\ell\), use \href{https://arxiv.org/pdf/math/0402184\#page=9}{Gaitsgory, Theorem 3.6 and Appendix A}, as in \href{https://epiga.episciences.org/9177/pdf\#page=15}{EK, Proposition 8.4}. For \(r\le2\), see \href{https://www.math.columbia.edu/~dejong/papers/ARITHFUN.dvi}{de Jong, Proposition 2.4 and Corollary 4.10}. See also \href{https://arxiv.org/pdf/2612.37126\#page=3}{Luo, discussion of Conjecture B}.
+
+At \(\ell=2\) and \(r>2\) the extra input is the projective theorem above. The statement of \href{https://github.com/Rogerhu12/Langlands/blob/7e29f9088bc712c148a2b9c7c6b8619a7ac14b37/function-field-langlands/source/Arthur-III/82-modular-finiteness.tex\#L82}{Rogerhu12, vol.~III, Theorem~82.2} includes exactly the required case. The manuscript \emph{Finite geometric image in positive characteristic by a compact Fourier test} proposes a separate route. Either proof of this input suffices. The argument below does not depend on the constructions in either approach.
+
+A closed invariant subset may be singular. We control its coincidence ideals by a single projection and a uniform local cohomology annihilator. We then use trace derivatives on a finite algebra to control the full tangent at reducible periodic representations.
+
+\subsection{2. An intersection lemma for a singular formal scheme}
+
+Let \(O\) be the integers of a finite extension of \(\mathbb Q_\ell\), with uniformizer \(\pi\) and residue field \(k\). Suppose \((R,\mathfrak m)\) is a complete Noetherian local domain, flat over \(O\), with residue field that of \(O\), and \(\sigma\) a continuous local \(O\)-automorphism. Write \[
+ J_n=(\sigma^n(x)-x\mid x\in R).
+\]
+
+\textbf{Lemma 2.1.} Suppose that \(R/(\pi,J_n)\) has finite length for every \(n\ge1\). Then \[
+ \bigcap_{n\ge1} J_n R[1/\pi]=0.
+\] In particular, if each \((R/J_n)[1/\pi]\) is reduced, its closed points, taken together over all \(n\), are dense in \(\operatorname{Spec}R[1/\pi]\).
+
+\textbf{Proof.} Each \(R/J_n\) is finite over \(O\) by completeness and finiteness modulo \(\pi\). For the last assertion use that a finite reduced algebra over a field is a product of fields. Put \(d=\dim R-1=\dim R/\pi\). This equality follows from the dimension theorem for complete local domains and the principal ideal theorem. If \(d=0\), \(R\) is finite over \(O\) and \(\sigma\) has finite order on its fraction field. Assume \(d>0\).
+
+Choose \(x_1,\ldots,x_e\) in \(\mathfrak m\) topologically generating \(R\) over \(O\). Then \(J_n\) is generated by the differences on these generators, by formal substitution. We explain the enlargement of coefficients used to make infinitely many parameter choices at once.
+
+\subsubsection{2.1. A common finite projection}
+
+Choose \(u_1,\ldots,u_d\) lifting a system of parameters modulo \(\pi\). The map \(A_0=O[[u_1,\ldots,u_d]]\to R\) is finite and injective. Indeed, lift a basis of \(R/(\pi,u)\) and expand successively in powers of the parameter ideal. Completeness proves finiteness, and dimension proves injectivity. In particular \(R\) is a finite torsion-free \(A_0\)-module.
+
+Let \(O'\) be the completion of \(O[t_{ji}]_{(\pi)}\) for \(d e\) independent variables, \(1\le j\le d\), \(1\le i\le e\). This is a DVR with residue field \(k(t_{ji})\). Set \[
+ A_0'=O'[[u_1,\ldots,u_d]],\qquad R'=R\otimes_{A_0}A_0'.
+\] The map \(A_0\to A_0'\) is faithfully flat. For example, this is the completion of the flat scalar extension in the parameter topology, and the flatness criterion for complete local rings applies on the quotients by \((\pi,u)^s\). Equivalently, the parameters \(\pi,u_1,\ldots,u_d\) are regular in the target and generate its maximal ideal. The ring \(R'\) is local since its quotient by \((\pi,u)\) is the scalar extension of an Artinian local algebra with residue \(k\). It is complete and is the completed coefficient extension of \(R\), as one sees by reduction modulo \((\pi,u)^s\). Thus \(\sigma\) extends by fixing \(O'\) even if it moves \(u\). The ring \(R'\) embeds in the base change of the finite separable generic field of \(R/A_0\) to \(\operatorname{Frac}A_0'\). It is reduced. Its minimal primes all contract to zero in \(A_0'\) by torsion-freeness, hence all its components have dimension \(d+1\).
+
+Set \(y_j=\sum_i t_{ji} x_i\). Both \((\pi,y_1,\ldots,y_d)\) and \[
+ (\pi,I_n),\qquad I_n=(\sigma^n(y_j)-y_j\mid 1\le j\le d)
+\] are primary to the maximal ideal of \(R'\) for every \(n\).
+
+Here are details of the generic choice. In \(D=R/\pi\), apply the following argument separately to the images of the \(x_i\) and to the differences for each \(n\). They generate a primary ideal \(L\) for the maximal ideal \(\mathfrak n\) of \(D\). In the special fiber algebra \(\bigoplus_{s\ge0} L^s/\mathfrak n L^s\), the dimension of the degree \(s\) part is at most the length of \(L^s/L^{s+1}\), which is \(O(s^{d-1})\) by Hilbert--Samuel. This standard graded algebra has dimension at most \(d\). Over an infinite field, \(d\) generic linear combinations of its degree-one generators kill all high graded pieces in the quotient. This follows by successive avoidance of the finitely many positive-dimensional minimal primes, then the rank condition for vanishing in one sufficiently high degree is open. Formation of each graded piece commutes with the flat local extension here, whose closed fiber is a field. Independent residues of \(t_{ji}\) satisfy every one of the required generic rank conditions. Nakayama now gives \(L^{s+1}=(\text{chosen combinations}) L^s\) in the extended ring for \(s\) large, proving the assertion. No uniform bound on \(s\) is needed.
+
+It follows that \(R'\) is finite over \(A=O'[[y_1,\ldots,y_d]]\). On each component the map is injective by dimension. Thus \(R'\) is torsion-free over \(A\) and its generic algebra is a finite product of separable fields.
+
+\subsubsection{2.2. Removing the other sheets of the projection}
+
+There is an element \(e=\sum_i a_i\otimes b_i\in R'\otimes_A R'\) satisfying \[
+ (x\otimes1-1\otimes x)e=0\quad(x\in R'),\qquad
+ \mu(e)=a\in A\setminus\{0\},
+\] where \(\mu\) denotes multiplication. Over \(\operatorname{Frac}A\) use the idempotent of the diagonal of the finite étale generic algebra. Clear denominators, then multiply by one further nonzero scalar to kill the possible torsion errors for finitely many \(A\)-module generators. Torsion-freeness of \(R'\) ensures the equality after multiplication.
+
+The two maps \(R'\rightrightarrows R'/I_n\) given by identity and \(\sigma^n\) agree on \(A\). Evaluation of \(e\) gives \[
+ e_n=\sum_i a_i\sigma^n(b_i),\qquad e_n J_n R'\subset I_n.
+\] The multiplier can vanish on the special fiber. We only use the regularity of its eventual limit.
+
+\subsubsection{2.3. Uniform control of parameter torsion}
+
+Write \(\mathfrak m'\) for the maximal ideal of \(R'\). There exists \(c\in A\setminus\{0\}\) annihilating all \(H^i_{\mathfrak m'}(R')\) for \(i<d+1\). In fact, by taking coordinates in a generic basis and clearing denominators we get finite-module maps \[
+ R'\longrightarrow A^s\longrightarrow R'
+\] with composite multiplication by \(c\). Compute local cohomology on the parameters of \(A\). Its maximal ideal extends to an ideal with radical \(\mathfrak m'\), and \(A^s\) has no lower local cohomology.
+
+We claim \[
+ c^{d+1} H^0_{\mathfrak m'}(R'/I_n)=0
+ \qquad\text{for all } n.
+\] Apply the Čech complex on the parameters to the Koszul complex \(K_n^\bullet\) of the \(d\) displayed generators of \(I_n\) in degrees \([-d,0]\). Taking local cohomology of each term first, all terms contributing to total degree zero are killed by \(c\), and there are at most \(d+1\) graded pieces. Thus \(c^{d+1}\) kills total degree zero cohomology. In the other order the second page is \[
+ H^i_{\mathfrak m'}(H^j(K_n^\bullet)).
+\] The Koszul cohomology modules are killed by \(I_n\) and have dimension at most one since \(R'/I_n\) is finite over \(O'\). Only columns \(i=0,1\) can survive. There are no further differentials. The term at \((0,0)\) is a subquotient of the total group, as claimed. This local cohomology group is precisely the \(\pi\)-power torsion of \(R'/I_n\) because \((\pi,I_n)\) is primary.
+
+\subsubsection{2.4. Passing to the limit}
+
+Clear a fixed denominator so that \(f\in R\) belongs to every \(J_nR[1/\pi]\). Then \(e_nf\bmod I_n\) is \(\pi\)-power torsion and therefore \[
+ c^{d+1} e_n f\in I_n.
+\] Along \(n=j!\), \(\sigma^n\) tends to the identity modulo every \(\mathfrak m^s\) because the original quotients \(R/\mathfrak m^s\) are finite. The same congruences hold after extension, since \(\mathfrak m'=\mathfrak m R'\) and \(\sigma\) fixes the added coefficients. Consequently \(e_n\to a\) and \(I_n\) is eventually contained in each power of \(\mathfrak m'\). Passing to the limit gives \(c^{d+1}af=0\). Both multipliers are regular on \(R'\). Faithful flatness proves \(f=0\). \(\square\)
+
+\subsection{3. Reduction to curves and finiteness of special fixed fibres}
+
+Mazur’s finiteness condition holds since every connected finite étale cover has finite-dimensional \(H^1_{\rm et}(-,\mathbf F_\ell)\). By EK Propositions 2.1, 4.1, 4.3, Remark 4.2 and Lemma 5.1 the ring \(P\) of integral continuous pseudodeformations over a coefficient DVR \(O\) is complete Noetherian local, topologically generated by finitely many characteristic coefficients \(\Lambda_i(g)\). Formation commutes with finite coefficient extension. The algebraic scalar extension \(P\otimes_O\overline{\mathbf Q}_\ell\) is Noetherian Jacobson with maximal spectrum \(S_{\bar\rho}\). Write \(\sigma\) for pullback by \(\Phi\) on these functions.
+
+For the Noetherian Jacobson property of the algebraic scalar extension see
+\href{https://epiga.episciences.org/9177/pdf\#page=10}{EK, p.~10},
+which invokes the result of Gabber and Loeser. The scalar extension is the union
+of the finite coefficient extensions after inversion of \(\ell\).
+
+We spell out the dimension reduction, since the general ambient line in the proof of EK Proposition 6.3 need not cut out a curve on a high-codimension variety. Dimension zero gives a point. In positive dimension choose an open normal \(H\subseteq\ker\bar\rho\) such that all coefficient functions modulo \(\mathfrak m_P^2\) factor through \(G/H\). These finitely many functions are continuous into a finite ring, so such \(H\) exists. Restrict the corresponding connected Galois cover to an affine open in \(X\), preserving integrality. Apply \href{https://www.math.uni-duesseldorf.de/~schroeer/publications_pdf/AlgebraicLoopGroups_15.02.2024.pdf\#page=15}{Rülling--Schröer, Lemma 6.4} repeatedly with empty prescribed set, giving integral codimension-one cuts with irreducible inverse images. Finite étaleness over the integral base keeps these inverse images reduced. Pass to a smooth open \(C\) of the final curve. Its group surjects onto \(G/H\), so the restricted residual representation is semisimple with the original image.
+
+The ring map \(P_C\to P\) hits every generator modulo \(\mathfrak m_P^2\) by this surjection. With equal residue fields it is therefore surjective by successive lifting on the graded pieces and completeness. The immersion \(C\to X\) descends after a finite extension of constants, so the resulting homomorphism of geometric groups intertwines a fixed Frobenius power up to conjugacy. On maximal spectra the map takes the semisimplification of the restriction, as is seen by evaluating determinants. Thus we have a closed embedding for which all periodicity questions for that power, including exact periods, are unchanged. We may work on a smooth curve.
+
+Let \(\pi\) be a uniformizer of \(O\). Write \(D\) for the universal determinant and, by abuse of notation, for its specializations. We use \(\sigma\) for the pullback by the Frobenius power in question.
+
+\subsubsection{3.1. Why the projective input suffices}
+
+\textbf{Reduction.} Under \(\mathrm{DJ}^{\rm proj}_{\ell,r}\) the same conclusion holds for smooth geometrically connected open curves when the geometric restriction is absolutely irreducible.
+
+\textbf{Proof.} Compare \href{https://www.math.columbia.edu/~dejong/papers/ARITHFUN.dvi}{de Jong, Lemma~2.12, Proposition~2.13 and Theorem~2.17} and \href{https://github.com/Rogerhu12/Langlands/blob/7e29f9088bc712c148a2b9c7c6b8619a7ac14b37/function-field-langlands/source/Arthur-III/60-stable-support.tex\#L26}{Rogerhu12, vol.~III, Lemma~60.2}. Compactness gives a stable lattice. Pass to the finite étale Galois cover defined by the kernel of reduction modulo the maximal ideal. On this cover every wild inertia group at infinity acts trivially, since its image is both pro-\(p\) and pro-\(\ell\). At a missing point of residue cardinality \(Q\), the matrix \(T\) of a tame generator is conjugate to \(T^Q\) by arithmetic Frobenius. Its finitely many eigenvalues are permuted by raising to \(Q\), so some power of \(T\) is unipotent. This power has finite order in characteristic \(\ell\). Consequently the inertia images on the cover are finite. A deeper congruence kernel of the original representation kills all of them at once, since there are finitely many missing points up to conjugacy. On the resulting cover the representation factors through the smooth projective completion, over the full field of constants of the cover.
+
+Let \(H\) be the geometric group of this last open cover. It is normal of finite index in the original geometric group, being the intersection with the congruence kernel. Over an algebraic closure of \(F\), the sum of the simple \(H\)-submodules is nonzero and invariant under the original geometric group. By absolute irreducibility it is the whole space. The resulting simple types factor through the geometric group of the projective completion by surjectivity from \(H\). Each is defined over a finite coefficient extension, by taking bases of these finitely many subspaces. A power of Frobenius preserves all their isomorphism classes. Each type thus extends continuously over a finite extension of constants by the intertwiner argument below. Apply \(\mathrm{DJ}^{\rm proj}_{\ell,r}\) to each type. Semisimplicity gives finite image on \(H\), and finite index gives the claim. \(\square\)
+
+\textbf{Intertwiner argument.} Let \(V\) be a continuous absolutely irreducible geometric representation in characteristic \(\ell\), defined over a finite extension of \(F\), whose isomorphism class is Frobenius-periodic. Choose a lift of a stabilizing Frobenius power and an intertwiner \(B\), defined after finite coefficient extension. Normalize \(\det B=1\) by a scalar over a further finite extension, allowing purely inseparable extensions. The operators \(\operatorname{Ad}(B^j)\), \(j\in\mathbf Z\), are bounded since they take a matrix basis from the image into the compact image. Thus the largest and smallest elementary-divisor valuations of \(B^j\) differ by a bounded amount, and all valuations sum to zero. The powers are bounded in both directions and have compact profinite closure. They extend to a continuous action of \(\widehat{\mathbf Z}\). Our chosen lift splits the procyclic quotient over the enlarged constants. The conjugation identity extends from integer powers by continuity and gives the required arithmetic representation. The coefficient field is still a Laurent series field with finite residue field.
+
+\subsubsection{3.2. Fixed determinants}
+
+\textbf{Lemma 3.1.} Under \(\mathrm{DJ}^{\rm proj}_{\ell,r}\) all special fixed fibres have finite length.
+
+\textbf{Proof.}
+
+For every \(n>0\) write \(J_n=(\sigma^n x-x:x\in P)\). If \(P/(\pi,J_n)\) had positive dimension, quotient by a prime of dimension one and normalize to get a nonconstant determinant over \(k'[[t]]\) fixed by this power. Here normalization is finite by excellence and local by completeness, and the residue extension is finite.
+
+By \href{https://arxiv.org/abs/0809.0415v2}{Chenevier, Theorem A} realize it over an algebraic closure of \(k'((t))\) as the determinant of \(\bigoplus_i\rho_i^{m_i}\) with distinct absolutely irreducible constituents. Their simultaneous matrix span is the product of the full matrix algebras, by semisimplicity. Choose finitely many group elements forming a basis of this product, and a finite extension containing their matrices. Each block projector has a lift \(b_i\) to the group algebra over that extension. For any fixed \(h\in G\) the coefficients of \(D(1-Tb_i h g)\) vary continuously in \(g\) by Amitsur's formula (\href{https://arxiv.org/pdf/0809.0415v2\#page=12}{Chenevier, Lemma~1.12(ii)}). Write \(m_i=\ell^v u\) with \(\ell\nmid u\). The coefficient of \(T^{\ell^v}\) is \[
+                      -u\,\operatorname{tr}(\rho_i(hg))^{\ell^v}.
+\] Taking the unique \(\ell^v\)-th root is continuous in the finite purely inseparable enlargement. Taking \(h\) through the chosen basis and using the nondegenerate trace pairing on the individual matrix algebra recovers all matrix entries continuously over one finite extension. Ordinary traces of the whole representation could vanish identically in this step.
+
+After a further power Frobenius stabilizes each constituent by uniqueness. By §3.1 each extends arithmetically and has finite geometric image. Hence all characteristic coefficients on the geometric group are algebraic over the finite field and therefore constant in \(k'[[t]]\). Indeed an element of \(k'[[t]]\) fixed by a positive power of Frobenius has no positive-degree term, by comparing its first such term. This contradicts the nonconstant arc by topological generation. \(\square\)
+
+\subsection{4. Frobenius on the full pseudodeformation tangent}
+
+Let \(G\) be the geometric fundamental group of a smooth geometrically connected curve over a finite field, \(\ell\) different from the characteristic. Take the continuous pseudodeformation ring \(P\) of \href{https://arxiv.org/abs/2005.12819v4}{Esnault--Kerz (EK) §4} with residual determinant of degree \(r\). Write \(\theta\) for conjugation by an arithmetic Frobenius power and \(\sigma\) for its pullback on the coefficients, taking a power preserving the residual determinant.
+
+\textbf{Lemma 4.1.} At any geometric characteristic-zero point fixed by \(\sigma\), the tangent of \(P[1/\ell]\) has no eigenvalue of absolute value one under a complex embedding. This holds \textbf{before taking the reduction} and allows arbitrary constituent multiplicities. It uses no equal-characteristic image finiteness. Consequently every generic fixed scheme, if finite, is étale. This also holds on any invariant closed subscheme.
+
+\subsubsection{4.1. A finite algebra retaining the first derivative}
+
+After finite coefficient extension let \(L\) be a field of definition of the point, its split semisimple representation \(\rho=\bigoplus_i V_i^{m_i}\) (distinct absolutely irreducible \(V_i\)), and a nonzero tangent eigenvector with eigenvalue \(\beta\). Pass to powers as needed, replacing \(\beta\) by the corresponding power. Its dual-number determinant has trace \[
+        T=T_0+\epsilon t,\qquad T_0=\operatorname{tr}\rho,\qquad
+        t(\theta g)=\beta t(g),\qquad \epsilon^2=0 .
+\] Here \(t\) is nonzero. Newton's identities recover the coefficient derivatives from traces on powers in characteristic zero, and the finitely many coefficients of EK Proposition 4.1 generate the ring topologically. In more detail, subtracting the values of these generators at the integral point gives generators of its ideal after finite scalar extension and inversion of \(\ell\), by power series substitution. They detect every algebraic tangent. The induced map from \(P\) to \(L[\epsilon]\) is continuous from the maximal ideal topology to the \(\ell\)-adic vector space topology. Indeed a product of \(a\) local generators has at least \(a-1\) factors with positive valuation in each term of its first derivative. Equivalently translate the formal variables by their point values in the maximal ideal and retain degrees zero and one. Hence \(T\) is continuous on \(G\).
+
+Use the \(L\)-algebra \[
+ C=L[G]/\{b:T(bc)=0\text{ for every }c\in L[G]\}.
+\] The ideal is two-sided by cyclicity. Its containment in the kernel of \(\rho\) follows from nondegeneracy of the pairing \(\sum_i m_i\operatorname{tr}(b_ic_i)\) on \(S=\rho(L[G])=\prod_i\operatorname{End}(V_i)\), by absolute irreducibility and semisimplicity. If \(I=\ker\rho\) in \(L[G]\), then \(I^{2N(r)}\) maps to zero in \(C\) by \href{https://arxiv.org/pdf/0809.0415v2\#page=36}{Chenevier, Lemma 2.26}, with \(N(r)\) the Nagata--Higman bound. Indeed \(I\) is the kernel of the residual determinant at this characteristic-zero point, by the same trace pairing. The determinant descends modulo the indicated power, hence so does its trace. Thus \(J=\ker(C\to S)\) is nilpotent.
+
+Here are details ensuring \textbf{finite dimension and continuity}, even for a wild open curve. By \href{https://arxiv.org/pdf/0809.0415v2\#page=43}{Chenevier, Lemma 3.8} applied to the integral universal determinant, \(T\) factors on group elements through a topologically finitely generated quotient \(\Gamma\) of \(G\). The image of the kernel of the residual representation is open and pro-\(\ell\) in \(\Gamma\). It has finitely many homomorphisms to \(\mathbf F_\ell\) by étale finiteness on the corresponding cover, hence is topologically finitely generated by the pro-\(\ell\) generator criterion. Both \(\rho\) and the map to \(C\) then factor through \(\Gamma\), using their trace pairings.
+
+Choose a finitely generated dense subgroup \(\Gamma_0\) of \(\Gamma\). Its span in \(C\) surjects onto \(S\) by continuity of \(\rho\) and closedness of finite-dimensional linear subspaces. The kernel in that span is nilpotent and finitely generated as a two-sided ideal. Indeed the span is finitely generated as an algebra, allowing inverse generators, and its finite-dimensional quotient has a finite presentation on those generators. Use words giving a basis, their multiplication table, the unit and the expressions of the generators in that basis. The successive powers of the kernel modulo the next are therefore finite-dimensional, since they are spanned by products of the finitely many ideal generators interspersed with a basis of \(S\). Hence the span is finite-dimensional. Realize \(C\) as a space of functions \(b\mapsto (T(bg))_{g\in G}\) in a product of copies of \(L[\epsilon]\). This finite-dimensional span is closed in the product and its topology is detected by finitely many coordinates. By continuity and density it contains all of \(\Gamma\), so it is \(C\). In particular \(G\to C^\times\) is continuous in the ordinary finite-dimensional topology. The automorphism \(\theta\) induces an automorphism \(F\) of \(C\) since the trace components transform by \(1,\beta\) with \(\beta\ne0\).
+
+\subsubsection{4.2. The first radical layer}
+
+Take a further power fixing all simple constituents. Choose a rational point over the enlarged constant field and use the lift of Frobenius there. This changes the action on traces only by inner conjugacy, hence leaves the eigenrelation intact. Extend each \(V_i\) arithmetically and twist separately by constants to give finite determinant as in \href{https://arxiv.org/abs/2005.12819v4}{EK Remark 3.1} and \href{https://doi.org/10.1007/BF02684780}{Weil II, Proposition 1.3.4}. Write \(B_i\) for its Frobenius matrix at this point, so \(\rho_i(\theta g)=B_i\rho_i(g)B_i^{-1}\). By \href{https://doi.org/10.1007/s002220100174}{Lafforgue, Théorème VII.6} the extensions are pure of weight zero. In particular every eigenvalue of \(B_i\) has complex modulus one. This is why we chose a closed-point lift.
+
+Put \(W_{ij}=\operatorname{Hom}_L(V_j,V_i)\) and \(U=J/J^2\). There is an injection \[
+ \operatorname{Hom}_{S\text{-}S}(U,W_{ij})
+       \lhook\joinrel\longrightarrow H^1_{\rm cont}(G,W_{ij})
+\] intertwining \(f\mapsto (u\mapsto B_i^{-1}f(Fu)B_j)\) with the cohomology action \(c(g)\mapsto B_i^{-1}c(\theta g)B_j\).
+
+To verify it, choose an algebra section \(s:S\to C/J^2\) by separability of the product of matrix algebras (Wedderburn--Malcev). For \(a\in C\) put \(d(a)=f(a-s(\bar a))\), calculated modulo \(J^2\). This is a derivation through \(S\) because \(U^2=0\). It gives the continuous cocycle \(d(g)\rho_j(g)^{-1}\). Any change of section changes the derivation by one factoring through \(S\), hence inner by separability. If the cocycle is a coboundary then the derivation on the group, hence on its span, is inner. It vanishes on \(J\), which forces \(f=0\). The transformed derivation is \(a\mapsto B_i^{-1}d(Fa)B_j\). Restrict it to \(J\) to get the displayed operator. Two extensions of that restriction differ by an inner derivation, proving equivariance.
+
+In degree one continuous group cohomology agrees equivariantly with étale cohomology by the torsor description on finite lattices, inverse limits (finite invariants give Mittag--Leffler) and inversion of \(\ell\). Weil II, Théorème 3.3.1 and duality on the smooth curve give weights at least one on \(H^1\) for geometric Frobenius, including on an open curve. Our action is inverse to the arithmetic action, so the eigenvalues on every displayed Hom space have modulus strictly greater than one, with the same convention throughout.
+
+Write \(U=\bigoplus W_{ij}\otimes M_{ij}\) as a bimodule. On each summand \(F\) is \(w\mapsto B_i w B_j^{-1}\) tensored with a map on \(M_{ij}\), since the residual action is by the \(B_i\). The operator on the displayed Hom space is the \textbf{transpose} of this multiplicity map. Thus every eigenvalue on \(U\) has modulus greater than one. Multiplication maps \(U^{\otimes_L b}\) onto \(J^b/J^{b+1}\) equivariantly for \(b\ge1\). The same strict inequality follows on all of \(J\) by nilpotence. No diagonalizability assumption is involved.
+
+\subsubsection{4.3. There is no first variation on the semisimple quotient}
+
+If \(t\) vanished on \(J\), it would be a trace functional on \(S\). For an idempotent of \(S\) of rank \(m\) in the original representation, lift it to \(a\in L[G]\). Then \(T(a^b)=m+\epsilon t(a)\) for every \(b\ge1\). Newton's identity as a formal series gives \[
+       D(1-za)=(1-z)^m\big(1+\epsilon t(a)\log(1-z)\big).
+\] The left hand side is a polynomial. The logarithm is not rational in characteristic zero since its derivative has a simple pole with nonzero residue. Therefore \(t(a)=0\). A cyclic linear form on each matrix algebra is a multiple of trace, so testing diagonal matrix units gives \(t=0\), a contradiction.
+
+Thus \(\beta\) is an eigenvalue on \(J\) by the nonzero functional \(t|_J\). The modulus conclusion follows, also before taking a power. Changing the Frobenius convention reverses the strict inequality. The tangent of any invariant subscheme is an invariant subspace, and the tangent of the fixed scheme is the kernel of the difference from the identity. For a finite algebra over a characteristic-zero field, vanishing of every geometric tangent implies étaleness by Nakayama. \(\square\)
+
+\subsection{5. Density}
+
+Let \(Z\) be as in §1. To prove density take a function on the ambient maximal spectrum vanishing on the periodic points of \(Z\). Descend its coefficients and a finite list of generators of the radical ideal of \(Z\) to a finite coefficient extension. This is possible because we use the algebraic tensor product with \(\overline{\mathbb Q}_\ell\) and the ring there is Noetherian. Faithful flatness gives a reduced descended locus stable under a common power of \(\sigma\). Replace \(\sigma\) by a further power stabilizing each of its finitely many irreducible components. These replacements do not change periodicity.
+
+On one component let \(\mathfrak p\) be the contraction to \(P\) of its prime in \(P[1/\pi]\) and put \(R=P/\mathfrak p\). This ring is a complete local domain, flat over the coefficient DVR because \(\pi\) is nonzero. Its special-fiber fixed quotients have finite length by Lemma 3.1. Write \(J_n\) for the difference ideals in \(R\). The generic fixed algebra \((R/J_n)[1/\pi]\) is finite over the coefficient field. At each geometric point its cotangent space is a quotient of the cotangent of the invariant reduced germ by the differences of the induced operator and the identity. Indeed global differences generate the linear differences in the local ring by the quotient rule, and completion does not change the cotangent space. The same holds after finite coefficient extension, which we take so that the point is rational. Lemma 4.1 makes these linear differences surjective. The local Artinian algebra therefore has zero maximal ideal by Nakayama. This proves reducedness, including components where the periodic representation is reducible.
+
+The chosen function restricts to zero on each generic fixed algebra. Lemma 2.1 makes its restriction to \(R[1/\pi]\) zero. This holds on every descended component. Extending coefficients back proves vanishing on \(Z\). The maximal spectrum topology and the curve reduction in Section 3 give the theorem. \(\square\)
+
+The projective finiteness input enters only through Lemma~3.1. All remaining steps, including the tangent argument at repeated constituents, work uniformly for every \(\ell\ne p\).
+
+\clearpage
+\fancyhead[L]{\small\scshape III. Semisimplicity and monodromy}
+\phantomsection\label{chap:ka}\pdfbookmark[1]{III. Semisimplicity and monodromy}{ch-ka}
+
+\thispagestyle{plain}
+{\small\scshape\color{ink} Chapter III\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Semisimplicity and monodromy in positive\\characteristic from arithmetic density\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} We deduce the geometric positive-characteristic Kashiwara assertions from the strong arithmetic density conjecture of Esnault and Kerz. A finite projection and a regular representation permit specialization in singular families. A comparison using three consecutive Jordan blocks tests a primitive monodromy quotient without a uniform bound on wild inertia. The conclusions concern arbitrary semisimple perverse sheaves with rational \(\ell\)-adic coefficients over a separably closed field of characteristic \(p\ne\ell\).
+
+The aim is the positive-characteristic version of the three assertions in \href{https://arxiv.org/pdf/math/0108050\#page=2}{Drinfeld, §§1.2 and 1.7}. Part I treats direct images and Lefschetz isomorphisms. Part II treats nearby and vanishing cycles, and compatibility of both filtrations with proper direct image for maps of total spaces. Section references are local to each part unless otherwise indicated.
+
+We use Esnault--Kerz Strong Conjecture~3.3 in the ranks of the input systems. The proof of \emph{Strong arithmetic density on singular pseudodeformation spaces}, §§2--5, reduces density to a projective curve statement. Here we deduce the geometric assertions from that density. Part~I, §1 records the precise input, including when \(\ell=2\).
+
+For related arithmetic results see \href{https://arxiv.org/pdf/2610.06707\#page=3}{Zurbuchen, \emph{Spreading out perverse sheaves}, pp. 2--3, Theorems 4.5, 4.6 and 5.12}. The direct image and nearby cycle theorems there concern arithmetic complexes and arithmetic perverse sheaves, respectively. Theorem 4.7 there gives hard Lefschetz for geometrically semisimple arithmetic perverse sheaves. Here the input may be nonarithmetic, even over an algebraic closure of a finite field.
+
+\section{Part I. Relative hard Lefschetz and proper decomposition}
+
+\subsection{1. Questions and dependency}
+
+Let \(k\) be algebraically closed of characteristic \(p>0\) and \(\ell\ne p\). All schemes are separated of finite type over \(k\). Coefficients of the conclusions are \(\overline{\mathbf Q}_\ell\). For a proper morphism \(f:X\to Y\) and \textbf{any semisimple perverse sheaf} \(P\) on \(X\), consider the assertions
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(f\) projective and \(\eta=c_1(\mathcal L)\) for any relatively ample line bundle, all maps \[
+  \eta^a:\ {}^pH^{-a}(Rf_*P)\longrightarrow {}^pH^a(Rf_*P)(a),\qquad a\ge0,
+  \] are isomorphisms.
+\item
+  For every proper \(f\) the sheaves \(\,{}^pH^i(Rf_*P)\) are semisimple and \(Rf_*P\simeq\bigoplus_i ({}^pH^i Rf_*P)[-i]\).
+\end{enumerate}
+
+These are the relative hard Lefschetz question of \href{https://epiga.episciences.org/9177/pdf\#page=16}{Esnault--Kerz (EK), §9.1} and the corresponding direct-image question. The statements make no assumption of geometric origin, tameness or arithmetic descent. They concern the sheaf-theoretic Lefschetz isomorphism, without any assertion about algebraic correspondences realizing an inverse. Compare \href{https://arxiv.org/abs/math/0108050}{Drinfeld on Kashiwara's conjecture} and the \href{https://arxiv.org/abs/1908.08291}{rank-one twisting theorem}.
+
+\textbf{Proposed implication.} For the given \(p,\ell\), assume EK Strong Conjecture 3.3 for smooth geometrically connected varieties over finite fields of characteristic \(p\). Then both assertions hold. In fact for a projective morphism it suffices to assume density in the ranks of the input simple constituents on their respective smooth open supports, allowing finite extensions of constants.
+
+\textbf{Dependence on rank.} Suppose the generic ranks of the simple constituents on their respective supports are at most \(r\). In conjunction with the density argument cited above, a sufficient input for both parts is the following statement in ranks \(1\le s\le r\). On every smooth projective geometrically connected curve over a finite field of characteristic \(p\), a continuous arithmetic representation into \(\mathrm{GL}_s(k'((t)))\), with \(k'\) finite of characteristic \(\ell\), whose geometric restriction is absolutely irreducible, has finite geometric image. This is the only equal-characteristic finiteness input to the combined argument. The perverse sheaves in the conclusion still have characteristic-zero coefficients.
+
+For \(\ell>2\) the curve statement follows from \href{https://arxiv.org/abs/math/0402184}{Gaitsgory, Theorem~3.6 and Appendix~A}. For \(r\le2\) see \href{https://www.math.columbia.edu/~dejong/papers/ARITHFUN.dvi}{de Jong, Corollary~4.10 and Proposition~2.4}. For the remaining ranks at two the stated input is exactly covered by \href{https://github.com/Rogerhu12/Langlands/blob/7e29f9088bc712c148a2b9c7c6b8619a7ac14b37/function-field-langlands/source/Arthur-III/82-modular-finiteness.tex\#L82}{Theorem~82.2 of Rogerhu12, vol.~III}. A separate proposed proof is given in \emph{Finite geometric image in positive characteristic by a compact Fourier test}. Either curve argument suffices. The deduction here is independent of the choice of proof of that input.
+
+EK Proposition 9.1 gives the strategy for assertion 1, explicitly leaving the constructibility in Claim 9.2 to be justified. Sections 2--5 give a coefficient-ring argument for this step and for the extra semisimplicity assertion. The main idea is to work with the left regular representation of the algebra of the family over a finite projection to a regular local ring. Its fiber can have the wrong multiplicities. All the properties we need are insensitive to positive multiplicities. The regular coefficient ring permits ordinary and perverse truncation before any specialization to a field.
+
+\subsection{2. An integral family on each closed parameter set}
+
+For the moment \(k=\overline{\mathbf F}_p\). Let \(U\) be smooth connected and locally closed in \(X\), with \(\Gamma=\pi_1^{\mathrm{et}}(U)\). Write \(S_{\bar\rho}\) for the space in EK §§2--3 of semisimple representations of rank \(r\) with fixed semisimplified residual representation. Use its Zariski topology from the generic fiber of the universal pseudodeformation ring. At a point \(z\) write \(L_z\) for the semisimple lisse sheaf, and \(P_z\) for the intermediate extension of \(L_z[\dim U]\) to \(\bar U\), pushed forward to \(X\).
+
+Use EK's noetherianity and finite field of definition of closed sets. For an irreducible nonempty closed set, choose a finite coefficient extension with integers \(O\), uniformizer \(\pi\), over which it is defined. Quotient the complete local pseudodeformation ring after this extension by the contraction of the vanishing prime of the closed set. This gives an \(O\)-flat complete noetherian local domain \(R\) with finite residue field. Its geometric generic-fiber points in the sense of EK recover the given set. In particular functions in \(R\) vanishing at all these points vanish. We use the continuous universal trace \(t:\Gamma\to R\), evaluated as the ordinary trace of each \(L_z\). Only finite extensions of the coefficient field are needed for each individual closed point.
+
+For the Gram matrix \((t(gh))_{g,h\in\Gamma}\) let \(b\) be the maximal size of a nonzero minor in \(R\). It is at most \(r^2\) by evaluation at all points. For a semisimple representation in characteristic zero its image algebra is a product \(\prod_j\mathrm{End}(V_j)\), with \(V_j\) the distinct irreducible constituents. This follows from the radical acting trivially and the structure of split semisimple algebras. Its trace pairing is the sum of ordinary matrix pairings weighted by the positive multiplicities, hence nonsingular. At a point of maximal rank we may therefore choose \(b\) group elements \(g_i\) whose square Gram determinant \(\delta\) is nonzero there. They form an image-algebra basis at every point with \(\delta\ne0\).
+
+Identify the generic coordinate space with \(\operatorname{Frac}(R)^b\). For \(g\in\Gamma\) define \(v(g)\) by solving \[
+ \sum_i v_i(g)t(g_i g_j)=t(g g_j)\qquad(1\le j\le b).
+\] These vectors lie in \(\delta^{-1}R^b\). Define the product on basis vectors by \(v(g_i)v(g_j)=v(g_i g_j)\). The unit, associativity and all identities \(v(g)v(h)=v(gh)\) hold on the dense open \(\delta\ne0\), hence over the fraction field by clearing denominators. Thus \[
+ B=\sum_{g\in\Gamma}R v(g)\ \subset\ \delta^{-1}R^b
+\] is a finite torsion-free unital \(R\)-algebra. The map into \(B^\times\) is continuous in the maximal-ideal topology by the formula and Artin--Rees for this inclusion. Over \(R[1/\delta]\), \(B\) is free in the indicated basis. The left multiplication representation specialized at \(z\) in that open is precisely \[
+ \bigoplus_j V_j^{\oplus\dim V_j}.
+\] In particular it has \textbf{exactly} the same simple support as \(L_z\). No global choice of an irreducible summand, of a splitting field for a central simple algebra or of a free stable lattice was made.
+
+\subsection{3. Specialization with a finite regular projection}
+
+Choose \(u_1,\ldots,u_d\) lifting parameters of \(R/\pi\). The resulting map \(A=O[[u_1,\ldots,u_d]]\to R\) is finite by completeness, expanding lifts of a finite residue basis successively in the parameter ideal. It is injective by dimension, since \(R\) is a complete local domain flat over \(O\) and \(\dim R=d+1\). The adic topologies agree. Regard \(B\) as a finite \(A\)-module with commuting \(R\)-action. It gives a constructible lisse \(A\)-sheaf on \(U\) via the compatible finite discrete quotients, trivialized on a pro-finite-étale cover. Its stalk is perfect since \(A\) is regular.
+
+Here and below use the completed adic coefficient sheaf on the pro-étale site. We detail the categorical input because the parameter ring is larger than a ring of integers.
+
+\begin{itemize}
+\item
+  \href{https://arxiv.org/abs/1309.1198}{Bhatt--Scholze, §§6.5--6.7}, in particular Lemma 6.5.8, Remark 6.5.10, Lemma 6.5.11, Proposition 6.6.11 and Lemmas 6.7.2, 6.7.7, 6.7.11, give stratified local perfectness and constructibility of the direct images, extension by zero and exceptional restrictions for immersions used here. The schemes are excellent, \(\ell\) is invertible and \(A\) is complete noetherian local with finite residue field. Ordinary truncations preserve constructibility by stratifying, since each finite \(A\)-module is perfect and completion of finite modules is exact here (Artin--Rees, with exact inverse limit of the resulting surjective systems on the pro-étale site). On smooth connected strata the locally constant finite modules in question are continuous representations on the stalks, by taking the finite reductions and inverse limits. For \(O'\) the integers of a finite extension, rationalization gives the usual constructible theory (loc. cit., §6.8 and following).
+\item
+  The middle perverse bounds are the stalk and costalk bounds at points for dimension of closure. On a smooth stratification adapted to both restrictions \(i_T^*,i_T^!\), they read respectively \(\mathcal H^j i_T^*=0\) for \(j>-\dim T\) and \(\mathcal H^j i_T^!=0\) for \(j<-\dim T\). These tests follow from purity for smooth strata, applied also to locally constant perfect complexes by reduction to finite coefficients. In particular restriction to a further smooth locally closed piece of codimension \(c\) preserves the bounds, as the exceptional restriction on locally constant coefficients introduces a shift \([-2c]\) and twist \((-c)\).
+\item
+  For clarity the truncation argument uses the open-closed gluing proof in \href{https://publications.ias.edu/sites/default/files/Faisceaux\%20pervers.pdf}{BBD, §1.4}. Orthogonality follows by taking a common smooth dense open with locally constant cohomology, using ordinary shifted orthogonality there and inducting on the complement via adjunction. For a given complex \(K\) on a scheme of pure open dimension \(m\), choose such an open \(j\) with closed complement \(i\). Map \(j_!\tau_{\le -m}j^*K\) to \(K\), with cone \(C\). Map \(i_*{}^p\tau_{\le0}i^!C\) to \(C\), with cone \(D\). Then \(D\) is in the lower bound \(\ge1\) by the two restriction tests, and the fiber of \(K\to D\) is in the upper bound \(\le0\) by extension closure. Take disjoint opens componentwise if dimensions vary. This gives truncations, bounded by finite stratification, and hence intermediate extension as the image of \(\,{}^pH^0j_!\to{}^pH^0Rj_*\). This construction only uses integral complexes and usual abelian images.
+\end{itemize}
+
+\textbf{Finite-list specialization.} Form a finite list of such operations, perverse truncation triangles, maps, and exact sequences in the heart, starting with the \(A\)-family. Keep the action of \(R\) by functoriality, using kernels, images and cokernels in the heart. There exists a nonzero \(h\in A\) such that, at all parameter points above \(h\ne0\), rational specialization over \(A\) commutes with the listed operations, and the resulting data can be projected to the desired \(R\)-point.
+
+Indeed, take \(A\to O'\) induced by a closed point, enlarging its coefficient field if necessary. The module \(O'\) is finite over \(A\), perfect by regularity. Derived coefficient change commutes with the linear functors above before truncation by the projection formula for a perfect coefficient complex, proved by finite free resolutions. To see the coefficient interpretation, reduction to \(O'\) has the usual restriction-of-scalars right adjoint. On forgetting scalars the completed pullback, direct image and restriction to the closed support agree with the original functors, as is also seen by the open-closed triangles. The coefficient topologies on \(O'\) agree because the image of the maximal ideal contains \(\pi\) and lies in the maximal ideal. The resulting complexes are complete. Rationalize after this integral change. Cup product by a Chern class is preserved by naturality of the Kummer class.
+
+Stratify so that for all complexes appearing in the truncation triangles and exact sequences the ordinary cohomology of both restrictions is locally constant and finite on each stratum. There are only finitely many stalk modules to consider. Make them free after inverting one nonzero element of \(A\) by generic freeness. Higher Tor then vanishes after rational specialization there, by the cohomology spectral sequence for derived coefficient change. Thus the upper and lower bounds in each triangle survive. The triangles remain truncation triangles by uniqueness, and exact sequences in the heart remain exact by their triangles. This proves the assertion about images, including intermediate extension. This argument does not assert that integral specialization is perverse exact at every point.
+
+Finally \(R\) is generically finite étale over \(A\) by characteristic zero. Shrink the same principal open to make it finite étale, to make \(\delta\) invertible above it, and to make the finite \(R\)-stalk modules carrying the indicated actions free over \(R\) there. This is possible since every nonzero \(s\in R\) divides some nonzero element of \(A\) by finiteness and generic invertibility. At a geometric point over \(A\) the \(R\)-action splits by field idempotents. Projection is exact and the operations above respect finite direct sums. In particular the projected ranks of all listed stalks are constant on the resulting open in our irreducible closed set. The shrinking is a condition on points, so it never requires a theory of analytic sheaves over \(A[1/h]\).
+
+\subsection{4. Testing semisimplicity}
+
+Let \(D\) be one of the output perverse sheaves with its \(R\)-action, and work first over the integral parameter ring as in §3. Take a finite smooth stratification with the frontier condition such that the ordinary cohomology of both restrictions is locally constant on each connected stratum. For a stratum \(i:T\to Y'\) closed in the open part \(Y'\) still being considered, write \(D'\) for the restriction there and \(j\) for the complementary open. Test \[
+ \alpha_T:\ {}^pH^0 i^!D'\ \longrightarrow\ {}^pH^0 i^*D'
+\] induced by adjunction through \(D'\). Both sides are shifted lisse, as the restrictions have locally constant cohomology on the smooth stratum. Remove \(T\) and repeat. Refining strata at the outset is harmless by purity. The tests in §3 apply simultaneously to these maps and their kernels and cokernels.
+
+Over an algebraically closed characteristic-zero coefficient field \(D'\) is semisimple if and only if \(\alpha_T\) is an isomorphism, its source is semisimple and \(j^*D'\) is semisimple. For necessity use the classification of simple perverse sheaves by intermediate extension. Each simple is supported on \(T\) or has no subobject or quotient supported there, and restriction to the open is zero or simple. For sufficiency the adjunction maps from the largest supported subobject and to the largest supported quotient compose to \(i_*\alpha_T\). Invertibility splits off this supported part. The complement has no supported subobject or quotient and equals \(j_{!*}j^*D'\). Intermediate extension takes a finite sum of simples to a sum of simples. Iteration therefore reduces the condition to finitely many isomorphisms and semisimplicity of shifted local systems.
+
+For the latter test, let \(M\) be the finite \(R\)-stalk on the connected smooth stratum, and \(C\subset\operatorname{End}_R M\) the \(R\)-span of the monodromy matrices. The monodromy commutes with \(R\) by functoriality. The submodule \(C\) is finite, so a single finite list of group elements spans it. On a further nonempty open, \(M\) is free and the rank of the matrix of these vectors in \(\operatorname{End} M\) is constant, by minors. All other group elements remain in their span. The rank of the Gram matrix of that same list for \((u,v)\mapsto \operatorname{tr}_M(uv)\) is likewise constant after shrinking. The finite integral formulas specialize to monodromy matrices on the projected local system by the cohomology comparison of §3, which is natural on the stratum.
+
+At any geometric fiber, equality of these two ranks is precisely semisimplicity. Indeed the Jacobson radical of the fiber image algebra is a nilpotent ideal contained in the trace radical. Conversely a semisimple image algebra has the nonsingular pairing of §2 on every faithful module. A faithful semisimple module forces the radical to vanish. In particular the dimension of the \textbf{actual matrix span} is essential. Knowledge of characteristic polynomials alone could miss a nonsplit extension.
+
+\subsection{5. Constructibility of the failure loci and arithmetic specialization}
+
+Apply §3 to \(B[\dim U]\), intermediate extension, proper direct image, all perverse cohomologies, and the kernels and cokernels of all Lefschetz maps if \(f\) is projective. Only finitely many degrees matter by boundedness of the direct image and the preservation of its bounding truncation triangles on the open. Test vanishing of the kernels and cokernels by their ranks on a finite stratification. Apply §4 to each perverse cohomology. On a nonempty open of the chosen irreducible closed set the answers are constant. All tests commute with finite direct sums, and an isomorphism of a block diagonal map or semisimplicity of a direct sum is equivalent to the same property for each summand. Thus the answers are the ones for \(P_z\) by §2. Noetherian induction proves constructibility of both failure sets on \(S_{\bar\rho}\), including reducible points. This is the proposed justification of EK Claim 9.2, strengthened to include perverse semisimplicity.
+
+Choose a finite field of definition for the geometric data and enlarge it so that the residual class is fixed. This uses only finitely presented geometric data, including the finite étale cover for the residual representation. The two failure sets are Frobenius invariant since all their tests are preserved under transport, including the Tate twists. Any nonempty one contains a nonempty relatively open subset of its closure by constructibility. The closure is invariant. By the density hypothesis that open would contain a periodic point.
+
+For precision, after another power each irreducible geometric constituent at such a point is fixed. It extends arithmetically by EK Remark 3.1. Its determinant can be made finite by twisting by a constant-field character (\href{https://archive.numdam.org/articles/10.1007/BF02684780/}{Weil II, §1.3}). Each resulting irreducible lisse sheaf is pure of weight zero by \href{https://www.laurentlafforgue.org/math/fulltext.pdf}{Lafforgue, Théorème VII.6} applied on curves. Indeed, through any closed point of the smooth open one can take a regular curve mapping to that open with the same arithmetic monodromy image by \href{https://arxiv.org/abs/1007.4004}{Drinfeld, Theorem 2.15 and Proposition 2.17}, using the open pro-\(\ell\) lattice congruence kernel. On the curve irreducibility and finite determinant are preserved. In dimension zero purity is immediate. The twists are trivial on the geometric variety. The intermediate extensions are pure of the same weight \(\dim U\). Thus \href{https://publications.ias.edu/sites/default/files/Faisceaux\%20pervers.pdf}{BBD, §§5.3, 5.4 and 6.2} gives relative hard Lefschetz for projective morphisms and geometric semisimplicity of the perverse direct images for proper morphisms. This contradicts membership in either failure set.
+
+Since any simple perverse sheaf is such an intermediate extension, the conclusions on maps and perverse cohomology follow over \(\overline{\mathbf F}_p\) by additivity. No assertion that an individual nonarithmetic sheaf can be twisted to become arithmetic is used.
+
+\subsection{6. Change of the algebraically closed ground field}
+
+Here we give details of the spreading used in EK §9.1. It concerns a \textbf{finite diagram} over a geometric generic point. Arithmetic descent of the sheaves to a finitely generated field is unnecessary. See \href{https://publications.ias.edu/sites/default/files/Faisceaux\%20pervers.pdf\#page=157}{BBD, 6.1.7--6.1.10, pp. 156--159}, including the discussion of monodromy on p. 159. We explain the equal-characteristic use of their argument.
+
+Take the data of one simple input and its open local system, the maps to be tested and all perverse restrictions and maps in §4. Work over a finite extension of \(\mathbf Q_\ell\) with ring \(O\) and take integral models of the finitely many complexes. Morphisms can be handled after clearing scalar denominators and then rationalizing. For the geometric schemes, morphisms, line bundles, stratifications and \textbf{finite residual} locally constant constituents on strata, take models over a smooth integral finite type \(\mathbf F_p\)-base \(S\) with the given inclusion of its function field into \(k\). Enlarge this finitely generated field inside \(k\) and shrink \(S\) as needed. This is possible by finite presentation, with smooth geometrically connected strata of constant fiber dimension. One can take a smooth model by working on the regular locus. Arrange properness or projectivity and relative ampleness using a model of a projective embedding for a sufficiently high power in the projective case. Work over the strict henselization \(T\) of \(S\) at a geometric closed point, choosing a geometric generic point in \(k\) over it. The two fibers will be taken over \(k\) and \(\overline{\mathbf F}_p\). Invariance under algebraically closed extensions for finite-coefficient cohomology with the descended input suffices when \(k\) has larger transcendence degree.
+
+Here are details justifying a simultaneous comparison.
+
+\begin{itemize}
+\item
+  For the chosen finite residual lists on strata, take extensions by zero of their simple constituents as generators. On each scheme the restriction from the model over \(T\) to either fiber is fully faithful on the triangulated subcategory they generate. Indeed form relative derived Hom followed by direct image to \(S\) on each pair. Shrink for generic base change and locally constant cohomology for these finitely many complexes (BBD 6.1.7--8). Global cohomology over a strictly henselian local base identifies with the closed stalk, and the two stalks compare isomorphically by local constancy. This proves the assertion in all shifts, then by triangles. The image contains all residual complexes on the fiber with the listed constituents by ordinary truncation, dévissage and open-closed triangles. If a residual constituent is simple on the original stratum, preserve its monodromy on both fibers by keeping its connected finite monodromy cover geometrically connected on fibers.
+\item
+  Write \(A_m=O/\pi^m\) and \(e=A_1\). For each of the integral complexes \(K\) in question include the strata and residual composition factors of \(K\otimes^{\mathbf L}_O e\) in the initial lists. The exact triangles obtained by tensoring \(K\) with
+  \(0\to e\xrightarrow{\pi^m} A_{m+1}\to A_m\to0\)
+  show inductively that the same lists suffice for every reduction. Include in the geometric data the finite covers trivializing the full reductions of the chosen lisse lattices. For each model and each fiber let \(\mathcal D_m\) be the full subcategory of bounded constructible complexes whose cohomology on the chosen strata is lisse with the prescribed residual composition factors. It is generated under shifts and cones by the extensions by zero of residual simples, viewed as \(A_m\)-sheaves. Indeed use the open-closed triangles, ordinary truncations and a composition series on each stratum. No finite Tor condition is imposed on these generators.
+
+  For two such generators \(L,M\), denote restriction of scalars from \(e\) by \(\iota\). There is a natural identification
+  \[
+  \operatorname{Hom}_{A_m}(\iota L,\iota M[j])=
+  \operatorname{Hom}_{e}(e\otimes^{\mathbf L}_{A_m}\iota L,M[j])
+  \]
+  in the derived categories. For \(m>1\), the cohomology sheaves of the first argument on the right are \(L\) in nonpositive degrees and zero elsewhere, by the free resolution of \(e\) with maps alternating between \(\pi\) and \(\pi^{m-1}\). We assert no splitting. For each fixed \(j\), truncate below \(-N\) with \(N>|j|+2\). Maps from the discarded part and its shift by one into \(M[j]\) vanish by ordinary orthogonality. Comparison over \(e\) for this finite truncation proves comparison in that degree, since restriction commutes with scalar change and ordinary truncation. Thus the two restriction functors are fully faithful on \(\mathcal D_m\) for every \(m\), on the same base. Their images contain the generators and are closed under cones by full faithfulness. Both are equivalences.
+
+  Now restrict to the full subcategories of finite Tor dimension. For a bounded constructible complex this condition is detected by boundedness of derived reduction to \(e\), tested on stalks. On a connected stratum the Tor sheaves are locally constant in each degree by finite truncation of the scalar resolution. There are finitely many strata, each meeting both fibers, so either fiber detects the condition and its bounds. On this subcategory the transition \(A_m\otimes^{\mathbf L}_{A_{m+1}}-\) has bounded values and preserves the residual lists by the same calculation. Restriction commutes with these transitions. The equivalences on complexes are equivalences also with their derived mapping spaces, since we have compared Hom in every shift. Taking the limit of the diagrams of equivalences therefore lifts a compatible system together with its transition data. The common amplitude is detected after reduction to \(e\), as is seen on perfect stalks by minimal free resolutions. The derived complete realization is the one of \href{https://arxiv.org/pdf/1309.1198}{Bhatt--Scholze, Lemmas~3.5.5--3.5.7 and Proposition~6.6.11}. Compare \href{https://publications.ias.edu/sites/default/files/Faisceaux\%20pervers.pdf\#page=158}{BBD, Lemma~6.1.9} and \href{https://arxiv.org/pdf/math/0108050\#page=10}{Drinfeld, Lemma~4.6}. Only the specified finite lists enter the construction.
+\item
+  Include the restrictions, direct images and extension functors needed in the calculation. Enlarge the target lists and shrink once for residual base change on generators. This suffices by the same finite-level dévissage. Exceptional restriction to closed strata follows also from the open-closed triangle. The finite comparison preserves lissity, stalk modules and dimensions on the chosen strata, hence the perverse bounds on each specified term, after refining for both restrictions. Include the terms of each desired truncation triangle in the comparison, then recognize the transported triangle by those bounds. Intermediate extension is identified by its strict boundary bounds. Cup products transport via the Kummer sequence on the model, including the class of the given line bundle.
+\item
+  To see why the comparisons preserve geometric monodromy, take a lattice in each of the finitely many lisse sheaves to be considered on a smooth stratum, including the shifted lisse pieces of §4. Include these lattices and their reductions in the finite diagram. A connected finite Galois cover trivializing the whole residual lattice spreads with geometrically connected fibers. A lifted lisse lattice over \(T\) exists by the comparison on this stratum, as successive reductions are extensions of lisse sheaves and freeness is detected on stalks. On the cover its image is pro-\(\ell\). Arrange comparison of \(H^1(-,\mathbf F_\ell)\) for the cover by generic base change. The maps from both fiber fundamental groups onto the maximal pro-\(\ell\) quotient of the cover's fundamental group are surjective, since otherwise a nonzero continuous homomorphism to \(\mathbf F_\ell\) would vanish on the image. The residual deck group is also reached on each fiber. Thus the lisse monodromy images coincide up to identification of stalks. This proves the needed preservation of absolute irreducibility and semisimplicity.
+\end{itemize}
+
+In particular a failure of either property tested in §5 over \(k\) would persist over \(\overline{\mathbf F}_p\) with a simple geometric input, contradicting §5. For a different spreading question involving an already arithmetic generic-fiber sheaf, compare \href{https://arxiv.org/abs/2610.06707}{Zurbuchen, \emph{Spreading out perverse sheaves}}. Here the potentially nonarithmetic input is precisely why the finite-diagram comparison is needed.
+
+\subsection{7. Splitting and proper maps}
+
+For projective \(f\), the Lefschetz isomorphisms imply splitting by the Lefschetz criterion of Deligne (BBD §5.4), since the coefficient category is rational and the perverse structure is bounded. To pass to proper \(f\), handle a simple \(P\) on its integral support \(Z\). Chow's lemma gives a proper birational modification \(g:Z'\to Z\) with \(Z'\) projective over \(Y\). The map \(g\) itself is projective by the graph embedding, since \(Z\) is separated over \(Y\). Over a dense smooth open of \(Z\) where \(g\) is an isomorphism, write \(P\) as a shifted local system. Take its intermediate extension \(P'\) to \(Z'\). Projective splitting and semisimplicity for \(g\) show that \(P\) is a summand of \(Rg_*P'\) by restriction to that open and uniqueness of the corresponding simple extension. Hence \(Rf_*P\) is a summand of the already split direct image for the composite to \(Y\).
+
+To justify splitting for such a retract \(K\) of a split complex \(D\), take in each degree the inclusion of the perverse cohomology of \(K\) into that of \(D\), then the corresponding shifted inclusion into \(D\) from a splitting inducing the identity in each degree, followed by the projection to \(K\). Their sum induces the identity on all perverse cohomologies and is therefore an isomorphism. Semisimplicity passes to summands. This ends the proposed implication.
+
+\section{Part II. Monodromy and cycles}
+
+\subsection{1. Statement}
+
+Consider the positive characteristic counterpart of assertion 3 in \href{https://arxiv.org/abs/math/0108050}{Drinfeld, §1.2}. Let \(k\) be algebraically closed of characteristic \(p>0\), \(\ell\ne p\), \(C\) a smooth connected curve over \(k\), \(c\in C(k)\), and \(X\to C\) a separated finite type morphism. Write \(j:X^\times\to X\) for the open over \(C-\{c\}\), and \(i:X_c\to X\) for its closed complement. For a semisimple perverse \(\overline{\mathbf Q}_\ell\)-sheaf \(K\) on \(X^\times\) put \(V=R\Psi(K)[-1]\) on \(X_c\), with geometric inertia \(I\). In this normalization \(V\) is perverse.
+
+\textbf{Proposed implication.} With the density input of Part I, the graded pieces of the centered monodromy filtration of \(V\) are semisimple perverse sheaves on \(X_c\), after forgetting inertia. This includes regular functions and restrictions from semisimple perverse sheaves on \(X\). We specify the definition of monodromy for nonarithmetic objects in §5.
+
+Wild inertia need not be bounded in an unspecified family, and eigenvalues on a single nonarithmetic object may have infinite order. Instead prove a statement for every \textbf{fixed} positive integer \(a\) using ordinary immersions and finite-dimensional auxiliary systems. After a finite change of the base curve, twisting by an inverse character reduces each generalized eigenspace to the unipotent case. This avoids relying on Drinfeld's characteristic-zero hypothesis in his spreading lemma for nearby cycles, or an inertia bound uniform over parameter space.
+
+\subsection{2. A finite test}
+
+Shrink \(C\) around \(c\) and choose a regular parameter \(s\) with zero set \(\{c\}\) there. Write \(\Gamma_\ell=\mathbf Z_\ell(1)\) for the quotient of \(I\) defined by all \(\ell\)-power roots of \(s\), \(I'=\ker(I\to\Gamma_\ell)\). The group \(I'\) is pro-prime-to-\(\ell\) by the wild and tame inertia exact sequence. Fix a generator \(\tau\) of \(\Gamma_\ell\). For \(a\ge1\), take \(J_a=E[w]/w^a\) with \(\tau\) acting by \(1+w\), where \(E\) is a finite extension of \(\mathbf Q_\ell\) large enough for the sheaves being used. It gives a lisse system on the punctured curve by Kummer pullback from \(\mathbf G_m\). Denote its pullback to \(X^\times\) by the same symbol. The representation is continuous since the binomial coefficients \(\binom{x}{b}\) are integral and continuous on \(\mathbf Z_\ell\) for fixed \(b\). It has the evident integral lattice. Put \(J_0=0\) and \[
+ D_a(K)={}^pH^{-1} i^* Rj_*(K\otimes J_a^\vee),\qquad
+ Q_a(K)=\operatorname{coker}\big(D_{a-1}(K)\oplus D_{a+1}(K)\to D_a(K)\big).
+\] Use the duals of the quotient \(J_a\to J_{a-1}\) and multiplication by \(w\) from \(J_a\) to \(J_{a+1}\). Pullback to a smaller neighborhood does not change these objects.
+
+Let \(W=V^{I'}\) and \(T\) the action of \(\tau\) on \(W\). The invariants here are an exact direct summand. Indeed inertia acts continuously through a compact subgroup of the units of the finite-dimensional endomorphism algebra of the perverse sheaf over a finite extension, with an open pro-\(\ell\) subgroup. To see the topology, use a stable integral nearby complex. Its integral endomorphism module is finite by constructibility and finiteness. Reduction on morphisms into its finite coefficient reductions has kernel the corresponding multiple of this module by the coefficient triangle. At each finite coefficient level inertia acts continuously on the ordinary cohomology sheaves by the nearby cycles construction. Check this on finitely many stalks of connected strata. An open subgroup consequently acts trivially on all cohomology sheaves. In the endomorphism ring the ideal of maps inducing zero on cohomology is nilpotent, by the finite truncation filtration (each such map lowers the truncation bound by one on restriction to each truncation). This ring is finite by étale finiteness, so the units congruent to one modulo that ideal form a finite \(\ell\)-group, by filtering by powers of the ideal. The action of the open subgroup in this finite group kills its intersection with \(I'\), since each element of that intersection has an \(\ell^r\)-th root there for every \(r\), in its closed cyclic subgroup. The remaining map from an open subgroup of \(\mathbf Z_\ell\) to the finite \(\ell\)-group is continuous since its kernel contains a power-of-\(\ell\) multiple. Passing to rational endomorphisms thus gives continuity in their ordinary \(\ell\)-adic topology. A compact subgroup of a linear group over \(E\) preserves a lattice, and the group of units here embeds by left multiplication. Thus the image of \(I'\) is finite of order prime to \(\ell\) and averaging applies.
+
+The nearby cycles formula for a strict trait gives \[
+ D_a(K)=\operatorname{Hom}_{\Gamma_\ell}(J_a,W)
+       =\ker\big((T-1)^a: W\to W\big).
+\] Here the Hom denotes invariants of the tensor by the dual in the perverse category. Indeed \(i^*Rj_*\) on the strict trait computes derived inertia invariants on geometric nearby cycles, by the Hochschild--Serre formula on the punctured strict local neighborhoods. Restriction to the strict trait commutes with this calculation by étale localization. The pullback of \(J_a^\vee\) to the geometric generic point is constant with the indicated inertia action. The prime-to-\(\ell\) invariants are exact, and continuous \(\Gamma_\ell\)-cohomology is computed by generator minus identity in degrees zero and one. Since the unshifted nearby complex is \(V[1]\), perverse degree \(-1\) gives precisely the kernel. Equivalently one can take the finite-coefficient inertia formula and pass through a lattice to rational coefficients. See \href{https://riche.perso.math.cnrs.fr/central.pdf\#page=348}{Achar--Riche, §§9.5.1--2} for the normalization and \href{https://people.mpim-bonn.mpg.de/gaitsgde/grad_2009/BB\%20-\%20Jantzen.pdf\#page=43}{Beilinson--Bernstein, §5.1} for the nearby-cycle conventions and the pure case.
+
+Evaluation at \(1\) gives the last identification. Writing \(N=T-1\) and \(F_a=\ker N^a\), the two maps correspond to inclusion and \(N\), respectively. Thus \[
+ Q_a(K)=F_a/(F_{a-1}+N F_{a+1}).
+ \tag{1}
+\] Only the generalized eigenvalue one part contributes. A change of generator replaces \(N\) there by \(N\) times a commuting unit, so the quotient is unchanged. Indeed a continuous power by \(u\in\mathbf Z_\ell^\times\) on that part is the finite binomial polynomial with linear coefficient \(u\). On every other generalized part no new eigenvalue one appears, since a generator determines the entire action.
+
+\subsection{3. Primitive pieces without a splitting assumption}
+
+In a finite length abelian category take a nilpotent \(N\) on \(B\). Put \(F_j=\ker N^j\) for \(j>0\), zero for \(j\le0\), and \(P_j=F_j/(F_{j-1}+NF_{j+1})\) for \(j>0\). Then \[
+ M_k=\sum_{i\ge\max(0,-k)} N^i F_{k+2i+1},\qquad
+ \operatorname{gr}^M_k B=\bigoplus_{i\ge\max(0,-k)} P_{k+2i+1}.
+ \tag{2}
+\] Indeed \(M\) is increasing, bounded and exhaustive, and \(NM_k\subset M_{k-2}\). In the borderline case \(k+i=0\), the contribution from \(N^i F_{k+2i}\) is zero. In the other cases it lies in \(M_{k-1}\), as does the term from \(N^{i+1}F_{k+2i+2}\). This proves that \(N^i\) induces the stated maps from the primitive quotients, jointly surjective. To check the lowering assertion at the borderline \(i=-k\) for \(k\le0\) use \(N^{i+1}F_{i+1}=0\).
+
+The map \(N:F_{j+1}/F_j\to F_j/F_{j-1}\) is monic. Hence \(\sum_{j>0} j\,\operatorname{length}(P_j)=\operatorname{length}(B)\) by telescoping. Each \(P_j\) occurs exactly \(j\) times in (2), at \(k=j-1,j-3,\ldots,1-j\). Equality of total lengths makes all the surjections isomorphisms. The induced \(N\) carries each copy to the next and kills the last. Thus \(N^k\) gives the required isomorphisms from degree \(k\) to degree \(-k\) for \(k\ge0\). This is the centered monodromy filtration. In particular semisimplicity of all the graded objects is equivalent to that of all primitive quotients. No decomposition into actual Jordan summands of the perverse sheaf is assumed.
+
+\subsection{4. Applying density to one fixed block size}
+
+Fix \(a\). We assert that \(Q_a(K)\) is semisimple for \textbf{every} semisimple perverse \(K\) on \(X^\times\), under the stated density input. First work over \(\overline{\mathbf F}_p\). By additivity reduce to a simple \(K\), then use the space \(S_{\bar\rho}\) for its smooth open support as in Part I. Constructibility of the failure of semisimplicity follows from Part I, §§2--4. The only additional operations are tensoring with the three fixed free lisse systems and taking the cokernel of two maps into a common target. Tensor here is defined over the integral parameter ring by extension of the fixed lattices, and commutes with derived coefficient change by local freeness. Every operation preserves finite direct sums, as required for the regular-module construction.
+
+Enlarge constants to define the pointed curve, parameter and other geometric data. The failure locus is Frobenius invariant by (1). Transport preserves \(I'\) and changes the generator by a unit power, which leaves (1) unchanged up to isomorphism. Equivalently the coordinate change \(w\mapsto(1+w)^q-1\) on a truncated polynomial module preserves the quotient map and changes the multiplication map by a unit factor, with the same image in the test.
+
+The periodic point supplied by density may be reducible even when the original input was simple. After a common power of Frobenius fixes each geometric constituent, apply Part~I, §5 to these constituents separately. Their intermediate extensions all have the same open support dimension. Twisting the arithmetic models separately to obtain finite determinant there gives pure extensions of that common weight. Their direct sum is a pure arithmetic model of the perverse sheaf at the periodic point, and the twists leave the underlying geometric summands unchanged. Since \(Q_a\) commutes with direct sums, this model suffices for the test. \href{https://people.mpim-bonn.mpg.de/gaitsgde/grad_2009/BB\%20-\%20Jantzen.pdf\#page=43}{Gabber's theorem, Beilinson--Bernstein Theorem 5.1.2} identifies monodromy grades with weight grades up to translation. They are geometrically semisimple by BBD. For an arithmetic input inertia is quasi-unipotent. On a sufficiently small open subgroup the nilpotent logarithm defining this filtration is the logarithm of unipotent inertia, up to nonzero scalar. It commutes with \(I\) since conjugation by inertia is trivial on its tame quotient. Thus averaging over the image of \(I'\) and then projecting to the generalized eigenvalue one of \(T\) are projectors commuting with the filtration operator. On that summand the logarithm differs from \(T-1\) by a commuting unit and a scalar. Formulas (1)--(2) now give semisimplicity of \(Q_a\). The auxiliary Jordan blocks themselves do not need to be pure.
+
+Density on the invariant closure excludes any nonempty constructible failure set just as in Part I, §5. To pass to arbitrary \(k\) use the finite diagram of Part I, §6 for the three systems, the open and closed immersions and the maps defining \(Q_a\). The compatible Kummer towers of the single parameter \(s\) on the model give the same lisse systems on both fibers after choosing compatible roots of unity over the strict local base. Each finite reduction of each \(J_b\) factors through a finite stage of that tower. Their constant multiplication and quotient maps are defined on the model as well. We are only spreading ordinary operations and finite diagrams for the specified \(a\). No comparison of nearby cycles between different fibers is required.
+
+\subsection{5. Recovering all eigenvalues and all inertia}
+
+For a single \(K\) consider the compact inertia image on \(V\). Choose an open subgroup mapping into a pro-\(\ell\) subgroup by §2. This comes from a finite separable extension of the fraction field of the strictly henselian trait at \(c\). Realize it on a pointed smooth curve over \(C\), étale on a punctured neighborhood. Descend a separable defining polynomial to an étale neighborhood of \(c\) in the filtered limit defining the strict henselization, normalize in the corresponding field, take the chosen point above \(c\) and remove the other points and the other branch values. The residue field is algebraically closed. The local extension is the given one by the finite normalization description over a henselian trait. Neighborhoods may always be shrunk.
+
+The input pulled back on the punctured curve is still semisimple. The morphism there is étale with open finite-index image on the fundamental groups of the connected smooth pieces it meets. To see openness, restrict a dominant étale map of such pieces further to a finite étale cover of a dense open, and use surjectivity from that open to the original normal target. An irreducible representation restricts semisimply to finite-index subgroups in characteristic zero. On the normal core the sum of translates of a simple submodule is the entire module, and one averages splittings over the finite quotient for the intermediate subgroup. Intermediate extension commutes with étale pullback by the boundary test. These arguments apply on each component meeting the support. In particular the new simple constituents have generic ranks at most the old rank. Twisting below has rank one. The auxiliary \(J_a\) are introduced only after choosing the parameter space for the input, so their ranks do not multiply the rank required of the density theorem. Likewise the birational modification in Part~I, §7 preserves the generic rank.
+
+After the pointed change, geometric nearby cycles on the special fiber are the same object with restricted inertia, by the definition using the geometric generic fiber over the strict trait. Now \(I'\) for this new curve acts trivially, so \(W=V\). Formation under finite extension of strictly henselian traits also follows by the stalk formula, since the strict local ring after the finite base change is the corresponding local factor of the base-changed strictly henselian ring. For a totally ramified extension and algebraically closed residue field there is only one such factor at the chosen point, and passage to the common geometric generic point gives the original Milnor fiber.
+
+The action of \(\tau\) has finitely many generalized eigenvalues \(\mu\), each defining a continuous character of \(\Gamma_\ell\). For example use the finite-dimensional commutative algebra generated by \(T\) in \(\operatorname{End}(V)\), and evaluate the continuous powers of \(T\) in its residue fields. After finite coefficient extension these are characters with value \(\mu\) at \(\tau\). Tensor the punctured input by the pullback of the \textbf{inverse} rank-one Kummer character for this \(\mu\) via a parameter of the new curve. This preserves semisimplicity because tensoring with an invertible lisse system is an exact autoequivalence. Its geometric nearby object has the action scaled to \(\mu^{-1}T\). Therefore §4 gives semisimplicity of all the primitive quotients for the operator \(\mu^{-1}T-1\) on the \(\mu\)-summand of the original nearby object. Formula (2) gives the assertion there, and the sum covers \(V\).
+
+The filtration just used is independent of choices. On an open subgroup acting through \(\mathbf Z_\ell(1)\) use the unipotent part of a generator, subtracting the identity, or equivalently its logarithm. Further open restriction induces a nonzero \(\ell\)-adic power on generators, since the tame quotients change by the ramification index and a unit. The logarithm of the unipotent part is then scaled by this nonzero factor, even if distinct eigenvalues merge. This follows on each old generalized summand by the finite binomial formula and continuity. Therefore the filtration is unchanged. Any two choices have a common refinement. This also proves invariance under the original inertia action. For quasi-unipotent monodromy this definition is the usual monodromy filtration.
+
+\subsection{6. The monodromy property for proper maps}
+
+The same mechanism also addresses \href{https://arxiv.org/pdf/2311.15886\#page=21}{Esnault--Kerz, \emph{Semistable Lefschetz pencils}, Definition 7.2 and Remark 7.3}. See also Appendix A.2--4 there, especially triangle (A.5), for the inertia calculation of §2 at finite levels.
+
+\textbf{Further proposed implication.} Retain the hypotheses of §1. Suppose \(Y\) is separated of finite type over \(k\), \(h:X\to Y\) is proper and write \(h_c:X_c\to Y\) for its restriction. Let \(F\) be the unipotent nearby perverse sheaf of \(K\). For all integers \(b,i\), \[
+ M_b\,{}^pH^i Rh_{c*}F
+ =
+ \operatorname{im}\big({}^pH^i Rh_{c*} M_bF\to{}^pH^i Rh_{c*}F\big).
+ \tag{3}
+\] In fact (3) holds with the full \(V\) in place of \(F\), with filtration as in §5. It suffices that \((h,g):X\to Y\times C\) be proper, where \(g:X\to C\) is the given map and \(h\) itself need not be proper in this version. When \(h\) is proper this follows by the closed graph factorization. Properness of the pair is stable under the base changes of curves above.
+
+\textbf{Argument.} In (1), \(D_a\) identifies with the kernel of \(N^a\) on \(F\). The map \(D_a\to D_{a+1}\) induced by the dual of the quotient \(J_{a+1}\to J_a\) is monic. If it is an isomorphism then the kernels have stabilized and \(D_a=F\). Indeed equality of two consecutive kernels persists by taking inverse images under \(N\), and \(N\) on \(F\) is nilpotent. Conversely the equality holds if \(N^a=0\). On this locus the operator \(N\) is realized by the dual of multiplication by \(w\) on the single test module \(J_a\). We can replace \(N\) by its logarithmic polynomial \(\log(1+N)\) without changing (2), also after direct image.
+
+Fix \(a,b,i\). Test simultaneously that stabilization occurs at \(a\) and that (3) fails. On the stabilization locus use formula (2), a finite calculation since \(N^a=0\) both on \(F\) and on its image under any additive functor. All kernels, sums, intersections, images and quotient maps are formed in perverse hearts. Equality of the two subobjects in (3) is tested by vanishing of both composites into the opposite quotients. By §§2--4 of Part I the simultaneous test is constructible. It is Frobenius invariant, since a generator change leaves both filtrations unchanged. The regular-module device applies because on each support type \textbf{both} stabilization and the equality in (3) are independent of positive multiplicities. One can always start with one simple input by additivity.
+
+At an arithmetic point take a pure model of weight \(d\) by treating the geometric constituents separately as in §4. Here \(d\) is the dimension of their common smooth open support. Gabber's theorem gives monodromy-weight purity of \(F\) centered at \(d-1\). On \(Y\times(C-\{c\})\), the perverse cohomologies in degree \(i\) of the proper direct image along the pair are pure of weight \(d+i\) by BBD. \href{https://arxiv.org/pdf/2311.15886\#page=46}{Proper base change for nearby cycles} and perversity of the shifted unipotent functor identify their unipotent nearby cycles, including nilpotent operators, with \(\,{}^pH^i Rh_{c*}F\). Gabber again gives monodromy-weight purity centered at \(d+i-1\). By \href{https://arxiv.org/abs/2311.15886}{Esnault--Kerz, Proposition 7.7(ii) implies (i)}, this proves (3). One may choose all auxiliary models over the same finite field, enlarging it as necessary.
+
+Apply density and finite-diagram comparison as in §4. For a given \(K\) choose \(a\) with \(N^a=0\) on its own \(F\). This proves the unipotent assertion without choosing any uniform exponent. For the full assertion pass to the curve of §5, twist for each eigenvalue separately, and sum. The proper pair persists, the special-fiber map is unchanged, and the nilpotent logarithm on each summand changes at most by a common nonzero scalar under further open restriction. All constructions are additive. For separably closed ground fields pass to the algebraic closure by purely inseparable invariance of the étale site and of the Kummer test, descending (3) by conservativity. For full nearby cycles use the same topological invariance on the strict-local Milnor fibers. The extension of the base curve by purely inseparable constants is a universal homeomorphism, with corresponding strict localizations and canonically identified absolute Galois groups of the trait fraction fields. One can take the filtered limit over finite purely inseparable extensions for the finite coefficient calculation. For an algebraic coefficient extension of \(\mathbf Q_\ell\), extend to its algebraic closure. Semisimplicity is preserved by this extension in characteristic zero (split the finite-dimensional semisimple image algebras on smooth supports), and faithful extension detects equality of subobjects.
+
+The ambient proper map in Remark 7.3 matters here. This argument does not address arbitrary maps defined only on the special fiber or the mixed-characteristic arithmetic Kashiwara conjecture 9.7.
+
+\subsection{7. Vanishing cycles and descent}
+
+Write \(\Psi K=R\Psi(K)[-1]\), \(\Phi P=R\Phi(P)[-1]\). Under the same density hypothesis, for a semisimple perverse sheaf \(P\) on \(X\) the monodromy grades of \(\Phi P\) are also semisimple. Work one simple summand at a time. Let \(F\) be the unipotent part of \(\Psi K\) and \(N_0=T-1\) there.
+
+For a simple perverse \(P\) on \(X\) supported on \(X_c\), \(\Phi P=i^*P\) with zero nilpotent. For a simple \(P\) whose support meets \(X^\times\), put \(K=j^*P\). There is a canonical description \[
+ \Phi P=(\Psi K)/(\Psi K)^I.                                                               \tag{4}
+\] Indeed \(P=j_{!*}K\). The triangle \(i^!P\to i^*P\to i^*Rj_*K\) and strict boundary bounds identify \(i^*P[-1]\) with \({}^pH^{-1}i^*Rj_*K=(\Psi K)^I\). This uses the two perverse degrees \(-1,0\) for \(i^*Rj_*K\), as in \href{https://arxiv.org/pdf/2311.15886\#page=46}{Esnault--Kerz, Remark A.3}. The specialization map into \(\Psi K\) is inclusion of the invariants by the inertia formula. Its cone proves (4) and perversity. By finite length this proves perverse exactness of \(\Phi\) for arbitrary perverse inputs. Thus the unipotent part on an intermediate extension is \[
+ Q=F/\ker N_0.                                                                            \tag{5}
+\] All non-unipotent summands of (4) are those of \(\Psi K\). This avoids a tame hypothesis on \(P\).
+
+For clarity, on \(Q\) the centered filtration in degree \(k\) is the image of \(M_{k+1}F\). To check this, the graded subobject of \(\ker N_0\) lies in the kernel of the graded lowering map. In the decomposition (2) the latter is the sum of the bottom primitive pieces. Each bottom piece of a string of length \(d\) is reached by \(N_0^{d-1}\ker N_0^d\subset\ker N_0\), so the inclusion is equality. Passing to the quotient deletes the bottom term of each string. Reindexing by subtracting one from every remaining index makes each string symmetric, proving the claimed centered formula. Its grades are quotients of semisimple grades by §§3--5. On the non-unipotent complement there is no quotient to take. This use of (4) precedes any change of trait. Only the nearby calculation uses ramified change of trait.
+
+\textbf{Proper direct image of vanishing cycles.}
+In the setting of §6, (3) also holds with \(\Phi P\) in place of \(F\), for \(P\) semisimple perverse on \(X\). First consider the unipotent part \(\Phi^u\) over a finite field. If \(P\) is pure of weight \(d\), then \(\Phi^u P\) is monodromy-weight pure of weight \(d\). Indeed geometric semisimplicity splits \(P\) into a part supported on \(X_c\) and the intermediate extension from the complement. This decomposition descends since the maximal supported subobject maps isomorphically to the maximal supported quotient, as can be checked geometrically. For the supported part the assertion is immediate. For the other part the quotient calculation after (5) identifies grade \(k\) as a quotient of nearby grade \(k+1\), of weight \((d-1)+(k+1)\). The quotient filtration is arithmetic since the specialization map and the monodromy filtrations are arithmetic.
+
+Set \(v=(h,g)\). Proper base change for ordinary restriction and for nearby cycles, applied to the specialization triangle, gives
+\[
+ {}^pH^i Rh_{c*}\Phi^u P \simeq \Phi^u\bigl({}^pH^i Rv_*P\bigr)
+\]
+with its monodromy, since shifted vanishing cycles and the unipotent projection are perverse exact. The right side is monodromy-weight pure of weight \(d+i\), by proper purity and the previous paragraph. Esnault--Kerz, Proposition~7.7, proves (3) for \(\Phi^u P\).
+
+For the geometric assertion the supported case is automatic. For an intermediate extension \(P=j_{!*}K\), repeat the simultaneous test of §6 on \(K\), replacing the stabilized \(F\) by \(F/\ker N_0\) with its induced operator before computing either side of (3). These are finite perverse operations commuting with direct sums. At periodic points take the intermediate extensions to \(X\) of the pure models used in §4. They are pure of the same weight, so the preceding arithmetic argument applies. Density and the same finite-diagram comparison give the result for the unipotent part. The complement is a monodromy-stable direct summand of the nearby object by (4) and inherits (3) by additivity.
+
+\subsubsection{Equivariant and scalar descent}
+After taking monodromy grades the open cyclic inertia quotient acts semisimply, separately on each eigenvalue summand. Any inertia-stable subobject of a semisimple grade splits equivariantly for that open subgroup by projecting to its characters. Averaging the resulting retraction over finite-index cosets gives an inertia-equivariant retraction. These arguments work over finite coefficient extensions by scalar descent. Semisimplicity after extending coefficients gives splittings over a finite extension, then averaging or the normalized coefficient trace descends them. Semisimplicity of an input persists on scalar extension by separability of its semisimple image algebras on smooth supports. Lefschetz and the filtration identities descend by faithfulness. Projective splitting then uses the criterion over the original field, and the proper argument applies there as well.
+
+Finally \(k\) may be separably closed. Passage to its algebraic closure is purely inseparable. The base changes are universal homeomorphisms, hence equivalences on the étale topoi, preserving dimensions and the perverse conditions. The comparison also applies to the strict local and geometric generic fibres defining nearby cycles, with equivalent inertia actions since the induced extensions are purely inseparable. The specialization triangle then gives the comparison for vanishing cycles. Thus all three assertions descend.
+\end{document}

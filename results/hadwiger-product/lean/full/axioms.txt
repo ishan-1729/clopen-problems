@@ -1,0 +1,8 @@
+'Hadwiger.two_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hadwiger.small_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hadwiger.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hadwiger.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hadwiger.mass_lt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hadwiger.cover_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hadwiger.minimum_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hadwiger.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

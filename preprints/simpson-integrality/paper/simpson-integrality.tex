@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\providecommand{\passthrough}[1]{#1}
+\widowpenalty=5000
+\clubpenalty=5000
+\fancyhead[L]{\small\scshape Integrality of isolated local systems}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={Integrality of isolated local systems with fixed boundary classes},pdfauthor={},pdfsubject={Mathematics preprint, version 3}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v3\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Integrality of isolated local systems\\with fixed boundary classes\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} We give an argument for integrality under ordinary isolation with fixed finite determinant and prescribed quasi-unipotent boundary classes. Local ramified covers with varying indices give finite approximations to transport. The contradiction uses only finitely many weighted paths and the equations for the isolated class. The proof relies on the local results and arguments in §§3–5 of Litt’s recent preprint, as detailed below.
+
+We use the local proofs in §§3--5 of \href{https://hexagonmath.org/pdf/2612.01289v1}{Litt, Hexagon 2612.01289v1}, hereafter L, a recent unrefereed preprint. Numbering below refers to that version.
+
+\textbf{Theorem.} Let \(X\) be smooth connected complex quasi-projective, with a smooth projective compactification \(\bar X\) and simple normal crossings boundary \(D\). Let \(V\) be an irreducible complex local system of rank \(r\), with torsion determinant and quasi-unipotent monodromy at each component of \(D\). Suppose its isomorphism class is isolated for the fixed determinant and the fixed boundary \textbf{conjugacy classes}. Then \(V\) has a lattice over the integers of a number field.
+
+\href{https://arxiv.org/abs/1711.06436}{Esnault--Groechenig, Theorem 1.1} assumes vanishing of the tangent space. The same distinction matters in the \href{https://arxiv.org/abs/2009.07350}{reductive generalization}. L treats ordinary isolation on compact Kähler manifolds. Passing to a finite cover need not kill the unipotent parts of meridians. We use a different local cover at each tolerance to make those parts small. None of the finite covers taken at the boundary enters the presentation of \(\pi_1(X)\).
+
+The new case here concerns noncompact \(X\), in particular the prescribed nontrivial unipotent parts of boundary monodromy. Our use of L requires the local splitting arguments below, beyond its compact integrality theorem.
+
+The main steps are as follows.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A metric on an auxiliary local system has a finite spectral cover in the logarithmic cotangent bundle. Over each boundary stratum its covectors at the stratum are tangential.
+\item
+  The compactness and comparison arguments for finite splittings in L extend to this setting. The cover used for local comparisons can vary with the desired accuracy. Periods are always computed downstairs.
+\item
+  Weight a \textbf{finite} product of transports in the group algebra of \(\mathbb R\). We need estimates for a fixed small Gauss radius parameter \(s>0\). All relators and Jordan rank equations have defect tending to zero, including after compression by a fixed flat idempotent. A polynomial identity from ordinary isolation gives a contradiction at any unbounded place.
+\end{enumerate}
+
+This avoids a limiting spectral correspondence, reconstruction of a harmonic metric on a deformed local system, or a choice of a multiplicative section of the valuation.
+
+\subsection{1. Algebraic preliminaries}
+
+The case of a point is immediate. Write \(\Gamma=\pi_1(X)\), a finitely presented group. The prescribed classes have representatives over \(\overline{\mathbb Q}\), by their Jordan forms. So does the prescribed determinant. The irreducible representation locus admits a geometric quotient by conjugation. Each boundary condition is locally closed there, by the characteristic polynomial and the ranks of all powers of the differences from its eigenvalues. Equivalently, impose the conditions on the irreducible representation locus and use its geometric quotient. An isolated point of this finite type locus is algebraic, and its orbit has an algebraic representative by the Nullstellensatz. Choose such a \(\rho\) over a number field \(K\).
+
+We record two consequences of isolation.
+
+\textbf{Semisimplicity of the connected algebraic monodromy.} Let \(G\) be the Zariski closure over \(\mathbb C\). Its unipotent radical has a nonzero fixed vector, hence fixes all of \(V\) by normality and irreducibility. Put \(H=G^\circ\), \(Z=Z(H)^\circ\), \(\Gamma_0=\rho^{-1}H\). Suppose \(\dim Z>0\). There is a \(G\)-equivariant isogeny \(H/H^{\rm der}\to Z\), obtained by inverting the isogeny from \(Z\) up to an integer factor. The image of \(\Gamma_0\) in \(Z\) is a finitely generated Zariski dense subgroup. Take the values of all algebraic characters on this subgroup. They generate a finitely generated multiplicative subgroup of \(\mathbb C^\times\) of positive rank. Choose an additive homomorphism of that group to \(\mathbb C\) nonzero on some such value. Evaluating it characterwise gives a nonzero, \(\Gamma\)-equivariant additive map \[
+  \Gamma_0\longrightarrow\operatorname{Hom}(X^*(Z),\mathbb C)=\mathfrak z .
+\] Inflation-restriction extends it to a crossed homomorphism \(u:\Gamma\to\mathfrak z\), since positive cohomology of the finite quotient with complex vector coefficients vanishes. Then \(\exp(tu(g))\rho(g)\) is a representation for every \(t\), with unchanged determinant since \(H\) acts with determinant one. For a meridian \(m\) some \(m^a\) lies in \(\Gamma_0\) and maps to a unipotent element, so \(u(m^a)=0\). The action of \(m\) on \(\mathfrak z\) has order dividing \(a\). Thus \(u(m)\) lies in the image of \(1-\operatorname{Ad}\rho(m)\), and the family on \(m\) consists of conjugates of \(\rho(m)\). But for any \(g\in\Gamma_0\) with \(u(g)\ne0\) some central weight has nonzero differential on \(u(g)\), by faithfulness. On that weight space the eigenvalues of \(\rho(g)\) vary by a common nonconstant exponential. Their finite multiset on all of \(V\) cannot be locally constant. This contradicts isolation. Hence \(H\) is semisimple. This conclusion over \(\mathbb C\) persists at every finite place by base change of the algebraic closure of the image.
+
+\textbf{A local polynomial identity.} Fix a presentation, with matrix coordinates for generators and their inverses. Use the following finite list \(R_j\) of equations, \textbf{leaving the determinant character free}.
+
+\begin{itemize}
+\tightlist
+\item
+  Impose the inverse identities and relators.
+\item
+  Impose each meridian characteristic polynomial, and upper bounds on the ranks of \((m-\lambda I)^k\) at every eigenvalue for \(1\le k\le r\), by minors, using the ranks at \(\rho\).
+\end{itemize}
+
+Near \(\rho\), the reverse rank inequalities and irreducibility hold by openness. For a representation \(\tau\) nearby satisfying the equations, the determinant ratio \(\det(\tau)/\det(\rho)\) is a character trivial on meridians. Near \(1\) it has a continuously chosen \(r\)-th root trivial on meridians and equal to \(1\) at \(\rho\), by the structure of a finitely generated abelian group. Twisting by the inverse root puts the representation in the isolated locus. For every fixed word \(\gamma\), set \[
+ G_\gamma(Y)=\operatorname{tr}(Y_\gamma)^r
+   -\frac{\operatorname{tr}(\rho(\gamma))^r}{\det\rho(\gamma)}\det(Y_\gamma).
+\] This vanishes near \(\rho\) on the zero set of the \(R_j\), hence on each irreducible component through \(\rho\) by analytic density. Choose a polynomial \(f\) nonzero at \(\rho\) vanishing on all components missing it. The Nullstellensatz gives \[
+                  (fG_\gamma)^b=\sum_j A_j R_j,\qquad b\ge1.                  \tag{1}
+\] All coefficients can be taken in \(\overline{\mathbb Q}\). Equivalently choose the components there and use faithful flatness for ideal membership. Fixed changes of basis merely transport the identity and \(f\). The power \(b\) is important for a nonreduced isolated class.
+
+\subsection{2. The metric and its spectral support}
+
+Work at a finite place, increasing the local field \(k\) by a finite extension to split \(H\). If \(H=1\) the image is finite. Otherwise the finite étale cover \(a:X_0\to X\) corresponding to \(\Gamma_0\) carries a Zariski dense representation into \(H(k)\). Apply \href{https://arxiv.org/pdf/2410.07871}{Deng--Mese, Theorem A and Definition 1.14} to obtain an equivariant pluriharmonic map to its building. The orbit of a quasi-unipotent element is bounded under its cyclic group, by the binomial theorem in a faithful matrix representation over \(k\), so its translation length is zero. Thus on any transverse punctured disc after lifting by a finite power to \(X_0\) the map has finite energy. The lifted disc has no essential singularity, as is seen on the finite normalization of \(\bar X\) and then in a projective resolution by taking the strict transform of the disc.
+
+Use a Landvogt equivariant toral embedding of buildings for the faithful representation \(H\to{\rm GL}_r\) (see \href{https://arxiv.org/pdf/1512.01149}{Kisin--Pappas, §1.2.1 and Proposition 1.2.3}, and the general statement preceding \href{https://arxiv.org/pdf/0907.3264}{Rémy--Thuillier--Werner, §5}). For the application of Proposition 1.2.3, decompose the representation of the split group in characteristic zero into irreducibles. On each summand use the integral highest weight lattice generated from a highest weight vector by divided powers of the negative root operators for a split Chevalley model. This gives lattices preserved by the hyperspecial subgroup after unramified extension. Thus reducibility on \(H\) causes no restriction. The embedding is affine on apartments with uniformly bounded linear part. Regard the target as the space of split norms. The resulting metric need only have pluriharmonic coordinates on regular charts. Take the orthogonal sum over the finite fibers of \(a\) to give a metric \(\nu\) on \[
+ W=a_*a^*V,\qquad R=\operatorname{rank} W .
+\] Here and below \(V\) denotes its local-field realization. There is a flat idempotent \(E\) on \(W\) projecting onto the diagonal \(V\) by averaging. The meridians of \(W\) are quasi-unipotent, since a common positive power acts on each summand by a power of the corresponding meridian of \(V\). No assumption on the norm of \(E\) is needed.
+
+Off a proper algebraic subset of \(X\) there are flat apartment bases with pluriharmonic additive coordinates \(\nu(e_i)\), by Deng--Mese A(iv). In these charts take the polynomial with roots \(\xi_i=2\partial\nu(e_i)\). The polynomials agree on overlaps. Indeed a change between two apartment bases gives a permutation matching the norm functions up to constants on the overlap. In the determinant expansion of the constant change matrix, a permutation with maximal product has product of the absolute values equal to the determinant norm ratio, by the two orthogonality identities, and every entry on it attains the corresponding norm bound. The coordinates of the polynomial extend holomorphically on \(X\) by local Lipschitz bounds and removability.
+
+\par\smallskip\textbf{2.1. Vanishing log residues}\par\nobreak
+
+Here is a direct verification with the weights of the given linear representation. Near a smooth point of one divisor, write \((t,z)\) with \(D=(t=0)\). Denote the degree \(j\) coefficient by \(b_j\). On almost every disc \(t\mapsto(t,z_0+tv)\), the function \[
+ F_j(t)=b_j(t,z_0+tv)\big((1,v)^{\otimes j}\big)
+\] has \(|F_j|^{2/j}\) integrable with respect to Euclidean area. The notation means evaluation of the symmetric tensor on \(j\) copies of \((1,v)\). Indeed the energy controls the sum of squared absolute values of the roots evaluated on the disc. The cyclic base changes needed on the finite cover preserve finiteness of the energy by conformal invariance and finite degree. Almost every such disc meets the exceptional algebraic set in a discrete subset. The submean inequality on discs of radius \(|t|/2\) now gives \(t^j F_j(t)\to0\). Each Laurent coefficient depends holomorphically on \(z_0\). Thus the pole order is at most \(j-1\) on all these parallel discs. Interpolating at finitely many \(v\) gives the same bound for the coefficients in ordinary coordinates.
+
+The coefficients are therefore meromorphic. At a general point of the divisor a substitution \(t=u^N\) with sufficiently divisible \(N\ge R\) separates the sheets on the complement. Indeed, the generic number of distinct sheets is detected by polynomial equations in the coefficients as in L Lemma 2.5.2, so the other discriminant loci can be avoided at the general point. Each scalar root in ordinary coordinates is \(O(|t|^{-1+1/R})\) by the monic root bound. On pullback the coefficient of \(du\) consequently extends holomorphically. All sheets are closed on the complement, since they are closed on the dense regular charts. The \(u\) derivative of every tangential coefficient is therefore holomorphic across \(u=0\), which removes its possible pole as well.
+
+In the logarithmic frame the coefficients of the polynomial thus extend, and every root has vanishing normal log component at the divisor. The extension holds across the remaining codimension at least two set by Hartogs, and vanishing of the normal root follows on the entire divisor by evaluating the polynomial at the log-normal field. In any normal crossings chart with normal coordinates \(t_1,\ldots,t_k\), writing \(\xi=\sum a_i\,dt_i/t_i+\sum c_j\,dz_j\), the monic root bound gives \[
+              |a_i|\le C |t_i|^{1/R},\qquad |c_j|\le C.                       \tag{2}
+\] Indeed every nonleading coefficient for the \(i\)-th log-normal field belongs to \((t_i)\). This estimate allows fractional orders of vanishing.
+
+\par\smallskip\textbf{2.2. The compact spectral space}\par\nobreak
+
+Let \(S\) be the reduced support of the multiset of roots in \(\Omega^1_{\bar X}(\log D)\). The tensor factorization, continuity of the roots as a multiset and finiteness over \(\bar X\) follow as in L Lemma 2.5.2 in the log frame. Let \(U\subset X\) be the open set of maximal distinctness, with the exceptional algebraic set removed if desired. The excluded set in \(\bar X\) has real codimension at least two. Write \(\lambda\) for the tautological form on \(S\). On a resolution with normal crossings it extends holomorphically, since a pullback of \(dt_i/t_i\) has at most logarithmic poles and the pulled coefficient vanishes all along the inverse image of \((t_i=0)\). It is closed by density. It restricts to zero on the fibers of the resolution over \(S\), since the ordinary differentials are pulled from the base and the log terms over the divisor vanish tangentially there. As in L Lemma 2.5.3 it has continuous, locally subanalytic primitives \(H\) near the points of \(S\), holomorphic on the normalization. In detail, integrate on a neighborhood retracting to the compact fiber, with primitive zero on the fiber. On the fiber product of the resolution with itself over \(S\), the difference of the two primitives is constant on each smooth stratum. Near the chosen fiber only strata whose closures meet it remain, so the difference vanishes. Properness gives descent and subanalyticity. We integrate along paths by increments of these primitives.
+
+For each component of \(D\) choose one smooth point \(p_i\) away from other components. Choose \(-\pi/2<\theta<\pi/2\) so that the line \(e^{i\theta}\mathbb R\) avoids all nonzero \textbf{closed} periods and also all nonzero periods between any two points of \(S_{p_i}\) for each \(i\). This removes countably many angles because \(S\) is compact triangulable and the fibers are finite. Set \(c=\cos\theta\) and \(b_\theta(w)=\operatorname{Im}(e^{-i\theta}w)\).
+
+\subsection{3. Finite splittings on the complement}
+
+Extend scalars on the normed fibers to a spherically complete algebraically closed field \(F\) with full real value group, as in L §2.1. One may first adjoin independent variables with all required real values by Gauss norms, take an algebraic closure and then a maximal immediate extension. The latter is algebraically closed, since its residue field is algebraically closed and its value group divisible, so every finite extension would be immediate. These operations preserve apartment norm identities.
+
+A finite splitting \(P\) uses a finite subanalytic stratification of \(\bar X\) adapted to \(U\). On each open chamber the projections \(P_y\) indexed by sheets are parallel, orthogonal and complementary of their prescribed multiplicities. Along a path in a chamber, transport on \(y\) scales norms by \(\exp(-\operatorname{Re}\int_y\lambda)\). On an oriented face crossing the comparison is \(J_{zy}=P_z^+|_{\operatorname{im}P_y^-}\). The error \(e(P)\) bounds its blocks between sheets with different tangential restrictions of \(b_\theta\xi\) on the face, in both orientations. Take the least such bound. The distance \(d(P,Q)\) is the supremum of the norms of the differences of matching projections on common chambers. All faces are in \(U\). Refine to trivialize the systems on open simplices and separate sheet determinations up to the boundary, using sectors for the normal coordinates. These definitions are L §4.1 with compactness imposed on the stratification of \(\bar X\).
+
+\textbf{Finite splitting assertion.} One has \[
+ d(P,Q)\le\max(e(P),e(Q)),\qquad \inf_P e(P)=0.                            \tag{3}
+\] For a crossing with \(z\ne y\) and \(\|J_{zy}\|>e(P)\) there is a unique period \(Z\) of a path in \(S\) from \(y\) to \(z\) such that \[
+        Z=a e^{i\theta},\quad a>0,\qquad \|J_{zy}\|\le e^{-ca}.              \tag{4}
+\] For bounded \(a\) only finitely many translates of \(H(z)-H(y)\) are needed locally, uniformly in \(P\). In this last statement use the periods provided by the proof below.
+
+We detail the modifications to L §§4--5. In particular, applying a global compact theorem to the branched cover would not give the assertion.
+
+\par\smallskip\textbf{3.1. Local comparison at the divisor}\par\nobreak
+
+In a punctured normal crossings chart use a flat frame on its universal cover. The metric has bounded distance from a fixed norm, uniformly over all lifts on a smaller chart. In fact (2) bounds its speed, up to a fixed constant, by \[
+       |dz|+\sum_i |t_i|^{1/R-1}|dt_i| .                                   \tag{5}
+\] First integrate on regular charts, and use small translates and continuity for paths meeting the exceptional set. On bounded sectors the paths to a fixed interior point have uniformly bounded length in (5). Arbitrary lifts differ by powers of commuting quasi-unipotent matrices, a bounded group. The metric has a unique limit at the center on bounded sectors by the same bound, and each deck generator fixes this limit by evaluating a shrinking circle. This also proves uniform boundedness of \(\|E\|\) on \(X\) by a finite cover.
+
+Fix any \(0<\epsilon<1\). Choose \(N>R\) divisible enough that for each meridian \(M_i\) on \(W\) and every point and lift in the chart \[
+                          \|M_i^N-1\|<\epsilon.                              \tag{6}
+\] There is a uniform strict margin. Indeed the matrices are defined over \(k\), and multiples of a common unipotentizing exponent by increasing powers of the residue prime work by the finite binomial expansion. At a fixed point, if \(\|A-1\|,\|B-1\|\le\delta<1\), then \(\|AB-1\|\le\delta\) by expansion and \(\|A^{-1}-1\|\le\delta\) by the geometric series. The same uniform strict bound therefore holds for arbitrary products of positive and negative powers. In particular they are exact isometries at every point.
+
+Substitute \(t_i=w_i^N\). The function giving the metric in the flat frame is now single-valued on the punctured cover, since the only change of frame around a puncture is an isometry of that norm. It extends Lipschitz across the full chart by (2), as the normal derivatives are \(O(|w_i|^{N/R-1})\). We use it as a metric on a \textbf{trivial} vector bundle upstairs. The pulled spectral polynomial is holomorphic in ordinary coordinates by boundedness. The fibers of its reduced support at the center identify bijectively with the original log roots there, by vanishing of the normal coefficients upstairs and downstairs and preservation of the tangential coordinates. The pulled primitives agree by density. More explicitly, a log component \(a_i\) becomes \(N a_i/w_i\) in the \(dw_i\) coordinate. By (2) this tends to zero when \(w_i\) tends to zero, uniformly in the other coordinates. The tangential coefficients pull back unchanged. Thus near the centre the ordinary spectral support upstairs maps continuously to the original logarithmic support by multiplying the normal coefficients by \(w_i/N\). The pullback of each normalized primitive is a primitive on the punctured part and extends continuously over the coordinate planes.
+
+For clarity, the local arguments of L §§3.3 and 4 use exactly the following data on such a ball.
+
+\begin{itemize}
+\tightlist
+\item
+  The metric in flat coordinates is continuous and locally Lipschitz. Off a set of Hausdorff codimension at least two it is apartment-valued locally with the prescribed pluriharmonic coordinates. The holomorphic polynomial of differentials and local primitives are available. This suffices for L Lemma 4.3.1. Its exterior transport inequalities use small translations of segments off the exceptional set, followed by passage to the limit.
+\item
+  The exceptional analytic subset may be included in the excluded set in L Lemma 3.3.3. In the resolution used there one includes the branch coordinate hyperplanes in the divisor and rotates the coordinates of its total transform. All differences of primitives on the separated sheets are still positive-degree monomials times units at a point over the center. Thus the same local rotation, reduction and linear improvement arguments of L Lemmas 4.2.1, 4.3.2--3 and 4.4.1 apply. No global energy-minimizing property at the filled points is used.
+\end{itemize}
+
+In particular the rotations in L Lemma 3.3.3 take place after resolution of the union of the excluded set and the zero loci of differences of primitives. On taking the powers separating the sheets, the argument of each monomial increases by its positive degree per radian of simultaneous rotation. The angular derivative of each unit tends uniformly to zero. The extra coordinate planes in the excluded set therefore do not change either the strict rotation condition or the count of equations in L Lemma 4.4.1. For each pair, one turn of its difference gives two equalities of real parts and two of \(b_\theta\)-values. All these local calculations take place in the single trivial bundle at the chosen tolerance.
+
+Passing between these splittings and those downstairs requires an estimate. Lift any downstairs splitting with flat cuts in the \(w\) coordinates. Across a cut, correcting the comparison of the two actual flat frames to comparison in the trivial bundle changes each projection by norm \(<\epsilon\), by (6). This remains true in the limiting norm. The block criterion can be computed by \(\|P_z^+P_y^-\|\), so every block of norm at least \(\epsilon\) retains its norm and sheet indices. The error upstairs is at most the maximum of the original error and the uniform cut bound. Distances between two splittings lifted with the same cuts are unchanged on the common open domain. Tangential equality is invariant because the coordinate map is étale there. To make the estimate explicit, every discrepancy of parallel frames is a product \(A\) of powers of the \(M_i^N\), so both \(A-1\) and \(A^{-1}-1\) have norm at most a common \(\epsilon_0<\epsilon\). For a contraction \(P_y\), the difference \(AP_yA^{-1}-P_y\) has norm at most \(\epsilon_0\), including in the limiting norm at the center. Multiplication on either side by a contraction preserves this bound. Refine by finitely many sectors before passing to closures so that the two incident frames are individually fixed. At a pure cut with no original change, the off-diagonal blocks thus have norm at most \(\epsilon_0\).
+
+Consequently the local strict comparison in L Lemma 4.2.1 holds downstairs at a boundary point too. Given a distance bound \(d>0\) strictly larger than both local errors, take \(\epsilon<d\) and use that lemma upstairs, shrinking about the center. Compactness of \(\bar X\) yields the first assertion of (3).
+
+For the first local splitting of error \(<1\), use L Lemma 4.3.2 upstairs. Compare all its deck transforms, acting on frames by the corresponding meridian powers. They are exact metric identifications. There are only finitely many choices of lifts modulo the \(N\)-th powers, whose action changes projections by \(<\epsilon\). Each transform has error \(<1\), and distances are at most one. By local strict comparison with \(d=1\), after shrinking their distances are uniformly \(<1\). On each downstairs chamber of a common refinement select one lift. At a new seam compare the two choices in a common frame. The jump of each sum of projections for the tangential partition has norm bounded by the maximum of the errors, the distance between choices and the cut bound, hence uniformly \(<1\).
+
+Likewise, if \(e(P)\le\delta<1\), \(\delta>0\), choose \(\epsilon<\delta\). L Lemma 4.4.1 improves its lift to error \(<\delta\) at distance at most \(\delta\). Each deck transform of the improved splitting stays within \(\delta\) of the chosen lift of \(P\) by (6). Local strict comparison now with \(d=\delta\) gives pairwise distances \(<\delta\) on a smaller chart. The same choice of lifts descends the improvement. Gluing on finitely many smaller charts by the same comparison, as in L §4, supplies a global first splitting and a strict improvement at every such positive bound \(\delta\).
+
+\par\smallskip\textbf{3.2. Support of jumps}\par\nobreak
+
+Use the \textbf{downstairs} periods throughout. The group \(\Lambda=\int_{H_1(S,\mathbb Z)}\lambda\) is finite-rank free abelian. For each integer coordinate choose a real form \(\alpha_j\) on \(S\) as in L Lemma 5.1.2. One takes local flat sections of the associated translation bundle and averages with a smooth partition on \(\bar X\). The local potentials are pulled from the base on each neighborhood of a sheet, hence the differentials match for pairs near the diagonal. The estimate \[
+              \|\alpha_{j,z}-\alpha_{j,y}\|\le C_j\|\xi_z-\xi_y\|
+\] holds with \(C_j\ge1\) in a fixed smooth Hermitian \textbf{log} metric by compactness away from that diagonal. Write \(I_j(Z)\) for the integral along a relative path with given ends and period \(Z\). It depends only on those data. Impose the additional tests \[
+                         |I_j(Z)|<16 C_j a.                                  \tag{7}
+\] For bounded \(a\) there are locally only finitely many translates with (7), because after subtracting \(H(z)-H(y)\) their integral coordinates between the two central sheets are bounded, as in L Lemma 5.1.3.
+
+For \(q,q'\) over a point \(p\), let \(m(q,q')\) be the maximum of \(e^{-ca}\) for such tested periods, zero for the empty list and one on the diagonal. Concatenation gives \(m(q,q'')\ge m(q,q')m(q',q'')\). Apply the maximal-counterexample argument of L Proposition 5.3.1, including the norms \(n(p)\) of limiting comparison blocks of \(P\) on the closures of faces. Such norms exist by (5) in bounded sectors, with flat coordinates on both sides. Where \(n(p)>e(P)\) the tangential equality gives \(b_\theta(H(z)-H(y))=0\) on an incident piece and \[
+                    n(x)=n(p)\exp(-\operatorname{Re}(H(z)-H(y))).              \tag{8}
+\] If \(n> \max(e(P),m)\) occurs, its supremum \(\sigma\) among the counterexamples is attained. Otherwise take a strictly increasing sequence in a single block on a compact face closure. At its limit a maximizing period for \(m\) continues along the two sheets by adding the differences in (8), strictly positive in real part on the sequence. The tests persist by strictness. On the diagonal start with period zero, for which the new \(I_j\) vanish since both potentials come from the same base function. Either case contradicts the sequence being counterexamples.
+
+At a maximizing \(p\), \(q\ne q'\). If \(p\) is on \(D\), now choose (6) with \(\epsilon<\sigma\). In the resulting trivial chart upstairs, all comparisons at level \(\sigma\) or larger agree to precision \(<\sigma\) with those downstairs in the corresponding cuts. New pure cut blocks between distinct sheets are below that level. Thus L Lemma 4.3.3 gives \(\sigma<1\) and identifies the sums of the reduced spaces for each central sheet independently of the chamber. This uses the bijection of central sheets, and requires no equivariant lift of the global period group.
+
+For completeness, the remaining transverse argument works in a box on that cover. The log cotangent difference \(\xi_{q'}-\xi_q\) annihilates the log-normal directions and is nonzero tangentially. Choose the minimum log-norm vector \(v\) pairing to \(1\) with \(e^{-i\theta}(\xi_{q'}-\xi_q)\). Realize it by a holomorphic log vector field with constant coefficients in the log frame. Its lift has normal terms proportional to \(w_i\partial_{w_i}/N\) and is nonzero at the center. Straighten the lift to the first complex coordinate \(s+it\). Shrink the box until \[
+ |e^{-i\theta}(\xi_z-\xi_y)(v)-1|<1/8,\qquad
+                  \|\xi_z-\xi_y\|\|v\|<2
+\] for the indicated pair of groups, evaluating log quantities downstairs. These are exactly the directional estimates in L Lemma 5.2.1. In a box \(|s|,|t|\le h\) with sufficiently small remaining coordinates, each ordered difference of the \(b_\theta H\) values of the two groups increases strictly along the vertical segments from negative to positive. Near \(s=-h\) one has \(\operatorname{Re}(e^{-i\theta}(H(z)-H(y)))<-h/2\) and the differences of normalized \(\alpha_j\) potentials have absolute value \(<5C_j h\). The estimates follow by integration along the first coordinate with initial errors \(<h/8\) and extend by continuity.
+
+Use chamber bases orthonormal at the center, adapted to the parallel summands. For the fixed lifted splitting the sum of the reduced summands in a given central group is a fixed vector space, independent of the chamber. Within it, group the reduced summands further by their limiting \(b_\theta H\)-values at a crossing. These sums are the same on the two sides. Indeed every block with nonzero reduction has norm one at the center, so (8) and the tangential equality apply, in both directions. This argument also works at a cut, by the strict error bound. Only the reductions and norms at the center enter the following product.
+
+In the comparison product between the groups \(q,q'\), a term all of whose factors have norm \(>\sigma\) at the center has norm \(\le m(q,q')<\sigma\) by maximality and concatenation. Modulo terms of smaller norm only one factor of norm \(\sigma\) accompanied by factors of norm one can contribute. After dividing by a scalar of norm \(\sigma\) and reducing, one therefore gets the sum of the individual contributions, each supported between equal \(b_\theta H\) values. To see the independence of this sum from the path, write \(P_q^{\rm in}\) and \(P_{q'}^{\rm out}\) for the grouped projections on the initial and final chambers in the trivial bundle. Before reduction the full comparison product in this block is just \(P_{q'}^{\rm out}P_q^{\rm in}\), since the projections at each intermediate stage sum to the identity. This block has norm at most \(\sigma\) by the expansion above. In any surviving term the products of the factors of norm one, summed within their respective groups on reduction, simply identify the two fixed reduced spaces. Hence after division by a common scalar of norm \(\sigma\), the sum of the individual reduced contributions depends only on the endpoints. No assumption of trivial meridian action downstairs has been used. On the left side a contributing block would have \(n(x)>\sigma\) by (8). Use maximality \textbf{downstairs} to get its period \(Z\). Then \(Z-H(z)+H(y)\) is a tested period at \(p\), since its parameter has increased by more than \(h/2\) and the \(I_j\) have changed by less than \(5C_j h\). Equation (8) would give \(\sigma\le m(q,q')\). Thus all contributions on the left vanish. L Lemmas 5.2.2--3 now force them to vanish throughout the box. Indeed the spaces of equal-value blocks at successive crossings of a vertical segment form a direct sum, as each ordered pair changes the sign of its difference just once. More precisely the sum of blocks with positive target-minus-source difference is constant between ties and gains the entire equal-value block space at each tie by direct sum. Simultaneous ties are included in one step. The assertion for ordered indices follows from the derivative bound by subdividing generic segments at changes of order and passing to limits by continuity of the multisets. Join the two ends of the segment to a left-hand segment through strips without ties. The sum on the segment vanishes, hence each term vanishes. Transversality detects every contributing open face. This contradicts the maximizing block. The interior proof is identical without the cover.
+
+This proves (4), (7) and local finiteness. Uniqueness of \(Z\) follows from the choice of phase.
+
+\par\smallskip\textbf{3.3. Arbitrarily small errors}\par\nobreak
+
+For clarity, strict improvement alone would be insufficient. If the infimum were \(\eta_*>0\), choose \(P_n\) with errors \(d_n\downarrow\eta_*\), \(d_1<1\). All jumps of norm \(>d_n\) occur in the common finite local lists from (4), (7) with \(a\le-c^{-1}\log\eta_*\). Subdivide \(\bar X\) once for these loci and \(P_1\) using L Lemma 3.2.2. In each chamber take flat coordinates by a sector cut. The weights \(w=\exp(\operatorname{Re}(H(y)-H(z)))\) are continuous subanalytic on its compact closure after resolving sheet choices. No extension of the vector bundle across the divisor is required. The subdivision uses the closed ray segments and their endpoints for the entire finite list of translates, including ones that may fail (7). Thus it does not require subanalyticity of the smooth potentials defining \(I_j\). The comparison on a ramified chart was needed only at the individual threshold under consideration. Neither its degree nor its subdivision enters this common list.
+
+For \(R_y=P_{1,y}\) put \(G_n=\sum_y P_{n,y}R_y\). By (3)'s comparison estimate these are isometries within \(d_1\) of the identity and conjugate \(R_y\) to \(P_{n,y}\). Within the fixed chamber their jumps have norm at most \(d_n\). Choose a parallel basis for \(R\) normalized to have norms \(\exp(-\operatorname{Re}H(y))\). For any matrix entry \(g_n\) use a triangulation on which its weight \(w\) is affine, as in L §5.4. Within each full open simplex the balls of centers \(g_n(x)\) and radii \(d_n/w(x)\) over all \(n\) and common ordinary points are nested. Compare \(n\le m\) at \(x\) by (3), then join \(x\) to \(x'\) in \(w>\tau\) for \(\tau<\min(w(x),w(x'))\), where the jump of \(g_m\) is bounded by \(d_m/\tau\). Let \(\tau\) increase to that minimum. Spherical completeness supplies a common entry. Refining the finitely many triangulations yields a piecewise parallel isometry \(G\) with \(\|G-G_n\|\le d_n\). Conjugating the initial splitting gives one of error at most \(\eta_*\) by the ultrametric jump inequality. Strict improvement is a contradiction. This completes (3).
+
+\subsection{4. A finite product with weights}
+
+This step uses only (3), (4) and the uniform local finiteness for bounded parameters. It is convenient to keep fixed-matrix Gauss estimates with a lower bound on the exponents instead of a bound on their number. No infinite sums will be used.
+
+Take finite splittings \(P\) with \(e(P)\le\eta\), along a sequence \(0<\eta\to0\). Choose one base point \(x\) and piecewise smooth generator loops in general position for the countably many stratifications. This is possible by transversality on finitely many coordinate charts and a countable intersection, with endpoints and breakpoints in chambers. General paths avoid all codimension at least two strata and cross the faces transversely, hence finitely often for each fixed stratification.
+
+For \(A=\sum_d A_d T^d\) a finite sum over real exponents with normed matrix coefficients, use \[
+             \|A\|_s=\max_d \|A_d\|\exp((1-s)d),\qquad 0\le s\le1 .             \tag{9}
+\] This is submultiplicative and is multiplicative for scalars. For the latter choose in each factor the least exponent attaining the maximum. Their sum receives a unique product attaining the bound. Interpolation gives \(\|A\|_s\le\|A\|_0^{1-s}\|A\|_1^s\). If all exponents are at least \(-B\), then \[
+                 \|A(1)\|\le\|A\|_1\le e^{(1-s)B}\|A\|_s,                     \tag{10}
+\] where \(A(1)\) means evaluation at \(T=1\). We distinguish the evaluation from the Gauss norm \(\|\cdot\|_1\).
+
+For a general path \(\gamma\) let \(L(\gamma)=\int_\gamma\max_y|\xi_y(\dot\gamma)|\) with the natural time parametrization. One may use a smooth majorizing length on \(X\) bounded by a constant times (5) in boundary charts. Form a product \(B(\gamma)\) over \(F[\mathbb R]\) by the following rules.
+
+\begin{itemize}
+\tightlist
+\item
+  In each chamber use the direct sum of the ordinary transports on the parallel summands, each multiplied by \(T^{\operatorname{Re}\int\lambda}\) along its lift.
+\item
+  At a face keep the diagonal comparisons. Discard every off-diagonal comparison of norm \(\le\eta\). Multiply each remaining one by \(T^{\operatorname{Re} Z}\) from (4).
+\end{itemize}
+
+The product composes exactly under concatenation at chamber points. Cutting a chamber path into smaller pieces gives the same matrix. Write \(U(\gamma)\) for ordinary transport on \(W\). Orthogonality and (4) imply \[
+\begin{split}
+   &\|B(\gamma)\|_0\le1,\qquad \|B(\gamma)\|_s\le e^{sL(\gamma)},\\
+   &\min\operatorname{supp} B(\gamma)\ge-L(\gamma),\qquad
+      \|B(\gamma)(1)-U(\gamma)\|\le \eta e^{L(\gamma)} .                     \end{split}\tag{11}
+\] Indeed each chamber block has coefficient norm \(e^{-d}\) and each retained crossing block at most \(e^{-d}\), with all crossing exponents nonnegative. For the last bound telescope the deletions at \(T=1\) and use the nonarchimedean triangle inequality. The number of factors is irrelevant.
+
+\par\smallskip\textbf{4.1. Approximate homotopy invariance}\par\nobreak
+
+Fix \(\eta,P\) and a point \(p\) of \(\bar X\). Normalize \(H\) to zero on the finite central fiber \(S_p\). In a small enough chart, each retained comparison from \(y\) specializing to \(q\) to \(z\) specializing to \(q'\) satisfies \[
+                Z=d_{q'q}+H(z)-H(y),\qquad b_\theta(d_{q'q})=0.              \tag{12}
+\] In fact \(a<-c^{-1}\log\eta\), so only a finite list of translates can occur. Those whose central value is off the line disappear on shrinking. The remaining translate is unique for each pair by the phase condition. Between crossings the sheet stays in a single central group. The central periods in a chain add to a relative period on the line depending only on the two ends.
+
+Consequently for any path in that chart every output-input block of \(B\) is a \textbf{single} monomial, or zero. Its exponent, if present, depends only on the endpoint sheets. For two paths inside this chart with identical endpoints and the same ordinary transport, the difference inherits the same property. Its \(s=1\) Gauss norm equals the operator norm at \(T=1\), by the orthogonal endpoint decompositions. By (11) and interpolation, \[
+           \|B(\gamma)-B(\gamma')\|_s
+              \le \eta^s \exp(s\max(L(\gamma),L(\gamma'))).                    \tag{13}
+\] The monomial argument is necessary because evaluation at one point would otherwise permit cancellations.
+
+For a fixed piecewise smooth homotopy in \(X\) subdivide the square into rectangles inside such charts, perturbing interior vertices and edges into general position. Choose boundary subdivisions in chambers. In replacing one side of a rectangle by the other use (13), since the two routes are homotopic inside \(X\). Sweeping row by row gives \[
+                  \|B(\gamma)-B(\gamma')\|_s\le \eta^s e^{sL_0},               \tag{14}
+\] where \(L_0\) bounds the lengths of intermediate paths. It is independent of the subdivision and the number of moves. One may bound it by twice a common row length plus a bound on one column length and one unit for perturbations. The rows and columns can be subdivided arbitrarily finely with the total length increase less than one. For a rectangle whose edges have been perturbed, take the perturbations in small neighborhoods in \(X\) so that the homotopy and chart containment persist. These observations also give (14) for varying homotopies with uniformly bounded row and column lengths. In particular the \(B\) matrices of a path and its reverse multiply to the identity with error \(O(\eta^s)\) for uniformly bounded lengths. Use the homotopy by backtracking in that case.
+
+\par\smallskip\textbf{4.2. Compression}\par\nobreak
+
+Put \(C=\max(1,\sup_X\|E\|)\). For a fixed \(a\in F^\times\) with \(|a|C<1\), the flat automorphism \(1+aE\) is an isometry. Conjugating a splitting by it preserves the error. Hence (3) gives \[
+                       \|[P_y,E]\|\le |a|^{-1}\eta .
+\] This also holds in each one-sided limit. Denote the block-diagonal part in a chamber by \(E_P=\sum_y P_y E P_y\). It differs from \(E\) by at most \(|a|^{-1}\eta\) and intertwines the weighted chamber transports.
+
+At a retained crossing \(J_{zy}\), the block \[
+               J_{zy} (E_P^-)_{yy}-(E_P^+)_{zz}J_{zy}
+\] has ordinary norm at most \(|a|^{-1}\eta\), since the full unweighted comparison intertwines the actual \(E\) and all endpoint projections are contractions. Its norm is also at most \(C e^{-d}\) where \(d\) is the exponent attached to that block. This applies to the diagonal too. Multiplying by \(T^d\) and interpolating gives a bound \(C'\eta^s\) in (9), uniformly. For a deleted block the commutator contribution is zero. Telescoping along the path and returning to \(E\) at the ends gives \[
+       \| B(\gamma)E_{\rm in}-E_{\rm out}B(\gamma)\|_s
+                                 \le C'' e^{sL(\gamma)}\eta^s .               \tag{15}
+\] Here and below \(s\in(0,1)\) is fixed. Constants may depend on \(s\) and on the fixed metric.
+
+Define \(Y(\gamma)=E_{\rm out}B(\gamma)|_{\operatorname{im} E_{\rm in}}\) between the copies of \(V\), with their subspace norms. By (15) these matrices respect concatenation with error \(O(\eta^s)\) on bounded length paths. Indeed the omitted product contains \((1-E)BE\), controlled by (15). They respect (14) as well. In particular a tuple \(Y\) obtained from the fixed generators and their reverse paths satisfies the inverse identities and presentation relators to \(O(\eta^s)\). The product for any fixed word differs from its compressed path matrix by \(O(\eta^s)\). The exponent lower bound of (11) persists under compression. For fixed words, \[
+         \|Y_\gamma\|_s\le C e^{sL_\gamma}\quad\text{for sufficiently small }\eta,
+       \qquad  Y_\gamma(1)\longrightarrow \rho(\gamma),                      \tag{16}
+\] with \(L_\gamma\) the length of the chosen word path. For the first bound use compression of the whole product and the error just obtained.
+
+\subsection{5. Meridians and their Jordan blocks}
+
+Take a chosen \(p_i\). By the extra phase exclusions every \(d_{q'q}\) in (12) is zero there. The chart can shrink with \(\eta\). At a chamber point \(u\) inside it let \[
+                D_u=\sum_{y\in S_u}T^{\operatorname{Re}H(y)}P_y .
+\] Both \(D_u\) and its inverse have uniformly bounded norms (9) since \(H\) is bounded on the initial chart. For a general local loop \(\mu\) based at \(u\) we have the exact identity \[
+                      B(\mu)= D_u B(\mu)(1) D_u^{-1}.                         \tag{17}
+\] Only the finite product at this tolerance enters. This is a consequence of (12) by telescoping the \(H\) values, including possible changes of sheet or sheet permutations. It holds even when the original loop has nontrivial unipotent part.
+
+The commutator \([D_u,E]\) is \(O(\eta)\) by the projection estimate of §4.2, as is \([D_u^{-1},E]\). Write \(D_u^V=E D_u|_V\) and use the analogous compression for the inverse, denoted \(\widehat D_u^V\). Their two products equal the identity modulo \(O(\eta)\). If \(\mu\) has bounded length, (11) and (17) imply \[
+              Y(\mu)=D_u^V\, U(\mu)|_V\,\widehat D_u^V+O(\eta)
+                                                                               \tag{18}
+\] in Gauss norm. Here \(U(\mu)\) preserves \(V\).
+
+Realize a fixed meridian word by a connector to the chart, an inward radial path, a small normal circle, and the reversed connector. All these lengths remain bounded by (5) because \(\int_0^b t^{1/R-1}\,dt<\infty\). The radius can be chosen at each tolerance so that the circle lies in the chart for (17). Homotope from a fixed radius by concentric circles and extending radial connectors. Rows and columns have uniformly bounded lengths, using the radial distance parameter \(t^{1/R}\). For each positive radius perturb to general position inside the open set, keeping the homotopy estimates and the chart for the small loop, and increasing lengths by less than one. The homotopy from the original word to the fixed radius loop is chosen once. By (14)--(16) and (18), the meridian matrix of the generator tuple has the form \[
+                   Y_m = A\, M\, B + O(\eta^s),\qquad
+              AB=1+O(\eta^s),\quad BA=1+O(\eta^s),                            \tag{19}
+\] where \(M=U(\mu)|_V\) on the local fiber and \(A,B,M\) are uniformly bounded in the chosen norms. In particular \(M\) is conjugate over \(F\) to the original meridian. Uniform bounds on \(M\) follow from (11) for ordinary transport, independently of how small the radius becomes.
+
+In orthonormal bases at the two ends, polynomial expressions of bounded degree in these matrices preserve \(O(\eta^s)\) errors. Equation (19) implies the characteristic polynomial equations to that precision by \(\det(I+t AMB)=\det(I+t MBA)\). Also \[
+                  (Y_m-\lambda I)^k
+                          =A(M-\lambda I)^k B+O(\eta^s).
+\] By Cauchy--Binet every minor larger than the original rank is \(O(\eta^s)\). This is why the argument can use ordinary isolation for the fixed classes even if fixing characteristic polynomials alone would leave deformations. We have now obtained \[
+                           \|R_j(Y)\|_s= O(\eta^s)                            \tag{20}
+\] for the entire finite list in §1.
+
+\subsection{6. A contradiction at an unbounded place}
+
+If the image of \(\rho\) is unbounded at this place then the absolute values of its traces are unbounded. Indeed absolute irreducibility gives a matrix algebra basis of group elements by Burnside. Pairing with it by the nondegenerate trace pairing would bound every matrix if all traces were bounded.
+
+Choose one word \(\gamma\) with \(|\operatorname{tr}\rho(\gamma)|>C^2\) and take \textbf{one fixed} \(0<s<1\) so small that \[
+        C^2 \exp(s(L_\gamma+L_{\gamma^{-1}}))
+                                      <|\operatorname{tr}\rho(\gamma)|.
+\] By the inverse relations and (16) the norm of \(\det Y_\gamma\) is at least \((C e^{sL_{\gamma^{-1}}})^{-r}\) for sufficiently small \(\eta\). Indeed the determinant of the product with its approximate inverse is within norm \(<1\) of \(1\), and the scalar Gauss norm is multiplicative. Since \(|\det\rho(\gamma)|=1\), the determinant term in \(G_\gamma(Y)\) strictly dominates the trace term in (9). Thus \(\|G_\gamma(Y)\|_s\) is bounded away from zero.
+
+Fix the identity (1) for this word, in a fixed basis of \(V_x\). Every polynomial in these generator and reverse matrices has exponent support bounded below independently of \(\eta\), by (11). Therefore (10), (16) and \(f(\rho)\ne0\) bound \(\|f(Y)\|_s\) away from zero. All \(\|A_j(Y)\|_s\) are bounded above. Equation (20) makes the right side of (1) tend to zero, while the left side is bounded away from zero by multiplicativity. This contradiction proves boundedness.
+
+Finally, over the original number field the chosen finite set of generator matrices and their inverses is integral outside finitely many places. At the remaining places boundedness supplies uniform denominators for the whole image. Consequently \(\sum_{g\in\Gamma}\rho(g)\mathcal O_K^r\) is an invariant finite projective lattice. It becomes free over a finite extension by principalizing its Steinitz ideal, for example by adjoining a root of a generator of a principal power of that ideal. This gives the claimed integrality subject to the geometric arguments above.
+
+\subsection{Appendix. A way to make the projections commute exactly}
+
+This alternative to §4.2 is useful for the exact transport construction. It applies to any bounded flat idempotent on a system with (3) and (4). It requires no isolation. For a general absolutely irreducible \(V\) with quasi-unipotent boundary, one may start §2 with the \textbf{reductive} identity component of the Zariski closure on the corresponding finite étale cover. Reductivity follows by the unipotent radical argument alone. The cited Deng--Mese theorem and toral embedding for a faithful representation apply to a split reductive group, and §2.1 used no determinant condition.
+
+Put \(D_P=\sum_y P_y E P_y\). As before \(\|D_P-E\|\le |a|^{-1}\eta\) uniformly, \(\|D_P\|\le C\), hence \(\|D_P^2-D_P\|\le C|a|^{-1}\eta\). On a chamber the matrices \(D_P\) are parallel and commute with each \(P_y\). Iterate \(f(X)=3X^2-2X^3\). With \(Z=X^2-X\) one has \[
+                 f(X)-X=Z(1-2X),\qquad f(X)^2-f(X)= Z^2(4Z-3).
+\] For small \(\eta\) the initial defect is strictly smaller than one. The defects square at each iteration or decrease faster, the norms stay \(\le C\), and the increments are bounded by \(C\) times the current defect. The uniform limit \(D'\) is a parallel idempotent on each chamber commuting with all \(P_y\), and \(D'-E=O(\eta)\). No division by a residue characteristic occurs.
+
+The parallel chamberwise map \[
+       S=D'E+(1-D')(1-E)=1+(D'-E)(2E-1)
+\] is \(O(\eta)\) from \(1\) and satisfies \(SE=D'S\). It is an isometry at every point of the chamber for \(\eta\) small. Hence \(Q_y=S^{-1}P_y S\) form a finite splitting, now commuting with \(E\) exactly. The distance from \(P\) is \(O(\eta)\), so its error is also \(O(\eta)\) by the jump inequality. Apply (4) to \textbf{this new splitting on the full system}, using a truncation bound between its error and a quantity tending to zero. All off-diagonal comparisons have norm strictly below one, either by the error threshold or by (4). Consequently the diagonal comparisons are isometries, and are isomorphisms by applying the same reasoning to the reverse crossing. They commute with \(E\) and identify the corresponding summands of its image. The number of retained directions and the ranks of these summands need no a priori control.
+
+One may now restrict the finite product to \(\operatorname{im} E\) before doing any estimates. The restricted chamber sums are still orthogonal in the subspace norm. At a crossing every retained arrow \(y\to z\) between distinct sheets has a period on \(e^{i\theta}\mathbb R_{>0}\). A directed cycle would give a forbidden nonzero closed period. Thus each truncated crossing is block triangular after a permutation, with unweighted isometric diagonal. Along any loop all terms in its determinant therefore have one common exponent. This exponent is the sum of the real sheet integrals with the restricted ranks, equal to \(-\log|\det\rho(\gamma)|\) since the ordinary changes between the two orthogonal decompositions are themselves isometries. For unit determinant norm it is zero. Thus the determinant in the group algebra is constant in the monomial variable, tending to the original determinant at the rate given by (11). The bound in (16) then holds with constant one.
+
+\end{document}

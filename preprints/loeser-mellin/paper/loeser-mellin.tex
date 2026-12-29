@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\providecommand{\passthrough}[1]{#1}
+\widowpenalty=5000
+\clubpenalty=5000
+\fancyhead[L]{\small\scshape Freeness of Mellin transforms}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={Freeness of Mellin transforms on the full comparison locus},pdfauthor={},pdfsubject={Mathematics preprint, version 2}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v2\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Freeness of Mellin transforms\\on the full comparison locus\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} We construct a free frame for the cohomology of the Mellin transforms of a constructible complex on an algebraic torus throughout the locus where compact and ordinary transforms agree. For perverse sheaves this gives the freeness predicted by Loeser. The construction factors the comparison through a mixed extension over an integral local coefficient ring.
+
+\subsection{1. Statement}
+
+François Loeser, \href{https://www.numdam.org/item/10.24033/msmf.380.pdf\#page=10}{\emph{Faisceaux pervers, transformation de Mellin et déterminants}, Mémoires de la SMF 66 (1996), introduction p.~9 and §2.1}, conjectured the following. For every torus \(T\) over an algebraically closed field \(k\), every prime \(\ell\) invertible in \(k\) and every perverse \(\overline{\mathbf Q}_\ell\)-sheaf \(P\) on \(T\), there is a finite union \(Z\) of translates of codimension-one algebraic cotori in the tame character scheme \(\mathcal C(T)\) such that the ordinary Mellin transform of \(P\) is free over the complement of \(Z\).
+
+Use Loeser §2.1 and \href{https://webusers.imj-prg.fr/~francois.loeser/gabber_loeser.pdf}{Gabber--Loeser, \emph{Faisceaux pervers sur les tores et transformation de Mellin}, Duke Math. J. 83 (1996), §§3--4}. The ordinary and compact transforms are denoted by \(\mathcal M_*\) and \(\mathcal M_!\). At a closed point \(\chi\) their derived fibres are respectively ordinary and compactly supported cohomology of the twist by the tame rank-one system \(L_\chi\). An algebraic cotorus comes by pullback from the character scheme of an algebraic quotient torus with torus kernel. Translates use closed points of \(\mathcal C(T)\).
+
+For any bounded constructible complex \(K\) put \[
+ U_K=\mathcal C(T)\setminus
+ \operatorname{Supp}\operatorname{Cone}\left(\mathcal M_!K\longrightarrow\mathcal M_*K\right).
+\] Support here is the union of supports of the cohomology modules.
+
+\textbf{Theorem.} On \(U_K\) both Mellin transforms have free cohomology modules in every degree \(i\), of rank \(\chi_c(T,{}^p H^i K)\). For \(K=P\) perverse the transforms themselves are isomorphic to a free module in degree zero there. The complement of \(U_K\) is contained in a finite union \(Z\) as above. In particular this proves the stated freeness, without a restriction on the support, ramification, semisimplicity or field of definition of \(P\).
+
+The distinction here is between local freeness and the existence of a global basis. \href{https://webusers.imj-prg.fr/~francois.loeser/gabber_loeser.pdf}{Gabber--Loeser, Theorem~3.4.3} gives local freeness. The mixed extension in \href{https://arxiv.org/pdf/2408.08482\#page=9}{Ji, Lemma~2.13} computes a vector space for a given sheaf. We apply this extension to the universal integral twist before inverting \(\ell\). The coefficient ring at that stage is local. A basis over it will give one basis on the entire comparison open of the corresponding component.
+
+\subsection{2. Factoring the comparison}
+
+Choose an ordered splitting \(T\simeq\mathbf G_m^n\). For one projection \(a:\mathbf G_m\times B\to B\) write \(j_0,j_\infty\) for the immersions adding \(0,\infty\) respectively, and \(p_0,p_\infty\) for projection from the two copies of \(\mathbf A^1\times B\). Define \[
+ D_a=Rp_{0*}j_{0!}\simeq Rp_{\infty!}Rj_{\infty*}.
+\] On \(\mathbf P^1\times B\) both formulas first give the extension by zero at zero and ordinary derived direct image at infinity. The exchange map is invertible because it is invertible on the two affine charts by open base change. Projecting properly gives the displayed identification. Using the natural maps between extensions at the two ends gives a factorization \[
+ Ra_!\longrightarrow D_a\longrightarrow Ra_*.
+\] Its composite is the usual comparison by adjunction from the identity on the open. Iteration gives \[
+ R\Gamma_c(T,-)\longrightarrow D(-)\longrightarrow R\Gamma(T,-).
+ \tag{1}
+\] The composite is again the comparison by compatibility with composition. In dimension zero use the identity.
+
+For field coefficients, including finite fields of characteristic \(\ell\), each \(D_a\) is perverse exact. The two open immersions are affine and quasi-finite, so their indicated functors are exact. The first expression for \(D_a\) preserves the upper bound and the second the lower bound by affine vanishing (BBD, Theorem 4.1.1 and Corollary 4.1.3). Thus \(D\) takes perverse objects to vector spaces in degree zero. This is the construction of Deligne in dimension one and \href{https://arxiv.org/abs/2408.08482}{Ji, Theorem 2.9 and Lemma 2.13} in higher dimension. We use its exactness, without a tensor assertion.
+
+The dimension of \(D(P\otimes L_\chi)\) is \(\chi_c(T,P)\) for every \(\chi\). Indeed \(\chi=\chi_c\) for constructible complexes over algebraically closed fields (Laumon, \emph{Comparaison de caractéristiques d'Euler-Poincaré en cohomologie \(\ell\)-adique}, the comparison theorem). Applying this equality to the bases and total spaces of \(p_0\) shows that \(D_a\) preserves the compact Euler characteristic, since extension by zero does. Tame twisting preserves it as well. For a twist pulled back from one coordinate, project with compact supports to that coordinate and apply the projection formula. On \(\mathbf G_m\) the assertion follows by stratifying and using Grothendieck--Ogg--Shafarevich, since all Swan conductors and ranks are unchanged. Tame characters of \(T\) are products of coordinate characters, proving the assertion.
+
+\subsection{3. The integral middle term}
+
+Fix one connected component of \(\mathcal C(T)\). It is indexed by a finite-order tame character \(\eta\) of order prime to \(\ell\). Let \(O\) be the integers of a finite extension \(E/\mathbf Q_\ell\) large enough for \(\eta\) and the coefficients under discussion. Put \[
+ \Gamma=\pi_1^t(T)_{\ell},\quad
+ A=O[[\Gamma]]\simeq O[[x_1,\ldots,x_n]],\qquad
+ A_{\rm geom}=A\otimes_O\overline{\mathbf Q}_\ell.
+\] Here \(\Gamma\) is the maximal pro-\(\ell\) quotient, free abelian of rank \(n\). The component is \(\operatorname{Spec} A_{\rm geom}\), with algebraic scalar extension. Write \(\mathcal L\) for the lisse free rank-one \(A\)-system given by the product of \(\eta\) and the tautological character into the group units of \(A\). In particular the tautological part reduces to the constant character at the maximal ideal \(\mathfrak m\) of \(A\).
+
+Choose an integral model \(K_O\) and form \[
+ \mathcal D_A(K_O)=D((K_O\widehat\otimes_O A)\otimes_A\mathcal L).
+\] Here the hat denotes adic scalar extension. We use the following coefficient facts.
+
+\begin{itemize}
+\tightlist
+\item
+  The three outputs in (1) on this input are perfect \(A\)-complexes. Formation commutes with derived reduction to \(A/\mathfrak m\) and with evaluation at a character into the integers of a finite coefficient extension of \(E\).
+\item
+  After scalar extension to \(A_{\rm geom}\) the outside terms are the two Mellin transforms and all three terms are functorial in the rational input. The factorization (1) is the one for the Mellin comparison.
+\end{itemize}
+
+For details, use \href{https://arxiv.org/abs/1309.1198}{Bhatt--Scholze, §§6.5--6.7} on constructible adic complexes, in particular Proposition 6.6.11 and Lemmas 6.7.2 and 6.7.7. Our schemes are of finite type over a field and excellent, \(\ell\) is invertible on them and \(A\) is a complete regular local coefficient ring with finite residue field. Direct images for the projections and open immersions preserve constructibility. Extension by zero and proper projection give the compact operations. On the point, constructible means perfect over \(A\). For coefficient change see also Gabber--Loeser Appendix A.1.5. Both indicated coefficient changes are finite and perfect over \(A\). For the character evaluation, the homomorphism is local and induces the usual adic topology on the finite extension ring. Projection formulas here can also be checked by a finite free resolution, as scalar multiplication, finite sums, shifts and cones commute with each operation. The construction agrees with the adic tower definition since the comparisons apply at all \(A/\mathfrak m^s\) and the outputs are derived complete.
+
+For rationalization use the usual constructible adic category up to isogeny. An integral model can be chosen by taking stable lattices on a finite lisse stratification and clearing denominators in successive attaching morphisms. Isogenies become isomorphisms in all three terms as their cones are killed by powers of the uniformizer, and the operations are linear. Equivalently compute finite diagrams over one sufficiently large coefficient field, use integral representatives with denominators and then invert \(\ell\). Enlarging \(E\) gives the same outputs by finite scalar extension. The two outside terms are now precisely the tautological-character construction of Gabber--Loeser §3.3. Denote the rational middle term by \(\mathcal D(K)\), using this construction on every component.
+
+\textbf{Integral freeness.} If \(K=P\) is perverse, take a perverse \(O\)-lattice \(P_O\) with injective uniformizer. To obtain it take perverse degree zero of an integral model, then quotient by its uniformizer-power torsion. This stabilizes by Noetherianity of the integral perverse heart (BBD §3.3, see also \href{https://www.numdam.org/item/10.5802/aif.2461.pdf}{Juteau, Proposition 2.13 and §2.6, p.~1204}). Inverting the uniformizer is perverse exact. The cone of multiplication by the uniformizer is therefore perverse over the residue field, since the perverse kernel vanishes. This cone computes the derived reduction.
+
+It follows that the derived reduction of \(\mathcal D_A(P_O)\) modulo \(\mathfrak m\) is concentrated in degree zero. Indeed it is \(D\) of that perverse reduction twisted by the reduction of \(\eta\), so §2 applies. A perfect complex over a local ring with this property is free in degree zero. Split off contractible pairs at unit entries of a bounded free representative until the remaining differentials are zero modulo \(\mathfrak m\). The remaining terms in nonzero degrees vanish by Nakayama.
+
+Consequently \(\mathcal D(P)\) is free on each whole component, and its rank is \(\chi_c(T,P)\) by evaluating at \(\eta\) and applying §2. This is the same rank on every component. Choosing bases component by component gives a frame on their disjoint union. Also \(\mathcal D\) is exact from the perverse heart to modules. Applying the functor to the perverse truncations gives naturally \[
+ H^i\mathcal D(K)=\mathcal D({}^p H^i K).
+ \tag{2}
+\]
+
+\subsection{4. The whole comparison open}
+
+For \(P\) perverse and a closed point \(\chi\in U_P\), the two outer terms of (1) at \(\chi\) agree. The ordinary complex has no positive cohomology and the compact complex has no negative cohomology by affine vanishing. Hence they are vector spaces in degree zero of dimension \(\chi_c(T,P)\). The middle space has the same dimension. Both maps are isomorphisms. Their perfect cones vanish on \(U_P\) by derived Nakayama and the Jacobson property on each component (Gabber--Loeser §3.2 and Appendix A.2.2.3). This proves the assertion for \(P\) on the entire comparison open.
+
+For arbitrary \(K\) work on a component, an integral scheme since its ring is a filtered union of domains from the finite coefficient extensions. Every \(U_P\) is dense there by §5. Thus the map \(\mathcal D(K)\to\mathcal M_*K\) is generically an isomorphism by the preceding paragraph and the finitely many perverse truncation triangles. On \(U_K\) it is a split epimorphism in the derived category by (1). In each cohomological degree its kernel is a generically zero subsheaf of the free module (2), hence zero. Thus this map and then the other map are isomorphisms on \(U_K\). This argument does not require shrinking \(U_K\) to the common open for the perverse cohomology sheaves.
+
+\subsection{5. One finite exceptional union over all components}
+
+We recall the geometric input to ensure that the finiteness is global. By \href{https://arxiv.org/abs/2109.11961}{Forey--Fresán--Kowalski, \emph{Arithmetic Fourier transforms over finite fields}, Theorem 2.12 and Proposition 2.13}, the comparison is invertible away from a finite union of translated proper algebraic cotori. Here is the argument for an arbitrary algebraically closed base field, to specify the generality of this application of their proof.
+
+Compactify \(T\) by \((\mathbf P^1)^n\). For \(j:T\hookrightarrow\bar T\) it suffices that \(Rj_*(K\otimes L_\chi)\) vanish on the boundary. More generally on a proper \(W\to\bar T\) consider the same assertion with any fixed constructible coefficients on the inverse image of \(T\), twisted by pullback. It passes through triangles and proper direct image by proper base change and projection formula. Induct on dimension of support closure, reducing to a smooth dense open \(V\) of an integral proper \(W\) with a lisse system \(L\) extended by zero into the inverse image of \(T\). Closed support closures can be used as the proper spaces.
+
+Take a finite étale cover of \(V\) trivializing a residual lattice of \(L\). Normalize \(W\) in the cover and take a smooth proper alteration on which the complement of the lifted \(V\) is strict normal crossings. Use de Jong's alteration theorem for pairs over a perfect field, with generically étale alteration, or log resolution in characteristic zero. Over a smaller dense open the composite is finite étale, so the given lisse sheaf there is a summand of pushforward of pullback by the trace divided by the degree. The removed strata and their inverse images have smaller dimension, so induction allows the use of the entire lifted open before and after this step. Only rational coefficients are used for the summand argument.
+
+On this smooth pair the lifted system has pro-\(\ell\) monodromy and hence is tame. Call components lying over \(\bar T\setminus T\) vertical. The inverse image of the boundary is their union because that boundary is Cartier. At the generic point of each vertical component \(D\) the orders of the torus coordinates give a nonzero vector \(v_D\in\mathbf Z^n\). On tame inertia the twist is the character obtained by restricting \(\chi\) along this cocharacter, by the Kummer description of a function as a unit times a monomial. Exclude the characters making this character the inverse of an eigencharacter of the local monodromy on \(L\) at \(D\). There are finitely many eigencharacters per component. Each condition gives a finite union of translates of a codimension-one algebraic cotorus. Indeed, divide \(v_D\) by the gcd of its entries and split the resulting primitive vector off the integral lattice. Taking a fixed nonzero integer power on the rank-one character group has finite kernel.
+
+At intersections with components that are not vertical one can use induction again. For the inclusion \(h\) of the lifted open in the inverse image of \(T\), replace \(h_!L\) by \(Rh_*L\), writing \(L\) also for the lifted lisse system. The cone is supported in smaller dimension, hence is already handled by induction with a further finite exceptional union. This replacement is made \textbf{before} twisting. The twist is lisse on the inverse image of \(T\), so the projection formula allows it to pass through \(Rh_*\). Ordinary direct image to the compactification now computes direct image across all the crossing divisors in one operation.
+
+Work strictly locally at a point over the boundary. Tame coefficients on the complement of the crossing divisors are described by commuting inertia operators by the normal-crossings Kummer description (Abhyankar's lemma). The inertia for each local vertical branch identifies with its generic divisorial inertia up to conjugation and choice of generator. At least one vertical branch is present. Apply the tame normal-crossings calculation of Gabber--Loeser, proof of Proposition 4.3.1\(^{\prime}\), also used in Forey--Fresán--Kowalski Proposition 2.13. In this calculation the stalk is the continuous cohomology of the product of the local tame inertia groups for the removed branches through the point. A generator acting with generator minus identity invertible forces zero cohomology, by invariants for the prime-to-\(\ell\) part and the two-term complex for the pro-\(\ell\) part. The calculation follows by taking the Kummer tower of the parameters, where the positive-degree constant cohomology of the punctured strict local scheme is killed by further powers by purity and localization.
+
+This gives one finite union valid for all components. Every component of the character scheme contains characters outside that union, since a nonzero integral cocharacter gives a nonconstant power character on the formal torus in characteristic zero. Derived specialization and Nakayama identify the comparison open as claimed. The zero-dimensional case needs no exceptions. This completes the proof. \(\square\)
+
+\end{document}

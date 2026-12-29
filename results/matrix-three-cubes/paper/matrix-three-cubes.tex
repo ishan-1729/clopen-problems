@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+\fancyhead[L]{\small\scshape Three cubes over number-field orders}
+\hypersetup{pdftitle={Three cubes over number-field orders}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\secx}[1]{\subsection{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\p}{\mathfrak p}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v1\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Three cubes over number-field orders\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Theorem.} Let $R$ be an order in a number field, with $3\nmid\operatorname{disc}(R)$. Every matrix in $M_2(R)$ is a sum of three cubes in $M_2(R)$. The matrix $\operatorname{diag}(3,0)$ requires three.
+
+Gadre and Katre characterized the orders for which all matrices of size two are sums of cubes \cite[Theorem 5.5]{GK}. They asked for the minimum uniform number of summands \cite[Remark 5.6]{GK}. We address the question for every eligible order, including nonmaximal ones. The construction here works even when $R/3R$ contains residue fields larger than $\mathbb F_3$.
+
+\secx{1. Reduction modulo three}
+We write $(b,c)=bR+cR$. Each nonzero ideal has finite index, since multiplication by a nonzero member is injective on a finite free $\ZZ$-module. Consequently only finitely many maximal ideals contain a given nonzero element. We will use the Chinese remainder theorem to prescribe elements of the corresponding residue fields. Any prescribed class modulo a nonzero ideal is infinite, so one may also exclude the roots of finitely many nonzero polynomials.
+
+Cubing on $R/3R$ is bijective. Indeed, if $x^3\in3R$, multiplication by $xy$ modulo three is nilpotent for all $y\in R$. Hence $\operatorname{Tr}_{R/\ZZ}(xy)$ vanishes modulo three. In an integral basis the trace pairing is invertible modulo three by the discriminant assumption. Thus $x\in3R$ and the Frobenius endomorphism of the finite ring $R/3R$ is injective. On every quotient it is surjective, hence bijective. In particular these quotients are reduced.
+
+Write $t=\tr X$ and $D=\det X$ for a matrix of size two. Then
+\[
+ \tr(X^3)=t^3-3tD.
+\]
+If $X^3-Y^3=\operatorname{diag}(3,0)$, comparison of traces and determinants modulo three gives $\tr X\equiv\tr Y$ and $\det X\equiv\det Y$ by Frobenius injectivity. The displayed trace formula then gives $3\in9R$, which is impossible since $3$ is a nonunit in $R$. Negating $Y$ gives the obstruction to a sum of two cubes.
+
+For a scalar target $aI$, choose $c,k$ with $a=1+c^3+3k$ using Frobenius surjectivity. Direct multiplication gives
+\[
+ \mat 1k10^3+\mat0{-k}{-1}1^3+(cI)^3=aI.
+\]
+\newpage
+\secx{2. Two independent congruences}
+Suppose $A=\mat abfd$ is nonscalar and put $T=a+d$. Conjugating by an upper shear of parameter $-t$ replaces $a,b,d$ by
+\[
+ a-ft,\qquad b+(a-d)t-ft^2,\qquad d+ft.
+\]
+We arrange $b\ne0$ and $a=d$ in each residue field above three where the new $b$ vanishes. In each field choose $t$ among $0,1,-1$ to make the new $b$ nonzero whenever possible. If all three fail, the polynomial vanishes identically in that field and the reduction is scalar. Globally the polynomial is nonzero, so we may avoid its roots while lifting these residues. We now use $a,b,f,d$ for the entries after this change.
+
+Choose $x,y,\alpha\in R$ as in section 3, with
+\[
+ u=x^2+xy+y^2,\qquad 3\alpha=T+1-x^3-y^3,\qquad
+ g(z)=z(1-z)-(1-\alpha).
+\]
+The proposed roots are
+\[
+ X=\mat xt0y,\qquad Y=\mat 10v0,\qquad Z=\mat z{g(z)}1{1-z}.
+\]
+The upper right entry of $X^3$ is $ut$, while $Y^3=Y$ and $Z^3=\alpha Z-(1-\alpha)I$. The trace of the sum is $T$. For a conjugate $A'$ it therefore suffices to achieve
+\[
+ A'_{11}=x^3+\alpha(z+1),\qquad A'_{12}\equiv\alpha g(z)\pmod{uR}.
+ \tag{1}
+\]
+Indeed, take $ut=A'_{12}-\alpha g(z)$ and $v=A'_{21}-\alpha$. The trace fixes the last diagonal entry.
+
+\secx{3. Choosing the two moduli}
+We shall arrange $u\ne0$ and
+\[
+ a-x^3\in(b,\alpha),\qquad
+ (u,6b\alpha(4\alpha-3))=R.
+ \tag{2}
+\]
+First choose $r$ with $r^3\equiv -T\bmod 3R$. For $x=r+3m$ and $y=r+1+3n$ we have $u\equiv1\bmod 3R$. The value $D=(T+1-r^3-(r+1)^3)/3$ is integral, and
+\[
+ \alpha\equiv D-3(r^2m+(r+1)^2n)\pmod{9R}.
+\]
+Choose $l$ with $D^3l\equiv D\bmod 3R$ by taking $l=D^{-2}$ wherever $D$ has nonzero residue and lifting. This suffices since $R/3R$ is reduced and finite. Write $D-D^3l=3(k+1)$. Take $m=(2r+3)k$ and $n=(1-2r)k$, so $r^2m+(r+1)^2n=k$. We obtain
+\[
+ \alpha\equiv D^3l+3\equiv\alpha^3l+3\pmod{9R}.
+ \tag{3}
+\]
+Here $\alpha\equiv D\bmod 3R$ gives equality of their cubes modulo nine. These conditions are preserved by all further changes of $x,y$ by multiples of nine.
+\newpage
+At each maximal ideal containing $2b$ away from three prescribe $x=1$. Take $y=0$ if $T\ne0$ in the residue field and $y=1$ otherwise. Then $u$ is $1$ or $3$, and $3\alpha=T-y^3$ is nonzero.
+
+Lift $x$ first, avoiding the zeros of $F(4F-9)$, where $F=T+1-2x^3$. At every remaining maximal ideal containing $F(4F-9)$ away from three, prescribe $y=0$ if $x\ne0$ in the residue field and $y=1$ otherwise. This makes $u$ a unit there. Lift $y$ avoiding $\alpha=0$. Each prescription away from three is compatible with the classes fixed modulo nine. Since
+\[
+ F=3\alpha+(y-x)u,
+\]
+no maximal ideal containing $u$ can contain $2,3,b,\alpha$ or $4\alpha-3$. Also $u\ne0$ since it is $1$ modulo three.
+
+Put $J=(b,\alpha)$. All maximal ideals containing $J$ contain three. Equation (3) gives $\alpha(1-\alpha^2l)=3(1+3h)$ for some $h$. The factor $1+3h$ is a unit modulo $J$, hence $3\in J$. For each maximal ideal over $J$, our preparation gives $a=d$ in its residue field, so $x^3=-T=-2a=a$ there. Since $R/J$ is finite and reduced, $a-x^3\in J$. This finishes (2).
+
+\secx{4. The quadratic congruence}
+We claim that one can find $z_0,s\in R$ such that
+\[
+ b s^2\equiv\alpha g(z_0)\pmod{uR},\qquad (u,s)=R.
+ \tag{4}
+\]
+Over a residue field at $u$, put $q=b/\alpha$, $\Delta=4\alpha-3$. Both are nonzero and the field has characteristic different from two and three. The equation
+\[
+ t^2+q w^2=\Delta
+\]
+has a solution, since the sets of values of $t^2$ and $\Delta-qw^2$ each contain more than half the field. If $w=0$, then $t\ne0$. Choose $j=1$ or $2$ with $j^2+q\ne0$. The point $(t+jv,v)$ with $v=-2tj/(j^2+q)$ solves the same equation and $v\ne0$. Thus we may take $w\ne0$. Set $z_0=(1-t)/2$ and $s=w/2$, and lift these choices simultaneously.
+
+The error $E=bs^2-\alpha g(z_0)$ is nilpotent modulo $uR$ because it vanishes at all maximal ideals there. Choose $h$ with $2bsh\equiv1\bmod uR$. Replacing $s$ by $s-hE$ preserves its nonzero residues and changes the error to $bh^2 E^2$ modulo $uR$. Iteration proves (4).
+\newpage
+\secx{5. Integral conjugation}
+A lower shear, acting by $PAP^{-1}$ with $P=\mat10{-r}1$, changes the upper left entry to $a+rb$ and fixes $b$. Write
+\[
+ a-x^3=kb+l\alpha
+\]
+using (2). Choose $\delta$ with $l-1+b\delta\equiv z_0\bmod uR$ and put
+\[
+ r=-k+\alpha\delta,\qquad v=l-1+b\delta .
+\]
+The new upper left entry is $x^3+\alpha(v+1)$.
+
+We can adjust $s$ in its class modulo $uR$ to be $1$ modulo $\alpha R$ by (2). Thus $s$ is invertible modulo $u\alpha R$. Take $t$ with $st\equiv1\bmod u\alpha R$. Then
+\[
+ P=\mat s{st-1}{1-st}{2t-st^2},\qquad
+ \det P=s(2t-st^2)+(st-1)^2=1.
+\]
+Modulo $u\alpha R$ this is a diagonal scaling with entries $s,t$. Conjugating the sheared matrix by $P$ gives a matrix $A'$ with
+\[
+ A'_{11}=x^3+\alpha(v+1)+u\alpha h,\qquad
+ A'_{12}\equiv s^2 b\pmod{uR}
+\]
+for some $h\in R$. Now $z=v+uh$ satisfies $z\equiv z_0\bmod uR$. Equation (4) proves both requirements of (1). Conjugating each of the three roots back gives the required representation of $A$. The obstruction in section 1 proves sharpness. \hfill$\square$
+
+\subsection{Formal verification}
+The accompanying Lean file \texttt{MatrixCubes.lean} represents an order by a commutative domain of characteristic zero with a finite integral basis. It computes the discriminant from the trace matrix of that basis. The declaration \texttt{OrderCubes.gadreKatre} gives both the three-cube representation and the two-cube obstruction. The declaration \texttt{OrderCubes.waring\_number} states the least uniform number of summands.
+
+{\small\begin{thebibliography}{1}
+\bibitem{GK} A. S. Gadre and S. A. Katre, \emph{Waring's problem for matrices over orders in algebraic number fields}, \href{https://arxiv.org/abs/math/0702445}{arXiv:math/0702445}.
+\end{thebibliography}}
+\end{document}

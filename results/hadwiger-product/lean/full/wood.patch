@@ -1,0 +1,67 @@
+--- KtMinor45/Basic.lean
++++ KtMinor45/Basic.lean
+@@ -1 +1,15 @@
+-import Mathlib
++import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
++import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
++import Mathlib.Combinatorics.SimpleGraph.DegreeSum
++import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import Mathlib.Algebra.Order.Floor.Ring
++import Mathlib.Data.Finset.Powerset
++import Mathlib.Data.Nat.Choose.Sum
++import Mathlib.Tactic.Choose
++import Mathlib.Tactic.GCongr
++import Mathlib.Tactic.IntervalCases
++import Mathlib.Tactic.Linarith
++import Mathlib.Tactic.Positivity
++import Mathlib.Tactic.Push
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.Tauto
+--- KtMinor45/Ops.lean
++++ KtMinor45/Ops.lean
+@@ -51,2 +51 @@
+-  simp only [Finset.mem_map, SimpleGraph.mem_neighborFinset, Function.Embedding.coe_subtype,
+-    Finset.mem_inter, SimpleGraph.comap_adj, SimpleGraph.induce, Function.Embedding.subtype]
++  simp only [Finset.mem_map, SimpleGraph.mem_neighborFinset, Function.Embedding.coe_subtype, Finset.mem_inter]
+--- KtMinor45/Integral.lean
++++ KtMinor45/Integral.lean
+@@ -1 +1,3 @@
+-import Mathlib
++import KtMinor45.Basic
++import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
++import Mathlib.Analysis.Calculus.Deriv.ZPow
+--- KtMinor45/SmallPhi.lean
++++ KtMinor45/SmallPhi.lean
+@@ -2 +1,0 @@
+-import KtMinor45.LogBounds
+@@ -73,3 +71,0 @@
+-/-- `f ≤ 4.5 t √(log t)`, via a rational lower bound for `log t`. -/
+-def fBoundOK (t f : ℕ) : Bool := decide (((f : ℚ) / (9 * t / 2)) ^ 2 ≤ logLo t)
+-
+@@ -79 +75 @@
+-    loopOK f (2 * f - (t - 2)) (t - 1) (ch2 (t - 2) + 1) cs && fBoundOK t f
++    loopOK f (2 * f - (t - 2)) (t - 1) (ch2 (t - 2) + 1) cs
+@@ -226 +222 @@
+-    (hd : (4.5 : ℝ) * t * √(Real.log t) ≤ density G) : HasKMinor G t := by
++    (hd : (f : ℝ) ≤ density G) : HasKMinor G t := by
+@@ -228,16 +224 @@
+-  obtain ⟨⟨⟨⟨ht, htf⟩, hcs⟩, hloop⟩, hfb⟩ := h
+-  -- `d(G) ≥ f`
+-  have hf : (f : ℝ) ≤ (4.5 : ℝ) * t * √(Real.log t) := by
+-    unfold fBoundOK at hfb
+-    rw [decide_eq_true_eq] at hfb
+-    have hlog0 := (log_sound (t : ℚ) (by exact_mod_cast (by omega : 1 ≤ t))).1
+-    have hlog : ((logLo (t : ℚ) : ℚ) : ℝ) ≤ Real.log t := by simpa using hlog0
+-    have htR : (0 : ℝ) < t := by exact_mod_cast (by omega : 0 < t)
+-    have hq : (((f : ℚ) / (9 * t / 2)) ^ 2 : ℝ) ≤ Real.log t := by
+-      have := (Rat.cast_le (K := ℝ)).mpr hfb
+-      push_cast at this ⊢
+-      linarith
+-    have hsq : (f : ℝ) / (9 * t / 2) ≤ √(Real.log t) :=
+-      Real.le_sqrt_of_sq_le (by push_cast at hq; exact hq)
+-    rw [div_le_iff₀ (by positivity)] at hsq
+-    linarith
++  obtain ⟨⟨⟨ht, htf⟩, hcs⟩, hloop⟩ := h
+@@ -245 +226 @@
+-  have hdG : (f : ℝ) ≤ density G := le_trans hf hd
++  have hdG : (f : ℝ) ≤ density G := hd

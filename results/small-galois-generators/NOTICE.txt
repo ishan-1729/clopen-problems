@@ -1,1 +1,0 @@
-The manuscript and accompanying materials adapt earlier work by the author under the Apache License, Version 2.0. This edition revises the exposition and prepares standalone materials for distribution. The accompanying license applies to the adapted material. Original notices are retained.

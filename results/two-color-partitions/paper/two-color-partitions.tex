@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+\fancyhead[L]{\small\scshape Signs in two-color partition series}
+\hypersetup{pdftitle={Negative coefficients in the two-color series of Andrews and El Bachraoui}}
+\newcommand{\secx}[1]{\subsection{\texorpdfstring{\color{ink}#1}{#1}}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v1\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Negative coefficients in the two-color series\\of Andrews and El Bachraoui\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Theorem.} For every integer $m>4$ there is an $n\ge0$ such that $C'(2,m,n)<0$.
+For every $m\ge6$ this holds for infinitely many $n$.
+
+This answers Open Problem 1 of Andrews and El Bachraoui \cite[p.~10]{AE}. They already exhibit negative coefficients for $m=5$. Our argument for larger parameters uses a recurrence in $m$ and a decomposition of an odd-divisor series along its diagonal. At a suitable point on each of a sequence of circles, one term outweighs the combined contribution from all nonresonant indices.
+
+\secx{1. A recurrence in the parameter}
+Use $(a;Q)_j=\prod_{i=0}^{j-1}(1-aQ^i)$, with the corresponding meaning at infinity. Put $Q=q^2$, $s_j=q^{2j+1}$ and
+\[
+ A_j=\frac{(q^{2j+2};Q)_\infty(q^{2j+4};Q)_\infty}{(q^{2j+1};Q)_\infty^2},
+ \qquad F_m=\sum_{n\ge0}C'(2,m,n)q^n=\sum_{j\ge0}s_j^m A_j .
+\]
+All identities in this section hold formally for $m\ge1$. From cancellation of the initial factors,
+\[
+ (1-q^{2j+2})(1-q^{2j+4})A_{j+1}=(1-s_j)^2 A_j .
+\]
+Taking successive differences of $V_j=q(1-q^{2j})(1-q^{2j+2})s_j^m A_j$ and summing gives
+\[
+ q(1-q^{2m})(F_m+F_{m+2})=(q^2+1-2q^{2m+1})F_{m+1}.
+ \tag{1}
+\]
+Indeed $V_0=0$ and $V_j$ has order tending to infinity.
+
+We need two initial values. With $L(q)=\sum_{j\ge0}q^j/(1-q^{2j+1})$ these are
+\[
+ F_1=\frac{q}{(1-q)^2},\qquad F_2=\frac{1}{(1-q)^2}-L(q).
+ \tag{2}
+\]
+Here is a derivation of the specialization of \cite[Theorem 1]{AE} used in (2). The identity
+\[
+ \frac{(az;Q)_\infty}{(z;Q)_\infty}
+   =\sum_{r\ge0}z^r\frac{(a;Q)_r}{(Q;Q)_r}
+ \tag{3}
+\]
+follows since both sides $P$ have constant term one and solve
+$(1-z)P(z)=(1-az)P(Qz)$. It suffices to compare the coefficients in $z$. When $Q$ and $z$ have positive $q$-order this argument also works modulo any power of $q$.
+\newpage
+\secx{2. Initial values and the case of parameter five}
+Set $K=(Q;Q)_\infty/(q;Q)_\infty$. In $A_j$ the first numerator product divided by one denominator product is $K(q;Q)_j/(Q;Q)_j$. Expand the other ratio by (3) with $a=q^3$, $z=s_j$. On interchanging sums one obtains
+\[
+ F_m=q^m K\sum_{r\ge0}q^r\frac{(q^3;Q)_r}{(Q;Q)_r}
+ \sum_{j\ge0}Q^{(r+m)j}\frac{(q;Q)_j}{(Q;Q)_j}.
+\]
+Apply (3) to the inner sum with $a=q$ and cancel products. This gives
+\[
+ F_m=\frac{q^m}{1-q}\sum_{r\ge0}q^r
+       \frac{(q^{2r+2};Q)_{m-1}}{(q^{2r+3};Q)_{m-1}}.
+\]
+The case $m=1$ is immediate. For $m=2$ the factor multiplying $q^r$ becomes
+$q/(1-q)-q/(1-q^{2r+3})$, yielding (2).
+
+Write $a_m(n)=[q^n]F_m$, zero for $n<0$. Pairing factors in $2n+1=(2j+1)(2k+1)$ gives $[q^n]L=d(2n+1)$, the number of positive divisors. Thus $a_1(n)=n$ and $a_2(n)=n+1-d(2n+1)$ for $n\ge0$. The following update uses only integers.
+\begin{align*}
+ a_{m+2}(n)={}&a_{m+2}(n-2m)-a_m(n)+a_m(n-2m)\\
+              &+a_{m+1}(n-1)+a_{m+1}(n+1)-2a_{m+1}(n-2m).
+\end{align*}
+This is (1) at degree $n+1$. Starting with the first two rows through $691$, compute the next three rows in ascending order through $690,689,688$ respectively. The result is $a_5(688)=-8$. The accompanying certificate verifies every required update and divisor count.
+
+\secx{3. What eventual positivity would imply}
+For $0<|q|<1$, $L$ is absolutely convergent by comparison with $\sum |q|^j/(1-|q|)$. Equations (1) and (2) therefore give absolutely convergent evaluations of every $F_m$ there, by induction using the geometric series for $(1-q^{2m})^{-1}$ and shifting one coefficient.
+
+On $1/2\le r<1$ the coefficient relating $F_j+F_{j+2}$ to $F_{j+1}$ is
+\[
+ 2+\frac{(1-r)^2}{r(1-r^{2j})}\le4.
+\]
+Using (2) and the bound for $L$ gives $(1-r)^2|F_m(r)|\le 5^m$ by induction. If $a_m(n)\ge0$ for $n\ge N$, the triangle inequality gives
+\[
+ |F_m(q)|\le |F_m(r)|+2\sum_{n<N}|a_m(n)|,\qquad r=|q|.
+ \tag{4}
+\]
+Consequently $(1-|q|)^2|F_m(q)|$ would remain bounded on this annulus.
+\newpage
+\secx{4. A lower bound for the odd-divisor series}
+Expand $L=\sum_{j,k\ge0}q^{j+k+2jk}$. Grouping by $n=\min(j,k)$ and counting the diagonal once gives the absolutely convergent identity
+\[
+ L(q)=\sum_{n\ge0}q^{2n(n+1)}\frac{1+q^{2n+1}}{1-q^{2n+1}}.
+\]
+Take arbitrarily large odd integers $x$. Put
+\[
+ p=x^8=2h+1,\qquad \zeta=-e^{\pi i/p},\qquad
+ r=e^{-1/(p^2 x^4)},\qquad q=r\zeta.
+\]
+Write $n=kp+j$, $0\le j<p$. Since $\zeta^p=1$, all terms with $j=h$ lie on the ray of $\zeta^{2h(h+1)}$. Their first term has modulus at least $px^4/2$, because $r^{2h(h+1)}\ge e^{-1/x^4}\ge1/2$ and $1-r^p\le1/(px^4)$.
+
+For $j\ne h$, $\zeta^{2n+1}=e^{2\pi i(j-h)/p}$. For a unit complex number $z$ and $0\le t\le1$, $|1-z|\le2|1-tz|$ by the triangle inequality. The chord bound for sine now gives
+\[
+ \left|\frac{1+q^{2n+1}}{1-q^{2n+1}}\right|\le \frac p{|j-h|}.
+\]
+Also $r^{2n(n+1)}\le e\,e^{-k/x^2}$ since $2(k/x^2)^2\ge k/x^2-1$. The sum of $1/|j-h|$ over the noncentral indices is at most $2(1+\log h)\le16x$, and $\sum_{k\ge0}e^{-k/x^2}\le 2x^2$. Thus the terms with $j\ne h$ contribute at most $32e\,p x^3$ in modulus. We conclude that $|L(q)|\ge px^4/4$ for $x\ge128e$.
+
+\secx{5. Four steps of growth}
+Fix $m\ge6$. Put $B=16(m+1)(1+\pi)$ and $D=p/B$, taking $x$ large enough that $D\ge1$. Then $|1+q|\le(1+\pi)/p$ and $1/2\le |q|<1$. By (2),
+$|F_1|\le1\le px^4/8\le |F_2|$. For $1\le j\le m$,
+\[
+ |1-q^{2j}|\le 2j |1+q|,\qquad
+ |q+q^{-1}-2q^{2j}+4|\le (3+4j)|1+q|.
+\]
+The first bound follows by factoring $1-(-q)^{2j}$ and the second by adding the distances of $q,q^{-1}$ from $-1$ and twice the first bound. Thus the multiplier in (1), after division by $q(1-q^{2j})$, has modulus at least $2D$. Whenever $|F_j|\le |F_{j+1}|$ this gives $|F_{j+2}|\ge D|F_{j+1}|$. Four steps and then monotonicity yield
+\[
+ (1-r)^2 |F_m(q)|\ge \frac{D^4 p x^4}{32 p^4 x^8}=\frac{x^4}{32 B^4}
+\]
+since $1-r\ge1/(2p^2 x^4)$. This contradicts (4). \hfill$\square$
+
+\subsection{Formal verification}
+In \texttt{TwoColor.lean}, the coefficients are defined by truncating the products at the degree being tested. The theorem \texttt{Andrews.negative\_five} checks the case \(m=5\). The theorem \texttt{Andrews.infinitely\_many\_negative} handles every \(m\ge6\), and \texttt{Andrews.open\_problem\_one} gives the negative answer to the question.
+
+{\small\begin{thebibliography}{1}
+\bibitem{AE} G. E. Andrews and M. El Bachraoui, \emph{Certain positive $q$-series and inequalities for two-color partitions}, \href{https://arxiv.org/abs/2507.09276}{arXiv:2507.09276}.
+\end{thebibliography}}
+\end{document}

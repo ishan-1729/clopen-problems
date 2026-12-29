@@ -1,4 +1,4 @@
-"""Build the ranked README table and the proof ledger from LEDGER.csv."""
+"""Generate the two indexes and the proof ledger from LEDGER.csv."""
 import argparse
 import csv
 import datetime
@@ -8,23 +8,28 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 START, END = "<!-- results:start -->", "<!-- results:end -->"
+FIELDS = "ID,Problem,Field,Outcome,Lean,Last replay,Public deposit,Priority,Declaration,Directory".split(",")
+REPORT = re.compile(r"^'([^']+)' depends on axioms: \[propext, Classical.choice, Quot.sound\]$")
 
 
 def proof_links(row, directory):
-    """Locate the recorded endpoint. Verification itself is done by Lean."""
+    """Find the endpoint in the complete proof, even if a base file has a separate report."""
     name = row["Declaration"]
-    reports = [directory / "lean" / name for name in ("axioms.txt", "full/axioms.txt")
-               if (directory / "lean" / name).is_file()]
-    if len(reports) != 1:
-        raise ValueError(f"Expected one axiom report in {directory}")
-    report = reports[0]
-    targets = re.findall(r"^'([^']+)' depends on axioms:", report.read_text(), re.M)
+    proof = directory / "lean"
+    if (proof / "full").is_dir():
+        proof /= "full"
+    report = proof / "axioms.txt"
+    targets = []
+    for line in report.read_text().splitlines():
+        match = REPORT.fullmatch(line)
+        if not match:
+            raise ValueError(f"Unexpected axiom record in {report}: {line}")
+        targets.append(match[1])
     if targets.count(name) != 1:
-        raise ValueError(f"Missing or duplicated audit target {name}")
-
+        raise ValueError(f"Missing or duplicated target {name} in {report}")
     namespace, _, theorem = name.rpartition(".")
     matches = []
-    for path in report.parent.glob("*.lean"):
+    for path in proof.glob("*.lean"):
         source = path.read_text().splitlines()
         if f"namespace {namespace}" not in source:
             continue
@@ -33,57 +38,106 @@ def proof_links(row, directory):
                 matches.append(f"{path}#L{line}")
     if len(matches) != 1:
         raise ValueError(f"Cannot locate a unique declaration for {name}")
-    replay = report.with_name("replay.sh")
-    if not replay.is_file():
-        raise ValueError(f"Missing {replay}")
-    return matches[0], report, replay, len(targets)
+    replay = proof / "replay.sh"
+    for path in (replay, proof / "sources.sha256", directory / "lean" / "lean-toolchain",
+                 directory / "lean" / "lakefile.toml", directory / "lean" / "lake-manifest.json"):
+        if not path.is_file():
+            raise ValueError(f"Missing {path}")
+    return matches[0], report, replay
+
+
+def read_ledger():
+    with open("LEDGER.csv", newline="", encoding="utf-8") as ledger:
+        reader = csv.DictReader(ledger)
+        if reader.fieldnames != FIELDS:
+            raise ValueError("Unexpected ledger schema")
+        rows = list(reader)
+    ids, slugs = set(), set()
+    for row in rows:
+        key, slug = row["ID"], row["Directory"]
+        if not re.fullmatch(r"(CP|PP)-\d{3,}", key) or key in ids:
+            raise ValueError(f"Invalid or repeated identifier {key}")
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug) or slug in slugs:
+            raise ValueError(f"Invalid or repeated directory {slug}")
+        ids.add(key)
+        slugs.add(slug)
+        if None in row or any(not row[f] or "|" in row[f] or "\n" in row[f]
+                              for f in FIELDS if f not in ("Last replay", "Declaration")):
+            raise ValueError(f"Malformed entry {key}")
+        date = row["Last replay"]
+        if key.startswith("CP-"):
+            expected = "Verified" if date else "Saved report"
+            if not row["Declaration"] or row["Lean"] != expected:
+                raise ValueError(f"Check the replay date, declaration and status for {key}")
+            if date:
+                datetime.date.fromisoformat(date)
+        elif date or row["Declaration"] or row["Lean"] != "Not formalized":
+            raise ValueError(f"Unexpected formal claim for {key}")
+    if not rows:
+        raise ValueError("Empty ledger")
+    return rows
 
 
 def build(rows):
-    ids = [r["ID"] for r in rows]
-    folders = [r["Directory"] for r in rows]
-    if not ids or len(set(ids)) != len(ids) or not all(re.fullmatch(r"CP-\d{3,}", x) for x in ids):
-        raise ValueError("Result IDs must be unique and use the CP-001 format")
-    if sorted(folders) != sorted(p.name for p in Path("results").iterdir() if p.is_dir()):
-        raise ValueError("Each result directory must have exactly one ledger entry")
-
-    index = [f"**{len(rows)} results** · ✅ **{len(rows)} verified in Lean**", "",
-             "| Rank | Problem | Answer | Lean | Paper |", "|---:|---|---|:---:|:---:|"]
-    status = ["# Proof ledger", "",
-              "[Home](README.md) · [Catalogue](CONTENTS.md) · [Search or download](LEDGER.csv) · "
+    formal = [r for r in rows if r["ID"].startswith("CP-")]
+    written = [r for r in rows if r["ID"].startswith("PP-")]
+    fresh = sum(bool(r["Last replay"]) for r in formal)
+    index = [f"**{len(rows)} papers** · {len(formal)} with Lean proofs · "
+             f"{len(written)} written preprints", ""]
+    ledger = ["# Proof ledger", "",
+              "[Home](README.md) · [Catalogue](CONTENTS.md) · [Search the CSV](LEDGER.csv) · "
               "[Verification](docs/verification.md) · [History](HISTORY.md)", "",
-              "Each ID follows one result across revisions. A replay date records a successful "
-              "local Lean check. The public deposit and priority fields are tracked separately from proof verification.", "",
-              "| ID | Problem | Last Lean replay | Public deposit | Priority |", "|---|---|---|---|---|"]
+              "A replay date records a complete local Lean run. A saved report records the expected "
+              "axioms without a documented date for a full replay. Formal checks concern the linked "
+              "declarations. Priority and publication are separate fields.", ""]
     details = []
-    for rank, row in enumerate(rows, 1):
-        key, label, slug = row["ID"], row["Problem"], row["Directory"]
-        if row["Lean"] != "Verified":
-            raise ValueError(f"{key} lacks full Lean verification")
-        date = datetime.date.fromisoformat(row["Last replay"])
-        folder = Path("results") / slug
-        pdf = folder / f"{slug}.pdf"
-        tex = folder / "paper" / f"{slug}.tex"
-        for path in [pdf, tex, folder / "README.md"]:
-            if not path.is_file():
-                raise ValueError(f"Missing {path}")
-        target, report, replay, count = proof_links(row, folder)
-        anchor = key.lower()
-        index.append(f"| **{rank}** | [{label}]({folder}/) | {row['Outcome']} | "
-                     f"[✅ Verified](LEDGER.md#{anchor}) | [PDF]({pdf}) |")
-        status.append(f"| [{key}](#{anchor}) | [{label}]({folder}/) | {date} | "
-                      f"{row['Public deposit']} | {row['Priority']} |")
-        details.extend(["", f"## {key}", "", f"**{label}** · {row['Field']} · {row['Outcome']}", "",
-                        f"✅ **Full Lean proof** · [{row['Declaration']}]({target})", "",
-                        f"[Manuscript]({pdf}) · [LaTeX]({tex}) · [Proof guide]({folder}/) · "
-                        f"[Replay script]({replay}) · [Axiom report for {count} declarations]({report})"])
-
-    readme = Path("README.md").read_text()
-    if readme.count(START) != 1 or readme.count(END) != 1 or readme.index(START) > readme.index(END):
+    for group, root, title in ((written, "preprints", "Written preprints"),
+                               (formal, "results", "Papers with Lean proofs")):
+        folders = sorted(p.name for p in Path(root).iterdir() if p.is_dir())
+        if sorted(r["Directory"] for r in group) != folders:
+            raise ValueError(f"Ledger and {root} directories disagree")
+        index.extend([f"## {title}", ""])
+        if root == "preprints":
+            index.extend(["These papers present proposed proofs. Each guide identifies the scope and external inputs.", "",
+                          "| Problem | Proposed result | Paper |", "|---|---|:---:|"])
+        else:
+            index.extend([f"Full replays are dated for {fresh} papers. The other {len(formal) - fresh} include "
+                          "proof sources and saved axiom reports.", "",
+                          "| Problem | Result | Lean | Paper |", "|---|---|---|:---:|"])
+        ledger.extend([f"## {title}", "",
+                       "| ID | Problem | Proof record | Public deposit | Priority |", "|---|---|---|---|---|"])
+        for row in group:
+            key, label, slug = row["ID"], row["Problem"], row["Directory"]
+            anchor = key.lower()
+            folder = Path(root) / slug
+            pdf, tex = folder / f"{slug}.pdf", folder / "paper" / f"{slug}.tex"
+            for file in (pdf, tex, folder / "README.md"):
+                if not file.is_file():
+                    raise ValueError(f"Missing {file}")
+            guide = f"[{label}]({folder}/)"
+            links = (f"[PDF]({pdf}) · [LaTeX]({tex}) · [Guide]({folder}/) · "
+                     f"[Catalogue](CONTENTS.md#{anchor})")
+            details.extend([f"## {key}", "", f"**{label}** · {row['Field']}", "",
+                            row["Outcome"] + ".", "", links, ""])
+            status, cell = "Written preprint", ""
+            if root == "results":
+                target, report, replay = proof_links(row, folder)
+                date = row["Last replay"]
+                status = f"Replayed {date}" if date else "Saved axiom report"
+                tag = "Replayed" if date else "Saved report"
+                cell = f" [{tag}](LEDGER.md#{anchor}) |"
+                details.extend([f"[`{row['Declaration']}`]({target}) · [Replay script]({replay}) · "
+                                f"[Axiom report]({report})", ""])
+            index.append(f"| {guide} | {row['Outcome']} |{cell} [PDF]({pdf}) |")
+            ledger.append(f"| [{key}](#{anchor}) | {guide} | {status} | "
+                          f"{row['Public deposit']} | {row['Priority']} |")
+        index.append("")
+        ledger.append("")
+    source = Path("README.md").read_text()
+    if source.count(START) != 1 or source.count(END) != 1 or source.index(START) > source.index(END):
         raise ValueError("Missing or duplicate README markers")
-    before, after = readme.split(START)[0], readme.split(END)[1]
-    return {"README.md": before + START + "\n" + "\n".join(index) + "\n" + END + after,
-            "LEDGER.md": "\n".join(status + details) + "\n"}
+    return {"README.md": source.split(START)[0] + START + "\n" + "\n".join(index)
+            + END + source.split(END)[1], "LEDGER.md": "\n".join(ledger + details)}
 
 
 def main():
@@ -91,15 +145,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="regenerate both Markdown views")
     args = parser.parse_args()
-    with open("LEDGER.csv", newline="", encoding="utf-8") as ledger:
-        rows = list(csv.DictReader(ledger))
+    rows = read_ledger()
     for name, content in build(rows).items():
         path = Path(name)
         if args.write:
             path.write_text(content)
         elif not path.is_file() or path.read_text() != content:
             raise SystemExit(f"Stale {name}. Run python3 scripts/catalogue.py --write")
-    print(f"Checked {len(rows)} ledger entries and their formal targets.")
+    print(f"Checked {len(rows)} papers and the recorded Lean endpoints.")
 
 
 if __name__ == "__main__":
