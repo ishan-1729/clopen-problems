@@ -1,0 +1,3 @@
+'MatrixFourth.diag_not_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixFourth.five_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixFourth.waring_number' depends on axioms: [propext, Classical.choice, Quot.sound]

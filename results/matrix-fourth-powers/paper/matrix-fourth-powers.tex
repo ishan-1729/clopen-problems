@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+\fancyhead[L]{\small\scshape Fourth powers in size two}
+\hypersetup{pdftitle={Five fourth powers of integral matrices in size two}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\secx}[1]{\subsection{\texorpdfstring{\color{ink}#1}{#1}}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v1\hfill 29 December 2026\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} Five fourth powers of integral matrices in size two\par}
+\vspace{1mm}\hrule\vspace{4mm}
+\textbf{Theorem.} The least $s$ such that every $A\in M_2(\ZZ)$ is a sum of $s$ fourth powers in $M_2(\ZZ)$ is five.
+
+Gadre and Katre give a discriminant criterion for representability by an unrestricted number of fourth powers over orders \cite[\S 7]{GK}. Here we determine the optimum over the integers. The construction uses two roots with the same characteristic polynomial to make a single free difference enter linearly. Four elementary shears then solve the divisibility problem that remains.
+
+\secx{1. Four terms cannot suffice}
+For $t=\tr X$, $D=\det X$ and $u=t^2-D$, Cayley--Hamilton gives
+\[
+ X^4=P X+QI,\qquad P=t(2u-t^2),\qquad Q=(u-t^2)u,\qquad
+ \tr X^4=2u^2-t^4.
+\]
+For the parities $(0,0),(0,1),(1,0),(1,1)$ of $(t,D)$ the traces modulo 8 are respectively $0,2,1,7$. For the first two types $X^4$ is respectively $0,I$ modulo 4. For the last two types $\det X^4$ is respectively $0,1$ modulo 4.
+
+Let $A=\operatorname{diag}(1,5)$. Since $\tr A=6$, four terms allow just four multisets of traces modulo 8.
+\begin{itemize}[leftmargin=*,itemsep=3pt,topsep=2pt]
+\item For $0,2,2,2$ the sum would be $3I$ modulo 4.
+\item For $1,1,2,2$ the two trace-one terms $V,W$ satisfy $W=-I-V$ modulo 4. This gives $\det W=1+\tr V+\det V=2$ modulo 4, contradicting $\det W=0$.
+\item For $0,0,7,7$ the trace-seven terms satisfy $W=I-V$ modulo 4. Hence $\det W=1-\tr V+\det V=3$ modulo 4, contradicting $\det W=1$.
+\item For $1,7,7,7$ reduce modulo 2. The only matrices with trace and determinant one are $J=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$ and $J+I$. Subtracting three such terms from $I$ leaves one of these matrices. Its determinant contradicts the trace-one type.
+\end{itemize}
+Padding by zero covers shorter representations. The Lean proof checks the obstruction independently. It records the trace modulo 8 and the top left and off-diagonal entries modulo 4. It verifies a list containing all 34 possible records and separates the sums of two records from their differences with the target using a finite set of residues.
+
+\secx{2. The three prescribed traces}
+Write $A=\mat abcd$, $T=a+d$ and $H=T-2$. We reserve two triangular idempotents for the final two terms. For the others use
+\[
+ L(t,D,y,e)=\mat{y}{e}{e(y(t-y)-D)}{t-y},\qquad e=\pm1.
+\]
+This matrix has trace $t$ and determinant $D$.
+\newpage
+\secx{3. Seven integral identities}
+Choose $x$ in the indicated row by solving the equation for $H$ for $x$. In the first two rows $x=2z+1$ is odd.
+\[
+\begin{array}{c|r|r|c|c}
+ &H\bmod m & H &(t_1,t_2,t_3)&(u_1,u_2,u_3)\\
+\hline
+1&0\bmod 8&4x-12&(x,x,2)&(x^2-1,-x-1,x)\\
+2&4\bmod16&8x-4&(x,x,2)&(x^2-2,-2x-1,1)\\
+3&1\bmod8&1-8x&(x,x+2,1)&(x^2+2x+3,-x,x)\\
+4&5\bmod8&8x+5&(x,x,1)&(x^2-1,-x-1,x+1)\\
+5&2\bmod4&-4x-2&(x,x+1,1)&(x^2+x,-x,x)\\
+6&3\bmod4&4x+3&(x,x,1)&(x^2-1,-x-1,x)\\
+7&12\bmod16&-16x-4&(2x,2x,2)&(-1,2-4x^2,1-4x)
+\end{array}
+\]
+With $P_i,Q_i$ as in section 1, expansion gives $\sum_i(2u_i^2-t_i^4)=H$. In each row the following triple $(i_1,i_2,i_3)$ gives $\sum P_j i_j=g$, where $g=1$ for rows 1 through 6 and $g=4$ for row 7.
+\[
+\begin{array}{c|rrr}
+ &i_1&i_2&i_3\\\hline
+1&4z^4+8z^3+4z^2-2z-1&0&-4z^6-16z^5-25z^4-18z^3-5z^2\\
+2&2z+1&0&4z^4+8z^3+2z^2-2z-1\\
+3&176&40&-68x^2-226x-321\\
+4&-16&24&20x^2+14x+1\\
+5&64&8&-28x^2-58x-9\\
+6&-16&8&12x^2+14x-1\\
+7&96&64&-144x^2+36x-1
+\end{array}
+\]
+These are polynomial identities over $\ZZ$. In row 7 we also have
+$\sum Q_i=2+4(8x^4-x^2+2x)$.
+
+Choose $j\in\{0,1,2\}$ so that $g$ divides $a-j-\sum Q_i$. For $g=1$ take $j=1$. For $g=4$ such a choice is possible when $a\not\equiv1\pmod4$. A swap of basis vectors or a unit shear allows us to replace the top left entry by $d$, $a+c$ or $a-b$. If all four choices are $1$ modulo 4, then $A\equiv I\pmod4$. The only remaining case is therefore
+\[
+                 A\equiv I\pmod4,\qquad T\equiv14\pmod{16}.
+\]
+In all other cases put $y_k=i_k(a-j-\sum Q_i)/g$, using the selected basis. Subtracting the three fourth powers of $L(t_i,t_i^2-u_i,y_i,1)$ leaves diagonal $(j,2-j)$. Use two idempotents with diagonals $(e,1-e)$ for $e\in\{0,1\}$, with the two choices of $e$ summing to $j$. Put the residual upper entry into the first and the residual lower entry into the second. Each equals its fourth power. Conjugate the five roots back to the original basis.
+
+\secx{4. The exceptional class}
+Conjugating by $\operatorname{diag}(1,-1)$ if necessary gives $c\not\equiv1\pmod3$. Define
+\[
+ t=(T-6)/8,\quad D=t^2-t-1,\quad f=t^2-2t-2,\quad
+ p=-tf,\quad h=1-2t^2.
+\]
+The integers $t,p,h$ are odd. Put $N(x)=x^2-x+1$ and
+\[
+ K=p(t-1)+2D(D-t^2)+t^2(t^2-1)+1-a.
+\]
+\newpage
+\secx{5. Reduction to one divisibility condition}
+Take $y_1+y_2=t-1$ and use the five roots
+\[
+ L(t,D,y_1,1),\quad L(t,D,y_2,-1),\quad Y=R^{-1}\mat{0}{-t^2}{1}{1}R,\quad
+ L(1,1,x,1),\quad \mat{1}{v}{0}{1},
+\]
+where $R\in\mathrm{SL}_2(\ZZ)$ and $R\equiv I\pmod4$. The fourth powers have total trace
+$2(2(t+1)^2-t^4)+2(1-t^2)^2-1-1+2=T$. The first pair contributes zero to the upper right entry. Its lower left entry is $p(y_1-y_2)$ since $t-y_1-y_2=1$. The top left, upper right and lower left equations become
+\[
+ x=K+hY_{11},\qquad 4v=b-hY_{12}+1,\qquad
+ p(y_1-y_2)=c-hY_{21}-N(x).
+\]
+The second right side is divisible by 4 since $Y_{12}\equiv h\equiv-1\pmod4$. The last is even because $Y_{21}$ and $N(x)$ are odd. Once it vanishes modulo $|p|$, the difference $y_1-y_2$ will be even, as required by the prescribed sum.
+
+\secx{6. A local norm and four shears}
+For a first column $(r,s)^{\mathsf T}$ of $R$, we have $Y_{21}=F(r,s)=r^2+rs+t^2s^2$.
+For each prime power $q^e\parallel |p|$ solve
+\[
+ hF(r,s)=c-N(x_0)\pmod {q^e},\qquad q\nmid c-N(x_0).
+\]
+Here $q\nmid h$ since $h\equiv1\pmod t$, $h+2f=-4t-3$ and $16f=(4t+3)(4t-11)+1$.
+
+First work over $\mathbb F_q$. If $\Delta=1-4t^2\ne0$, choose $x_0=0$ or $2$ so that $c\ne N(x_0)$. With $z=(c-N(x_0))/h$, the equation $(2r+s)^2=4z+\Delta s^2$ is soluble because each side ranges over $(q+1)/2$ elements. If $\Delta=0$ then $q\mid f$ and $q\mid33$ by $\Delta+4f=-8t-7$ and $64f=(8t+7)(8t-23)+33$. Here $h=1/2$. Take $s=0$. For $q=3$, use $(x_0,r)=(0,1),(2,1)$ for $c=0,2$. For $q=11$, in order of $c=0,\ldots,10$, use
+\[
+ (0,3),(4,3),(2,3),(0,2),(3,4),(2,2),(3,3),(0,1),(0,5),(0,4),(2,5).
+\]
+Lift $x_0$ arbitrarily. Write $Z=c-N(x_0)$, $W=hF(r,s)$ and choose $\lambda$ with $2Z\lambda=1$ modulo $q^e$. Scaling both coordinates by $1+\lambda(Z-W)$ replaces the error by $(Z-W)^2(2\lambda-W\lambda^2)$. Iteration kills the error.
+
+Parametrize $r=1+\beta\gamma$, $s=\gamma+\alpha r$ and use second column
+$(\beta,1+\alpha\beta)^{\mathsf T}+k(r,s)^{\mathsf T}$. The determinant is one. If $r$ is a unit, set $\gamma=1$, $\beta=r-1$, $\alpha=(s-1)/r$. Otherwise $s$ is a unit, so set $\gamma=s$, $\alpha=0$, $\beta=(r-1)/s$. Adding $k$ times the first column to the second subtracts $kF$ from $Y_{11}$. Since $hF$ is a unit, choose $k$ to force $K+hY_{11}=x_0$.
+
+Combine the four parameters by the Chinese remainder theorem, making them all zero modulo 4. This gives the required integral $R$ and hence the five roots. \hfill$\square$
+
+{\small\begin{thebibliography}{1}
+\bibitem{GK} A. S. Gadre and S. A. Katre, \emph{Waring's problem for matrices over orders in algebraic number fields}, \href{https://arxiv.org/abs/math/0702445}{arXiv:math/0702445}.
+\end{thebibliography}}
+\end{document}

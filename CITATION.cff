@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the individual manuscript by title, version and date. Use this entry when citing the collection and its verification code."
+title: "Clopen Problems"
+type: software
+authors:
+  - given-names: "Ishan"
+    family-names: "Singh"
+  - name: "OpenAI Codex"
+abstract: "Mathematical preprints and reproducible Lean proofs with pinned dependencies and axiom reports."
+keywords:
+  - number theory
+  - formal verification
+  - Lean

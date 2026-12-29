@@ -1,0 +1,3 @@
+ID,Problem,Field,Outcome,Lean,Last replay,Public deposit,Priority,Declaration,Directory
+CP-001,Amoroso’s height-divergence conjecture,Algebraic number theory,Disproved,Verified,2026-12-29,Unpublished,Unclaimed,Amoroso.no_divergence,small-galois-generators
+CP-002,Fourth Waring number of M₂(ℤ),Additive number theory,Exact value 5,Verified,2026-12-29,Unpublished,Unclaimed,MatrixFourth.waring_number,matrix-fourth-powers
