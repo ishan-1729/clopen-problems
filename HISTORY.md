@@ -2,11 +2,11 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md) · [Proof ledger](LEDGER.md) · [Verification](docs/verification.md)
 
-## Relative heights and consecutive products
+## 30 December 2026 · Relative heights and consecutive products
 
 [Silverman’s elliptic Lehmer question](CONTENTS.md#pp-010) receives a proposed proof over geometric function fields. The paper treats the full torsion field in characteristic zero and explains the inseparability correction in positive characteristic.
 
-The [consecutive-products paper](CONTENTS.md#cp-011) credits [Jingzhi Chen](https://doi.org/10.5281/zenodo.25436083) for the leading asymptotic. The second term, error estimate and Lean proof are unchanged.
+The [consecutive-products paper](CONTENTS.md#cp-011) credits [Jingzhi Chen](https://doi.org/10.5281/zenodo.25436083) for the leading asymptotic. The second term, error estimate and Lean proof are unchanged. The [19-paper edition](https://github.com/ishan-1729/clopen-problems/tree/d4027daaaba6c36e3fecb6febc1d84de3ca141b5) includes both revisions.
 
 ## 30 December 2026 · Five new papers
 
