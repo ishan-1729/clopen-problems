@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md) · [Proof ledger](LEDGER.md) · [Verification](docs/verification.md)
 
+## 30 December 2026 · Matrix Waring problem
+
+[CP-002](CONTENTS.md#cp-002) now names the fourth Waring number in its title and states both bounds in the abstract. The argument and Lean proof are unchanged from [the original paper, *Five fourth powers of integral matrices in size two*](https://github.com/ishan-1729/clopen-problems/blob/44c5f176c10d82c73fcc53efe51a6a2c0806c0a6/results/matrix-fourth-powers/matrix-fourth-powers.pdf).
+
 ## 30 December 2026 · Relative heights and consecutive products
 
 [Silverman’s elliptic Lehmer question](CONTENTS.md#pp-010) receives a proposed proof over geometric function fields. The paper treats the full torsion field in characteristic zero and explains the inseparability correction in positive characteristic.

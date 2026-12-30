@@ -1,8 +1,8 @@
-# Five fourth powers of integral matrices in size two
+# The fourth Waring number of two-by-two integer matrices
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#cp-002) · [CP-002 ledger](../../LEDGER.md#cp-002) · [Verification](../../docs/verification.md)
 
-**CP-002** · ✅ Full Lean proof · v1
+**CP-002** · ✅ Full Lean proof · v2
 
 [Manuscript](matrix-fourth-powers.pdf) · [LaTeX](paper/matrix-fourth-powers.tex) · [Lean source](lean/MatrixFourth.lean) · [Axiom report](lean/axioms.txt)
 

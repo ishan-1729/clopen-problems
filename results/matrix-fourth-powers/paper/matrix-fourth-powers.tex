@@ -22,8 +22,8 @@
 \setlength{\tabcolsep}{4pt}
 \raggedbottom
 \urlstyle{same}
-\fancyhead[L]{\small\scshape Fourth powers in size two}
-\hypersetup{pdftitle={Five fourth powers of integral matrices in size two}}
+\fancyhead[L]{\small\scshape The fourth Waring number}
+\hypersetup{pdftitle={The fourth Waring number of two-by-two integer matrices}}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\ZZ}{\mathbb Z}
 \newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
@@ -31,16 +31,16 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 1}}
+\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 2}}
 \begin{document}
 \thispagestyle{plain}
-{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v1\par}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v2\par}
 \vspace{2mm}
-{\LARGE\bfseries\color{ink} Five fourth powers of integral matrices in size two\par}
+{\LARGE\bfseries\color{ink} The fourth Waring number of\\two-by-two integer matrices\par}
 \vspace{1mm}\hrule\vspace{4mm}
-\textbf{Theorem.} The least $s$ such that every $A\in M_2(\ZZ)$ is a sum of $s$ fourth powers in $M_2(\ZZ)$ is five.
+\textbf{Abstract.} The fourth Waring number of $M_2(\ZZ)$ is five. We express every two-by-two integer matrix as a sum of five fourth powers under ordinary matrix multiplication. Congruences modulo eight and four rule out a sum of four for $\operatorname{diag}(1,5)$. We formalize both bounds in Lean.
 
-Gadre and Katre give a discriminant criterion for representability by an unrestricted number of fourth powers over orders \cite[\S 7]{GK}. Here we determine the optimum over the integers. The construction uses two roots with the same characteristic polynomial to make a single free difference enter linearly. Four elementary shears then solve the divisibility problem that remains.
+Gadre and Katre characterize when an unrestricted number of fourth powers suffices over orders in number fields \cite[Theorem 7.5]{GK}. Here we determine the least uniform bound over the integers. Two roots with the same characteristic polynomial make a free difference enter linearly. Four elementary shears solve the remaining divisibility problem.
 
 \secx{1. Four terms cannot suffice}
 For $t=\tr X$, $D=\det X$ and $u=t^2-D$, Cayley--Hamilton gives

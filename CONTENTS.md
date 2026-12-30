@@ -108,7 +108,7 @@ On the flat Euclidean torus of dimension d, the maximum equilateral cardinality 
 
 ## CP-002
 
-**Five fourth powers of integral matrices in size two** · Additive number theory · v1
+**The fourth Waring number of two-by-two integer matrices** · Additive number theory · v2
 
 How many fourth powers suffice for every $2\times2$ integer matrix? Five suffice by the common-characteristic-polynomial construction. Trace and entry congruences show that $\operatorname{diag}(1,5)$ cannot be a sum of four. See [Gadre and Katre, §7](https://arxiv.org/pdf/math/0702445#page=6) for representability over orders.
 
