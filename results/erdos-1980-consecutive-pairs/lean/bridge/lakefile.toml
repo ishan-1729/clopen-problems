@@ -1,0 +1,24 @@
+name = "Bridge"
+version = "0.1.0"
+packagesDir = "../.lake/packages"
+defaultTargets = ["Bridge"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+path = "../.lake/packages/mathlib"
+
+[[require]]
+name = "Erdos931"
+path = ".."
+
+[[require]]
+name = "oai-vojta"
+path = "oai-vojta"
+
+[[lean_lib]]
+name = "Bridge"

@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\paperTitle}{Equilateral sets on the flat Euclidean torus}
+\newcommand{\shortTitle}{Equilateral sets on tori}
+\newcommand{\plainTitle}{Equilateral sets on the flat Euclidean torus}
+\newcommand{\paperVersion}{1}
+
+\colorlet{green}{ink}\colorlet{lake}{ink}\colorlet{navy}{ink}
+\newcommand{\sectiontitle}[1]{\subsection*{#1}}
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\displayfit}[1]{\par\noindent\makebox[\linewidth][c]{\fitmath{#1}}\par}
+\fancyhead[L]{\small\scshape \shortTitle}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={\plainTitle},pdfauthor={},
+  pdfsubject={Mathematics preprint, version \paperVersion}}
+
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v\paperVersion\par}
+\vspace{2mm}
+{\LARGE\bfseries\raggedright\color{ink} \paperTitle\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} For the flat Euclidean torus the maximum size of an equilateral set grows faster than the dimension. We give a construction for all sufficiently large dimensions, addressing \href{https://web.math.princeton.edu/~nalon/PDFS/equitor.pdf}{Alon\textquotesingle s question}.
+
+Let \(e_2(\mathbb T^d)\) be the maximum number of distinct points at one common distance for the flat distance on \(\mathbb T^d=\mathbb R^d/\mathbb Z^d\). Write \(\rho(x,y)=\min_{j\in\mathbb Z}|x-y-j|\) for the cyclic distance, so that squared distances are sums of \(\rho^2\).
+
+\textbf{Theorem.} \[
+\lim_{d\to\infty} e_2(\mathbb T^d)/d=\infty .
+\tag{1}
+\]
+
+This disproves the bound in \href{https://web.math.princeton.edu/~nalon/PDFS/equitor.pdf}{Alon\textquotesingle s conjecture}, \href{https://arxiv.org/abs/2606.03987}{Ge--Xu--Zhou Question 6.2}, for the flat Euclidean metric. The question universally quantified over all \(p\) had already been refuted at \(p=1\) by \href{https://arxiv.org/abs/2612.20038}{Chalmers--Ziegler}. Our sets need not be subgroups.
+
+The proof gives \(e_2(\mathbb T^d)\ge d(\log d)^c\) for an absolute \(c>0\) and all sufficiently large \(d\). The main ingredients are a five-row phase identity in four columns, a signed pair of atoms near the antipode, and a sparse set of Walsh coefficients on which ordinary Euclidean corrections suffice. We adapt the field and table construction from \href{https://hexagonmath.org/pdf/2612.04059v1}{S. Lepsveridze, \emph{The growth of equilateral sets in finite-dimensional} \(\ell_p\) \emph{spaces}, §§2, 3, 4, 8, 9}. We give the details because the flat metric neither allows unrestricted dilation nor gives a positive semidefinite distance form.
+
+Use formal symbols \(D_x\) for points of the circle with \(D_0=0\). Extend \[
+Q(D_x,D_y)=\rho(x,0)^2+\rho(y,0)^2-\rho(x,y)^2
+\] bilinearly, adding over channels. Then \(Q(D_x-D_y,D_x-D_y)/2=\rho(x,y)^2\). The triangle inequalities give \(|Q(D_x,D_y)|\le 2\rho(x,0)\rho(y,0)\). For \(x,y\in[-1/4,1/4]\) the value is \(2xy\). Use \(e(t)=(-1)^t\) on binary scalars. All vector spaces in the indexing constructions are binary.
+
+\subsection*{1. A sparse exceptional set for a Walsh transform}
+
+Let \(l\) be large and odd, \(d_0=\lfloor3l/4\rfloor\), \(E=\mathbb F_{2^l}\), \(P=E^{d_0}\) and \(Z_0=P\oplus P\). Write \(x\cdot y=\sum_j\operatorname{Tr}(x_jy_j)\), with absolute trace. The transform \[
+Tf(a,b)=|P|^{-1}\sum_{x,y}e((x+a)\cdot(y+b)) f(x,y)
+\] is an involution, fixes constants and is a tensor product over pairs. The same convention applies to all binary paired spaces below.
+
+\textbf{Lemma 1.} There exist an indicator \(f\) on \(Z_0\) and a nonnegative function \(g\) such that with \(\epsilon=2^{-l}\), \[
+|Tf-\epsilon|\le g,\qquad
+\Pr(g>0)\le2^{l-2d_0},\qquad
+\|g\|_\infty+\|Tg\|_\infty\le2^{-c l}
+\tag{2}
+\] for an absolute \(c>0\).
+
+\textbf{Proof.} Choose independent uniformly random binary linear maps \(U_j,V_j:E\to E\) and take \(f\) to indicate the zero set of the field-valued expression \[
+\sum_j (x_j y_j^2+U_j(x_j)+V_j(y_j)).
+\] Expand the zero test in the \(2^l\) additive characters indexed by \(u\in E\). The zero character contributes \(\epsilon\). For \(u\ne0\) the bilinear phase of \(T\) on one pair becomes \(\operatorname{Tr}(x(y+uy^2))\). The kernel in \(y\) is spanned by \(u^{-1}\) and the left kernel by \(u\), the latter because \(\operatorname{Tr}(uy+u^2y^2)=0\). Its normalized sum has absolute value 2 on the two required affine constraints and zero elsewhere. Indeed the linear terms must vanish on the respective kernels, after which summation over \(x\) selects two \(y\)\textquotesingle s with equal signs. Thus the support for the full character is \[
+\Omega_u=\{(a,b):\ \operatorname{Tr}(b_ju)=A_j(u),\quad
+\operatorname{Tr}(a_j/u)=B_j(u)\ \text{for all }j\},
+\] where \(A_j(u)=\operatorname{Tr}(u U_j(u))\), \(B_j(u)=\operatorname{Tr}(u V_j(1/u))\). Put \(g=2^{d_0-l}\sum_{u\ne0}1_{\Omega_u}\). This proves the first two inequalities. Since \(\operatorname{Tr}(u/u)=1\), the two constraints on one pair select complementary paired coordinates. Summing over the other coordinates gives \[
+Tg(x,y)=2^{-l}\sum_{u\ne0} e\left(\sum_j (A_j(u)+\operatorname{Tr}(y_j u))(B_j(u)+\operatorname{Tr}(x_j/u))\right).
+\tag{3}
+\] For instance choose the first vector of a basis to be \(u\) and the first vector of its trace-dual basis to be \(1/u\). This also proves the factor \(2^{-1}\) per constrained pair.
+
+We record the rank estimates used for both bounds. Regard \[
+R_u=u\otimes u,\qquad S_u=u\otimes (1/u)
+\] as binary vectors. On every subset of at least \(2^{l/8}\) distinct nonzero \(u\), both families have rank at least \(c_0 l^2\) for some absolute \(c_0>0\). For \(R\) the binary strings contain every pattern on a common set of \(\lfloor l/128\rfloor\) positions. Indeed a family with no shattered set of size \(j\) has size at most \(\sum_{i<j}\binom li\) by induction on the last coordinate, applying the bound with \(j\) to the union of the two projected families and with \(j-1\) to their intersection. For the indicated \(j\) this sum is less than \(2^{l/8}\) by the binomial bound. The pair products of distinct bits on a shattered set are linearly independent. For \(S\), extend scalars to \(E\). Linear combinations of coordinate functions include \(u^{2^i-2^j}\) for \(0\le j<i<\lfloor l/10\rfloor\) by the binary linearity of Frobenius. The exponents are distinct by their 2-adic valuations and smaller than the set size, so the functions are independent by the polynomial root bound.
+
+The values of \(A_j\) and \(B_j\) are evaluations of independent uniform linear forms on \(R\) and \(S\). For the bound on \(g\), put \(t\) equal to the largest even integer at most \(c_0l^2/2\). Any span of \(t\) vectors of either kind contains fewer than \(2^{l/8}\) indices. If one tag belongs to at least \(2^{l/8+2}\) sets \(\Omega_u\), choose \(t\) indices successively independent in both families, avoiding the union of the two spans. For fixed tag and indices the probability of all constraints is \(2^{-2d_0t}\). The union bound over tags and sequences is \(2^{2ld_0+lt-2d_0t}=o(1)\). Thus \(\|g\|_\infty\le 2^{d_0-l+l/8+2}\) with high probability.
+
+For (3) expand the \(t\)th moment at a fixed argument. Take \(t\) independent nonzero uniform indices. With probability \(1-2^{-\Omega(lt)}\) both column matrices \(R,S\) on those indices have ranks at least \(3t/4\). Indeed, at any step the conditional probability of falling in the previous span is at most \(2^{l/8}/(2^l-1)\), and failure requires at least \(t/4\) such steps. On the stated event \(RS^T\) has rank at least \(t/2\) by the rank inequality. For each \(j\) the absolute value of the expected product of the corresponding signs in (3), over the independent choices of \(U_j,V_j\) with the indices fixed, is at most \(2^{-t/2}\). Its phase is the bilinear form \(RS^T\) on two independent uniform linear forms, plus linear and constant terms. Summation in one variable proves the bound. Independence over \(j\) bounds the moment by \(2^{-\Omega(lt)}+2^{-d_0 t/2}\). Markov\textquotesingle s inequality and a union bound over \(2^{2ld_0}\) arguments prove (2) after choosing \(c\) small. \(\square\)
+
+\subsection*{2. Five phases in four columns}
+
+Let \(z_{i,c}\) be the following matrix, with rows numbered from zero. Beside it the four columns of the second matrix list row indices in increasing order for each column. \[
+\begin{pmatrix}
+1&1&1&1\\
+1&-1&-\mathrm i&1\\
+1&1&-1&-\mathrm i\\
+1&-1&1&-\mathrm i\\
+1&1&-\mathrm i&-1
+\end{pmatrix}
+\qquad
+\begin{pmatrix}
+0&4&2&3\\
+1&3&4&1\\
+2&2&1&4\\
+3&1&3&2\\
+4&0&0&0
+\end{pmatrix}.
+\] Write \(s_c(i,j)=1\) if \(i\) follows \(j\) and \(-1\) if it precedes \(j\). Direct substitution on the ten pairs gives \[
+\sum_c (1+\mathrm i s_c(i,j))z_{i,c}\overline{z_{j,c}}=0\qquad(i\ne j).
+\tag{4}
+\] For a positive integer \(r\) use words of length \(r\) for rows and columns, multiply the phases digitwise and compare rows lexicographically in the specified orders. The same identity holds by summing over the column digit at the first row difference. There are \(C=4^r\) columns. Retain \(h\) rows, the largest power of two at most \(5^r\).
+
+Take two copies of each column, the second multiplying all phases by \(\mathrm i\). In a column call real rows near and imaginary rows far, retaining the sign of the real or imaginary part. For a signed near row take \(\pm 2^m D_x\) with \(2^m x=\gamma=(1-2\epsilon)/2\). For a signed far row take \[
+\pm\nu_t=\pm((1-\epsilon)D_{1/2+t}-\epsilon D_{1/2+t'}),\qquad t'=(1-\epsilon)t/\epsilon.
+\] Choose the exponents and locations separately in each column so that all \(x,t,t'\) are positive, less than \(1/16\), and their intervals \([x/2,2x]\) or \([t,t']\) are strictly ordered by the row order. The near exponents can be required to be multiples of any prescribed integer by working backwards and taking successive scales sufficiently small.
+
+For two same-type rows their unsigned pairing is \(2\gamma^2\). For far rows use the representatives \(-1/2+t,-1/2+t'\) and note the signed first offset moment vanishes. For a near and a far row, the identity \[
+Q(D_x,D_{1/2+t})/2=x(-1/2+t)+(x-t)_+
+\] gives \(2\gamma^2\) if the near row follows the far one and \(-2\gamma^2\) otherwise, after applying the weights. Thus the signed matrix agrees with \(2\gamma^2\) times the real part in (4). The Gram matrix summed over all \(2C\) columns is \(T_1 I_h\), \(T_1=4C\gamma^2\). Moreover the near-near and far-far contributions are identical positive semidefinite matrices \(M\) by rotation. Replacing all near atoms by ones with location multiplied by \(1-u\), \(0\le u<1/2\), gives the matrix \[
+(1-u)T_1 I_h+u^2M,qquad \|M\|\le hT_1. \tag{5}
+\] The same formula holds for any combination of nearby near locations with the specified first moment and fixed ordering. Indeed the mixed pairing is linear in the near location on that interval because the far offset moment vanishes.
+
+\subsection*{3. Realizing the atoms with a sparse correction}
+
+Take \(l\) odd in \([Lr,Lr+2]\) and use Lemma 1, with \(L\) a fixed constant so large that \(L>100\) and \(cL>100\) for the constant in (2). Let \(s=20r\), \(b=2^s\), and use the tag space \[
+Z=Z_0\oplus (\mathbb F_2^s\oplus\mathbb F_2^s)_1
+\oplus (\mathbb F_2^s\oplus\mathbb F_2^s)_2.
+\] Write \(H=|P|b\), \(G=\sqrt{|Z|}=Hb\). For this paired space use \(q(t)=t_1\cdot t_2\) for the sum of quadratic pairings and \([t,v]=q(t+v)+q(t)+q(v)\). The transform of §1 on this space is \(G^{-1}\sum_t e(q(t+\beta)) f(t)\). We use a signed symbol sum, in which there is one torus point \(P_{c,i}(t)\) per table entry, \[
+R^0_{c,i}(\beta)=\sum_{t\in Z} e(q(t)+[t,\beta]) D_{P_{c,i}(t)}.
+\] A second kind of table uses \(R^1_{c,i}(\beta)=D_{P_{c,i}(\beta)}\). The index \(i\) runs through the retained stages.
+
+Use two copies \(j=1,2\) of the family of \(2C\) columns of §2. In each copy call the \(j\)th extra pair its own pair, and the remaining extra pair the other pair. Define \[
+E_j(\beta)=1_{\text{second component of tag pair } j\text{ is zero}},
+\quad
+a_j(\beta)= b(g(\beta_0)+\epsilon E_j(\beta)).
+\] For a far row the entries are independent of the other pair. In its own physical pair \((u,v)\) put \(1/2+t\) at \((0,0)\) when \(f=0\), and \(1/2+t'\) when \(f=1\), \(v=0\), \(u\ne0\). All omitted entries are zero. The test \(f\) is evaluated on the physical \(Z_0\) component. Summing first over both extra pairs gives, after division by \(H\) and removal of one sign common to the whole copy, \[
+(1-Tf(\beta_0))D_{1/2+t}+(bE_j-1)Tf(\beta_0)D_{1/2+t'}.
+\tag{6}
+\] Indeed the common sign is \(e(q(\beta_0)+q(\beta_{\rm other}))\). The sum over \(u\ne0\) gives \(bE_j-1\). The sum of absolute coefficient errors from \(\nu_t\) in (6) is at most \(3a_j\).
+
+For a near row use only \((u,v)=(0,0)\) on its own pair. Put the physical near location at \(x\) times the inverse transform, on the remaining paired space, of \[
+1-u_j(\beta),\qquad u_j(\beta)=10^5 h\,a_{3-j}(\beta).
+\] This is independent of its own pair. The inverse transform of \(E_{3-j}\) on the other pair has sup norm at most one, by summing over the one unrestricted component. Lemma 1 gives both \(\|u_j\|_\infty=o(1/h)\) and inverse transform values of \(1-u_j\) in \([1/2,2]\) for all sufficiently large \(r\). Thus all physical near points retain their required order. Divide the symbol sum by \(H\) and remove the same sign as above. The near first moment, after multiplication by \(2^m\), is exactly \((1-u_j)\gamma\) by inversion.
+
+Include the signs of §2 as external row multipliers in these computations. Denote by \(A(\beta)\) the resulting sum of Gram matrices over both copies after the indicated division by \(H\). We have \[
+A(\beta)\preceq 2T_1 I_h,\qquad
+A(\beta)=2T_1 I_h\quad\text{if }a_1+a_2=0. \tag{7}
+\] Here are details of the bound. For a near row the signed sum in general need not have small total variation. Nevertheless its pairing with each single far atom is an affine function of its location throughout the allowed interval, with constant term either zero or \(-2t\) (respectively \(-2t'\)). Its transformed mass before the gain is exactly one, by summation of the constant function, and the transformed first moment is as above. Thus this pairing after the gain has absolute value at most 4, using \(2^m x=\gamma\) and \(t,t'\le x/2\) in the crossing case. Near-near pairings are products of first moments times two. Far-far pairings are bounded directly using (6), (2), and \(|Q(D_x,D_y)|\le 1/2\). Consequently (6) perturbs each entry in one column from the comparison with the ideal far rows by at most \(30a_j\), and the operator norm error per copy is at most \(60Ch a_j\). On the other hand (5) decreases the comparison by at least \(u_j T_1/2\) in the semidefinite order since \(u_j h<1/2\). Summing the two decreases dominates the two errors since \(T_1\ge C/4\). This proves (7). The norm of \(2T_1I_h-A(\beta)\) is also at most \(T_1\) for large \(r\) by these same estimates.
+
+At each exceptional tag (\(a_1+a_2>0\)) factor the positive semidefinite difference as \(2\sum_{k=1}^h w_k w_k^T\) with real column vectors \(w_k\). Add one channel of the second kind per vector per exceptional tag. In the normalized Gram calculation it contributes the ordinary vector \(w_k\) as a real first moment at this tag alone. These channels have effective cost \(1/|Z|\) each in the lift below. Their total effective cost is at most \[
+h(2^{l-2d_0}+2/b)=o(1).
+\]
+
+\subsubsection*{Encoding the signs and powers}
+
+Use an ambient binary stage space \(I\) of polynomial dimension in \(r\). The \(h\) active stages are distinct indices \(i\) with the first \(\log_2 h\) bits listing all binary words once. All other stages are set to zero in every table. Additional bits of each active index record the digits of the original word in §2, as one-hot indicators, and pairwise products of those indicators. Hence the sign in each channel equals \(e(d_c(i))\) for a linear functional \(d_c\). Indeed if the digit phases are \(\mathrm i^{a_j}\) for \(0\le a_j<4\), the second bit of \(\sum a_j\) is the sum of their second bits plus the sum of products of pairs of their lowest bits modulo two. Include a constant bit for the rotation as well. Use \(d_c=0\) in the correction channels.
+
+We record an encoding detail needed later at defective frequencies. Give the channels distinct binary indices of length \(L_c=O(\mathrm{poly}(r))\) (the total number is at most \(4C+h|Z|\)). There exist subsets \(S_i,Z_c\) of a common ground set of arbitrary sufficiently large padded size \(k\), such that \[
+2^{|S_i\triangle Z_c|}=2^{m_0}2^{m_{ic}} . \tag{8}
+\] Here \(m_{ic}=m\) on near rows, zero on far rows, and a common large \(m_{\rm fix}\) in correction channels. Moreover each membership bit of \(S_i\) is affine in the stage index, and each membership bit of \(Z_c\) affine in the channel index. To see this, use the first \(d_s=\log_2 h\) stage bits and a \(d_c'=\lceil\log_2(4C+1)\rceil\) bit channel prefix, assigning separate prefixes to the main channels and a single common prefix to all corrections. Channel suffixes distinguish the latter. These short descriptions determine the exponents since the active stages have distinct initial words and all corrections use one gain. Choose all exponents to be multiples of \(2^{d_s+d_c'}\) before choosing the locations, extending by zero on unused prefixes. This also defines exponents on inactive stages, where every entry is zero. For a choice of \(L_c\) independent of the exceptional supports use the displayed count bound. Expand this shorter array in binary characters of the indicated bits alone. The coefficients are integers. Each character or its negative is twice the exclusive-or of two affine bits, one on each space, minus one. Taking repeated copies gives (8), with \(m_0\) the sum of absolute coefficients.
+
+Define normalized row symbols \(v_{i,c}(\beta)=e(d_c(i))2^{m_{ic}} R^\ell_{c,i}(\beta)/H\), using the appropriate kind \(\ell=0,1\). For the correction channels set the physical values at their sole tag to \(H 2^{-m_{\rm fix}}w_{k,i}\), choosing \(m_{\rm fix}\) large enough that these lie in \([-1/4,1/4]\). The bound on the difference after (7) already bounds \(|w_{k,i}|\le\sqrt{T_1}\) before choosing locations, so no circular choice is needed. We have proved \[
+\sum_c Q(v_{i,c}(\beta),v_{i',c}(\beta))=2T_1 1_{i=i'}
+\tag{9}
+\] for active rows at each tag. For arbitrary tags \(\beta,\beta'\) and active stages, \[
+\sum_c |Q(v_{i,c}(\beta),v_{i',c}(\beta'))|\le C_0 T_1
+\tag{10}
+\] with an absolute \(C_0\). For main channels the moment argument proving (7) applies also to different tags. For corrections use Cauchy--Schwarz on their real first moments.
+
+\subsection*{4. The table lift with a bounded exceptional contribution}
+
+The next construction adapts the Walsh lift in Lepsveridze §§8--9. Its ingredients here include an auxiliary choice of signs to control rows on the exceptional line without positive definiteness. Write \(h_0=|I|\) and take an auxiliary space \(B=\mathbb F_2^b\) with \(b=\lceil 3\log_2 h\rceil\). Here and below \(b\) denotes this auxiliary bit length. For each \(m\in I\) we will choose \(a_m,b_m\in B\). All coordinate pairings on \(B\) are ordinary dot products.
+
+Take a binary field \(W\) whose vector space is identified with \[
+(\mathbb F_2^2)^k\oplus I\oplus I^*\oplus Z\oplus Z\oplus B .
+\] Write the parts of a word as \(z_A,z_M,z_N,z_T,z_Z,z_B\). Use a quadratic extension \(D=W+\theta W\), and denote the orders by \(q_0=|W|\), \(N=|D|=q_0^2\).
+
+\subsubsection*{4.1 Linear system}
+
+Use any binary linear functional \(\tau:W\to\mathbb F_2\) with \(\tau(1)=1\). Fix a cyclically indexed binary basis of \(D\). For \(v,S\in D\) put \((Cv)_j=v_j+v_{j+1}\), \((G_Sv)_j=S_j v_{j+1}\), where the coordinates here are binary. The kernel of \(C+G_S\) is trivial unless \(S=0\), when it is the two constant strings. Indeed a bit equal to one forces the next bit equal to one and the corresponding \(S_j=0\).
+
+For \(\lambda=(a,s)\), \(\gamma=a+\theta s\), and \(w\in W\), put \[
+M_\lambda(w)=aw+\tau(aw)+\theta sw.
+\] For \(u=(h_0,v,\omega)\in D^3\) write \(h_0=h_1+\theta h_2\) and define \[
+C_0u=(h_0,Cv,h_0+v_0),\qquad C'_\lambda u=(0,G_s v+sh_1+ah_2,\gamma\omega).
+\] Here \(v_0\) is embedded as a bit in the field. On \(Y=D^3\oplus D^3\) define \[
+\mathcal M_\lambda(u,u')=(C_0(\gamma u')+C'_\lambda u,\ \gamma u-\gamma^2u'),\qquad
+b_\lambda(w)=((M_\lambda(w),0,0),0).
+\] These are linear in \(\lambda\) over the binary field. For \(\gamma\ne0\), the equation \(\mathcal M_\lambda y=b_\lambda(w)\) has the particular solution \[
+y_w=(u_w,\gamma^{-1}u_w),\quad
+u_w=(M_\lambda(w),\mathbf c_{\tau(aw)},w)
+\] with \(\mathbf c_t\) the constant string. This follows by substitution, using \(s(aw+\tau(aw))+a(sw)=s\tau(aw)\). For \(\gamma\ne0\), in a homogeneous solution \(u=\gamma u'\), \(h_0=0\), \(v\in\ker(C+G_s)\) and \(\omega\) is determined. Thus every right-hand side has exactly one solution for \(s\ne0\) and at most two otherwise. Let \(Q_0(y)\) be the component along 1 of \(\omega\) in \(u\), so \(Q_0(y_w)=w\).
+
+\subsubsection*{4.2 The scalar addresses}
+
+Write \(Z=E'\oplus (E')^*\) using its paired coordinates. Choose the bilinear form \(B_Z(u,v)=u_2(v_1)\) so that \(B_Z(u,u)=q(u)\). For words \(z,u\in W\) set \[
+B_\ell(z,u)=\sum_{j=1}^k z_{j,1}u_{j,2}+z_N(u_M)+
+\begin{cases}
+ B_Z(z_T,u_T)+B_Z(z_Z,u_Z),&\ell=0,\\
+ B_Z(z_T,u_Z)+B_Z(z_Z,u_T),&\ell=1.
+\end{cases}
+\] Let \(C_{z,d,m}\) be the element of \(W\) obtained by replacing \(z_N,z_B\) by \(d,b_m\). Define the functional \[
+A_{z,m}(u+\theta v)=B_0(z,u)+B_1(z,v)+(u_N+v_N)(m)+a_m\cdot (u_B+v_B).
+\] With \(c_0=1,c_1=\theta\) it satisfies \[
+A_{z,m}(c_\ell C_{z,d,m})=B_\ell(z,z)+d(m)+a_m\cdot b_m.
+\]
+
+Start with frequency space \[
+F=W^2\oplus Y^*\oplus Y\oplus D^*\oplus D\oplus I^*,\qquad |F|=N^{15}h_0.
+\] Write a frequency as \((\lambda,\eta_{\rm full},\xi,t,r_0,\sigma)\), and its dual label variables as (address, \(y,\alpha,U,\alpha_U,m\)). For a channel \(c\) of kind \(\ell\), put \(z=Q_0(y)\), \(d=d_c\). Holding the nonaddress variables fixed, use one address per \(w\in W\) with \(w_B=0\), given by the binary linear functional on \(\lambda=(a,s)\) \[
+\alpha(\mathcal M_\lambda y+b_\lambda(w))+\tau(aw)
++\alpha_U(c_\ell\gamma^2U+c_\ell\gamma C_{z,d,m})+A_{z,m}(c_\ell\gamma U).
+\] Two choices of \(w\) with difference \(v\ne0\) are distinguished at \((a,s)=(v^{-1},0)\) since \(M_\lambda(v)=0\) there and \(\tau(1)=1\). At this address take the table entry of §3 at \[
+i=m+w_M+z_M,\quad
+t_{\rm in}=\begin{cases}w_T&\ell=0,\\w_T+z_T+z_Z&\ell=1.\end{cases}
+\] Use it only if the pairs of \(w_A\) outside \(S_i\triangle Z_c\) are zero. Unassigned addresses and inactive stages give zero.
+
+\subsubsection*{4.3 Reading one Fourier row}
+
+For a scalar table \(P_c\) on \(F^*\) define the symbol row \[
+u_c(f)=|F|^{-1}\sum_{x\in F^*}e(x(f))D_{P_c(x)} .
+\] For \(\gamma\ne0\) summing first over \(\alpha,\alpha_U\) gives a factor \(|Y|N\) and forces \[
+y=\bar y+y_w,\quad \mathcal M_\lambda\bar y=\xi,\qquad
+U=C_{z,d,m}/\gamma+r_0/(c_\ell\gamma^2).
+\] Each \(\bar y\) is one branch. The inputs \(a_m,b_m\) do not depend on \(w\), and these equations are solved first for \(y\), then for \(U\). Put \(z_0=Q_0(\bar y)\), so \(z=z_0+w\). The remaining exponent is \[
+\tau(aw)+\eta_{\rm full}(y)+\sigma(m)+B_\ell(z,z)+d(m)+a_m\cdot b_m
++A_{z,m}(r_0/\gamma)+t(C_{z,d,m}/\gamma)+t(r_0/(c_\ell\gamma^2)).
+\tag{11}
+\] Split \(\eta_{\rm full}\) as \(\eta\) in a fixed complement and the functional \(y\mapsto[\zeta,Q_0(y)_T]\). This is a direct-sum coordinate change since \(Q_0\) is onto. Thus \(f=(a,s,\rho,\sigma,\zeta)\) where \(\rho=(\eta,\xi,t,r_0)\).
+
+Let \(o\) have only \(Z\) component, equal to \((z_0)_T+(z_0)_Z\), and put \(w=x+o\), \(z_*=z_0+o\). Then \(m=i+(z_0)_M\), \(z=x+z_*\), and the physical tag becomes \(x_T\) or \(x_Z\) in kinds 0 or 1 respectively. The two tag components of \(z_*\) coincide, so the linear terms in expanding \(B_\ell(x+z_*,x+z_*)\) are identical for the two kinds. The last three terms in (11) have, besides constants, only linear forms in \(x,m,a_m,b_m\) independent of the channel. It follows that (11) equals \[
+\sigma((z_0)_M)+C_c+(\sigma+d+L)(i)+B_\ell(x,x)+\Lambda(x)+[\zeta,x_T]
++ a_m\cdot b_m+\alpha'\cdot a_m+\beta'\cdot b_m ,
+\tag{12}
+\] where \(L,\Lambda,\alpha',\beta'\) are common to the channels and independent of \(\sigma,\zeta\). The scalar \(C_c\) can depend on the branch, the kind, \(\zeta\) and \(d_c\), but is independent of \(i,x,\sigma\). Its dependence on \(d_c\) is only through a linear functional on \(I^*\).
+
+Write the tag part of \(\Lambda(x)\) as \([\beta,x_T]+[\nu,x_Z]\). Summing \(x_M,x_N\) gives \(\pm h_0\). Each free ordinary pair gives twice a sign because \(\sum_{u,v} e(uv+au+bv)=2e(ab)\). The product of the signs over \(S_i\triangle Z_c\) factors into signs on \(S_i\) and \(Z_c\). By (8) the former is an affine character of the index \(i\), the latter of the binary channel index. In kind 0, summing \(x_Z\) gives \(G e(q(\nu))\) and the \(x_T\) sum gives \(R^0(\zeta+\beta)\). In kind 1, \(B_1\) on the tags is \([x_T,x_Z]\) so summing \(x_T\) forces \(x_Z=\zeta+\beta\) with factor \(G^2\), leaving a common sign times \(R^1(\zeta+\beta)\).
+
+For clarity define the weighted rows \(\widetilde u_c=u_c\) in kind 0 and \(\widetilde u_c=u_c/G\) in kind 1. These are formal weights for a later count of coordinates and do not rescale torus points. One branch therefore contributes \[
+A\, r(\sigma)\omega_c\sum_{i\ \mathrm{active}} e(\sigma(i))\epsilon_i
+\,X_{i+(z_0)_M}\,v_{i,c}(\zeta+\beta),\quad
+A=N^{-8}GH2^{m_0},
+\tag{13}
+\] where \[
+X_m=e(a_m\cdot b_m+\alpha'\cdot a_m+\beta'\cdot b_m).
+\] Here \(r(\sigma)\) is a common sign, \(\epsilon_i\) a sign affine character on \(I\), and \(\omega_c\) a product of a sign per kind and characters of the channel index and \(d_c\). All factors except \(r(\sigma)\) and the displayed \(e(\sigma(i))\) are independent of \(\sigma\). The shift \(\beta\) is independent of the channel, \(\sigma\) and \(\zeta\).
+
+When \(s\ne0\) there is one branch. For fixed \((a,s,\rho,\zeta)\) the weighted row has energy \[
+T_0=2hT_1 A^2,
+\] and two such rows pair to zero if \(\sigma+\sigma'\) is nonzero and supported on the first \(\log_2 h\) bits. Indeed (9) reduces this to a sum of a character over exactly one copy of every word in these bits. When \(\lambda=0\) every nonzero frequency has zero row. The sum of assigned symbols over \(w\) is independent of all the nonaddress variables, by translating \(w_M\) and, for kind 1, \(w_T\). The choice of \(a_m,b_m\) changes only the addresses and has no effect on this assertion.
+
+\subsubsection*{4.4 Why two branches cost only a polynomial}
+
+We claim there is one choice of \(a_m,b_m\) such that for every nonzero frequency with \(s=0\) the absolute weighted energy is at most \(P(r)T_0\), with \(P\) a polynomial independent of the padding of \(k\). The bounded number of branches by itself would not justify that claim for an indefinite form.
+
+Choose \(a_m,b_m\) uniformly independently. For a fixed pair of offsets \(\alpha',\beta'\) the signs \(X_m\) are independent over \(m\) and have mean of absolute value \(2^{-b}\). For the mixed pairing of two branches, after ignoring \(A^2\) and overall signs, the required estimate concerns \[
+\sum_{i,j} K_{ij} X_{i+t} X'_{j+t'},
+\quad
+K_{ij}=\epsilon_i'\epsilon_j''\sum_c \omega_c' Q(v_{i,c}(u),v_{j,c}(u')) .
+\] Both sums of stages range over the \(h\) active indices. The paired signs \(X_m,X'_m\) may be dependent at a common \(m\), but pairs for distinct \(m\) are independent. The signs in \(K\) have the forms in (13), absorbing \(\sigma\) into the stage characters. All possible deterministic matrices and shifts and sign offsets are specified by \(\mathrm{poly}(r)\) bits in total. This uses the affine membership property in (8), the two tags \(u,u'\), and the polynomial lengths of the stage and channel indices. In particular this bound does not count one free bit per ordinary pair, or one per channel. The coefficient data in (13) are independent of the random choices, as seen in (11)--(12). By (10) the entries are bounded by \(C_0T_1\).
+
+Terms with \(i+t=j+t'\) cost at most \(h C_0T_1\). For the rest take an even moment \(2m\) and expand. In a product of \(2m\) summands, an underlying index which occurs exactly once supplies a factor of absolute value \(2^{-b}\) in the expectation. If there are \(s\) such indices there are at most \(2m+s/2\) distinct indices in all. There are at most \((4m)^{4m}\) partitions of the slots and each underlying index has at most \(2h\) choices. Thus the moment is bounded by \[
+(C_0T_1)^{2m}(4m)^{4m}(2h)^{2m},
+\] since \((2h)^{1/2}2^{-b}\le1\) and the assignments to distinct indices already include all choices of the original stage pair. Taking \(m\) larger than the polynomial bit count and applying Markov\textquotesingle s inequality at \(8C_0T_1h(4m)^2\) makes the union bound strictly less than one. Single-branch energies are already \(T_0\) by (9). This proves the claim, uniformly in \(k\).
+
+\subsection*{5. Sharing the tables between groups}
+
+Use the splitting \(F=X\oplus Z\) above, with \(X\) holding \((a,s,\rho,\sigma)\). Use \(h\) possible markers \(g\in I^*\) supported on the first \(\log_2 h\) bits. Put \(l'=\log_2(h|Z|)\). We may pad \(k\) to designate \(l'\) bits of \(s\) as a word \(b'\). Let \(K\) be any sufficiently large power of two and \(\mathbb K\) its field.
+
+We recall the short field construction in Lepsveridze, Lemma 3.1. There is a family of \(\kappa\) binary linear injections from \(F\) into \(\mathbb K^2\) with \[
+hK^2/16\le \kappa |X|\le hK^2,
+\tag{14}
+\] where \(\kappa\) is a power of two. At a nonzero image one recovers the aligned word \((a,s,\rho,\sigma+g)\). If \(b'=0\) one recovers \((g,\zeta)\) too. Given \((g,\zeta)\) the image always determines the input and the index.
+
+Indeed identify \(b'\) and the word \((g,\zeta)\) with field elements in a binary field of order \(2^{l'}\). Write \(y'\) for the aligned word with the \(b'\) bits removed. For each ordered basis \((u_j)\) of this auxiliary field form the affine message \[
+\left(y', (u_j^2+b'u_j)_{j=1}^{l'},\ (g,\zeta)+\sum_j e_j u_j\right),
+\] where \((e_j)\) is a fixed basis. The middle span determines \(b'\) because two different parameters with the same span would, by subtracting the maps, have both spans full, impossible for a nonzero parameter. If \(b'=0\) square roots give the basis and then \((g,\zeta)\). If \(b'\ne0\) and \((g,\zeta)\) is given, two possible bases differ by multiples \(c_j b'\) with \(c_j\) binary, and the last entry gives \(\sum c_j e_j=0\), proving uniqueness. Append \(\zeta\) again in the linear part, adding arbitrary constants to these appended bits. Fill all remaining bits of \(\mathbb K\) with arbitrary constants. This is possible for \(\log_2 K\ge\dim F+(l')^2\). Write the resulting element as \(A(f)+B_0\), linear plus constant. For each nonzero \(t\in\mathbb K\) use \[
+J(f)=(tA(f),t(A(f)^2+B_0A(f))).
+\] The first entry alone is injective at fixed choices. Dividing the second by the first gives the affine message, including the padded bits. The stated recoveries now follow, since after recovering the basis and input one gets \(t\) and all constants. The number of bases is \(2^{(l')^2}\prod_{j=1}^{l'}(1-2^{-j})\ge 2^{(l')^2}/4\). Counting markers, bases, constants and \(t\) and retaining a power of two proves (14).
+
+For each index create one group with point labels \(x\in F^*\). In a main channel use the map \(J'(f)=(J(f),\zeta)\) and all coordinates \(P_c(x+z\circ J')\) as \(z\) ranges over the dual of \(\mathbb K^2\oplus Z\). In a correction channel use \(J\) alone with all \(K^2\) dual choices. Set \(V=K^2|Z|\). By §3 total cost is at most \((4C+1)V\).
+
+Write \(d(0)=0\) and \(d(f)=V\sum_c Q(\widetilde u_c(f),\widetilde u_c(f))\) otherwise. We claim the distance powers are \[
+\sum_f d(f)(1-e((x-x')(f)))\quad\text{within a group},\qquad
+\sum_f d(f)\quad\text{between groups}. \tag{15}
+\] Indeed, expand the formal symbols in characters and sum half the quadratic form of their difference over the translating variable. Each self term is diagonal by injectivity. Mixed terms survive only at coincident frequencies in the image. The zeroth term cancels. Within a group the remaining mixed terms are diagonal with the displayed sign. For distinct groups a nonzero coincidence requires matching aligned words and \(s\ne0\) by recovery. In correction channels, even though \(\zeta\) was omitted from the map, nonzero entries on both sides force matching \(\zeta\) since the single active tag must be \(\zeta+\beta\) with the same offset on both sides. Thus we may impose matching \(\zeta\) in every channel. The distinct groups now have different markers, so the total mixed pairing vanishes by §4.3. The division by \(G\) in each of two rows in a correction pairing precisely accounts for its coordinate count \(V/G^2\). This proves (15).
+
+With \(T_*=VT_0\) it follows that \(d(f)=T_*\) for \(s\ne0\), and \(|d(f)|\le P(r) T_*\) otherwise. Also \[
+T_*/\kappa\le 16|F|T_0/h
+=32 h_0 T_1 G^2 H^2 2^{2m_0}/N.
+\] The right side can be made arbitrarily small by padding \(k\), which leaves all the other displayed numerator factors unchanged.
+
+\subsection*{6. Filling the exceptional line}
+
+Concatenating coordinate lists adds the weights in (15). A linear injection of frequency spaces transports weights by zero extension, using the dual map on labels. We use the two graph families of Lepsveridze §9.2 without rescaling. Write \(F=D\oplus Z'\) with the \(D\) coordinate \(a+\theta s\). Put \(J=\lceil P(r)\rceil+2\) and pad \(k\) so that \[
+q_0\ge h J^2,\qquad (2J+2J P(r))T_*\le\kappa/8.
+\] Choose \(J\) distinct \(W\)-lines in \(D\), with representatives \(c_j\ne0\), and let \(O\) be their union. Thus \(|O|\le J q_0\). Enlarge \(F\) to \(D^2\oplus Z'\) leaving the last factor fixed in all the following maps.
+
+For every \(u\notin O\) put \(J\) copies on the graph \((x,ux)\) using \(x=(u/c_j)z\) for the original coordinate \(z\in D\). For every \(v\notin O\) put \(J\) copies on \((x,vx^2)\) using \(x=(c_j/v)z\). These are binary linear injections. A point with \(xy\ne0\) can lie only on the two graphs with \(u=y/x\), \(v=y/x^2\). An exceptional copy of the first kind requires \(v=c_j/z\in c_j W\) and an exceptional copy of the second kind requires \(u=c_j z\in c_j W\). Thus if both graphs are retained all copies are regular. If one graph is retained at most one of its copies is exceptional and the total is at most \((J-1+P(r))T_*\le2JT_*\). If \(x=0\) or \(y=0\) the total is zero, using the zero rows at \(\lambda=0\) even at the common origin of the graphs.
+
+There are at most \(N(1+2Jq_0)|Z'|\) deficient weights, counting the vertical line and the omitted graphs. Each deficit \(w\) is in \([0,\kappa/8]\) by the padding. Add \(\kappa\) real coordinates modulo one to raise a given weight at \(f\) by \(w\). Give each group a distinct character of a binary space of order \(\kappa\) and take its list of signs times \(e(x(f))\sqrt{2w/\kappa}/2\). The differences have absolute value at most \(1/2\), and (15) follows directly because different characters disagree on half the entries. Thus the spectrum is constant \(2JT_*>0\), giving \(\kappa N^2|Z'|\) distinct equilateral points.
+
+The cost is at most \[
+2JN(4C+1)V+\kappa N(1+2Jq_0)|Z'|=O(JCNV)
+\] since \(\kappa N|Z'|=\kappa|F|\le hV\), \(N=q_0^2\) and \(q_0\ge hJ^2\). The point count is at least \(hNV/16\) by (14). For example the displayed upper bound on cost is at most \(13JCNV\), since \(J\ge 2\), \(C\ge 1\), and \(q_0\ge hJ^2\). Their ratio to the dimension tends to infinity because \(h\ge 5^r/2\), \(C=4^r\), and \(J\) is polynomial in \(r\). For fixed \(r\) and padding, the construction works for every sufficiently large power of two \(K\). The dimension bound scales by four upon doubling \(K\). Taking the largest such \(K\) whose bound fits a prescribed large dimension and padding with zero coordinates loses at most a constant factor. This proves (1).
+
+\subsubsection*{Quantitative form}
+
+All choices can be made with threshold dimension at most \(2^{2^{O(r)}}\). The tag dimension is \(O(r^2)\) by §3. Both the full stage index and the full channel index have length \(O(r^2)\). However, in (8) only \(d_s+d_c'=O(r)\) bits are needed. In particular the quadratic bits used for the signs impose no divisibility on gains. Put \(M=2^{d_s+d_c'}\). The mask expansion has at most \(M\) coefficients, each no larger in modulus than the largest exponent.
+
+For the ordered intervals in §2 traverse each column backwards in levels \(j=1,\ldots,h\). Take the near exponent at level \(j\) to be \(jM'\) and take \(t'=2^{-jM'}\) on a far level. Use the least multiple \(M'\) of \(M\) exceeding \(2l+10\). Since \(t=t'\epsilon/(1-\epsilon)\), successive intervals are separated. The correction exponent can be chosen at most \(M+O(r^2)\) since \(\log H=O(r^2)\). Thus \(m_0\) and the required number \(2m_0\) of mask coordinates are at most \(2^{O(r)}\).
+
+The padding requirements of §§5--6 can now be met with \(k\le 2^{O(r)}\) since the logarithm of the numerator in the bound on \(T_*/\kappa\) is \(O(m_0+r^2)\) and \(J\) is polynomial in \(r\). Therefore \(\log N=O(k+r^2)\) and the first permissible \(K\) has \(\log K=O(k+r^4)\). The dimension estimate in §6 gives the asserted threshold. Take \(r\) to be the integer part of a sufficiently small positive constant times \(\log\log d\). The ratio is bounded below by a positive constant times \((5/4)^r/J\), hence by \((\log d)^c\) for some absolute \(c>0\) and all sufficiently large \(d\).
+
+\end{document}

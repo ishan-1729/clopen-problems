@@ -1,6 +1,6 @@
 # Five fourth powers of integral matrices in size two
 
-[Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#additive-number-theory) · [CP-002 ledger](../../LEDGER.md#cp-002) · [Verification](../../docs/verification.md)
+[Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#cp-002) · [CP-002 ledger](../../LEDGER.md#cp-002) · [Verification](../../docs/verification.md)
 
 **CP-002** · ✅ Full Lean proof · v1 · 29 December 2026
 
@@ -31,6 +31,9 @@ From the repository root, run `bash verify.sh matrix`. The [replay script](lean/
 To rebuild the manuscript, run the following commands from this directory with TeX Live.
 
 ~~~sh
-pdflatex -no-shell-escape -halt-on-error paper/matrix-fourth-powers.tex
-pdflatex -no-shell-escape -halt-on-error paper/matrix-fourth-powers.tex
+out=$(mktemp -d)
+for pass in 1 2; do
+  pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory="$out" paper/matrix-fourth-powers.tex
+done
+cmp "$out/matrix-fourth-powers.pdf" matrix-fourth-powers.pdf
 ~~~

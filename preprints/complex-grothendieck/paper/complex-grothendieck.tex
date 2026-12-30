@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\paperTitle}{Strict separation at every finite complex Grothendieck order}
+\newcommand{\shortTitle}{Complex Grothendieck constants}
+\newcommand{\plainTitle}{Strict separation at every finite complex Grothendieck order}
+\newcommand{\paperVersion}{1}
+
+\colorlet{green}{ink}\colorlet{lake}{ink}\colorlet{navy}{ink}
+\newcommand{\sectiontitle}[1]{\subsection*{#1}}
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\displayfit}[1]{\par\noindent\makebox[\linewidth][c]{\fitmath{#1}}\par}
+\fancyhead[L]{\small\scshape \shortTitle}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={\plainTitle},pdfauthor={},
+  pdfsubject={Mathematics preprint, version \paperVersion}}
+
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v\paperVersion\par}
+\vspace{2mm}
+{\LARGE\bfseries\raggedright\color{ink} \paperTitle\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} For each fixed positive integer \(d\), optimizing over unit vectors in complex dimension \(d\) yields a strictly smaller Grothendieck constant than optimizing over all dimensions. The two matrix sizes remain unrestricted. The appendix gives the compactness argument for the limiting pair.
+
+\subsection*{1. Statement and two elementary bounds}
+
+Use the notation \(K,V(A),B(A)\) of the appendix. For every positive integer \(d\), let \(V_d(A)\) be the maximum with all unit vectors in \(\mathbb C^d\), and let \[
+                         K(d)=\sup_{A\ne0} V_d(A)/B(A)
+\] over all nonzero finite complex rectangular matrices of arbitrary sizes.
+
+\textbf{Theorem.} For every finite \(d\ge1\), \(K(d)<K\).
+
+This strengthens finite matrix nonattainment. It excludes sharpness even along a sequence of matrices of unbounded sizes in fixed vector dimension. It leaves open the values of the constants and strictness between consecutive finite orders.
+
+Write \(\lambda=1/K\). We require \[
+                         7\pi/32<\lambda<9\pi/16-1 .           \tag{1}
+\] The first inequality follows from \href{https://doi.org/10.1007/BF02790792}{Haagerup, \emph{A new upper bound for the complex Grothendieck constant}}, whose bound is less than \(1.41\) (also \href{https://webusers.imj-prg.fr/~gilles.pisier/grothendieck.UNCUT.pdf\#page=22}{Pisier, (4.2)}). We include a direct argument for the second.
+
+In \(L^2\) of \(n\) independent standard circular complex Gaussians let \(P\) project onto the complex-linear forms, and put \(c=3/20\). For phases \(F,G\) write \(h=(F+G)/2,\ k=(F-G)/2,\ a=\|Ph\|_2\). Then \[
+ \operatorname{Re}\langle F,(P-cI)G\rangle
+       \le c+a^2-2c\|h\|_2^2 .
+\] For \(a\le3/5\) the last expression is at most \(c+(1-2c)(3/5)^2\). Otherwise write \(Ph=aZ\) with \(Z\) standard circular and \(r=|Z|\). Use \(a^2=2\operatorname{Re}\langle aZ,h\rangle-a^2\). Maximizing pointwise over \(|h|\le1\) gives \[
+ c+a^2-2c\|h\|_2^2
+ \le -c+2a\mathbb E r-a^2+\mathbb E (2c-ar)_+^2/(2c)
+ \le -c+\pi/4+\frac{4c^3}{3a^2}.
+\] Here \(\mathbb E r=\sqrt\pi/2\) and the density of \(r\) is bounded by \(2r\). Divide either bound by \(1-c\) to obtain a number strictly less than \(9\pi/16-1\), using \(3.14<\pi<22/7\).
+
+The vector test for \(P-cI\) with the normalized Gaussian vector on both sides has value \((\mathbb E\|X\|)^2/n-c\to1-c\), by unitary symmetry and the law of large numbers. The matrix inequality applies to this test by approximation with simple unit-vector-valued functions. Indeed on a finite partition the bilinear form gives an ordinary matrix, and the tests converge in \(L^2\) with \(P-cI\) bounded. This proves (1).
+
+\subsection*{2. The sphere and the rounding pair}
+
+Assume \(K(d)=K\), with \(d\ge2\) by (1). Let \(\sigma\) be probability Haar measure on the unit sphere in \(\mathbb C^d\). Choose matrices \(A_l\) with \(V_d(A_l)=1\), \(B(A_l)\to\lambda\) and maximizing configurations \(u_i,v_j\). Average the form \[
+           \sum_{ij} (A_l)_{ij}\overline{F(Uu_i)}\,G(Uv_j)
+\] over Haar \(U\in U(d)\) and take its Hermitian part to define \(\langle F,T_l G\rangle\). The \(L^2(\sigma)\) operator norm is bounded by \(K B(A_l)\), by using the functions of \(U\) in the two families as Hilbert vectors of norms \(\|F\|_2,\|G\|_2\). Take a weak operator subsequential limit \(T\). This is a self-adjoint contraction commuting with the unitary action. It satisfies \[
+     |\langle F,TG\rangle|\le\lambda\quad (|F|,|G|\le1),\qquad
+     T v_j=v_j
+\] where the last notation denotes each linear coordinate function \(v\mapsto v_j\). Indeed the sum of the coordinate quadratic forms is one, equal to the sum of their squared norms, forcing equality for each.
+
+Use the graded product, circle weights, tensors, and coefficient set \(\mathcal C\) constructed in §2 of the appendix. Its compactness and mean-coefficient construction depend only on the definition of \(K\) and \href{https://arxiv.org/pdf/2610.16180v2\#page=8}{Jones, Theorem 3.5 and Lemma 3.7}. In particular there is a law on \(\mathcal C\) with mean coefficients \(\lambda\mathbf1_{j=1}\). Every element is realized by disk-valued weight-one functions \(f,g\) with \(c_j=\mathbb E\overline{P_j f}P_jg\) in graded degree \(j\). Only odd degrees occur, by rotation through \(\pi\).
+
+For each \(j=2s+1\) form the unit tensor function on the sphere \[
+              M_j(v)=v^{\otimes(s+1)}\otimes\bar v^{\otimes s},
+ \qquad \tau_j=\langle M_j,T M_j\rangle_{L^2(\sigma)}
+\] using the sum over tensor entries. Thus \(|\tau_j|\le1\), \(\tau_1=1\). The expected spherical score of \(F(v)=f(X(v)),\ G(v)=g(X(v))\) is \[
+            \mathbb E\langle F,TG\rangle=\sum_j c_j\tau_j.      \tag{2}
+\] For finite Haar operators this follows from the covariance formula in the appendix, since the tensor inner product is \(e^{i\theta}r^j\) for \(\langle u,v\rangle=re^{i\theta}\). It passes to the limit by weak operator convergence, uniform boundedness and absolute summability.
+
+Under the coefficient law the expected real part of (2) is \(\lambda\), the maximum allowed. Select a sequence attaining equality with \(\operatorname{Re}(c_1-c_3)>7\pi/32\), possible by (1) and the mean coefficients. Round a realizing pair to phases as in the appendix, preserving all coefficients in expectation. Thus one may fix weight-one phases \(f,g\) attaining equality in (2) with \[
+                       \operatorname{Re}(c_1-c_3)>7\pi/32.
+\] For almost every collection of arrays the score is \(\lambda\). In particular \(TG=F|TG|\) and \(TF=G|TF|\) almost everywhere, by optimizing the first and second tests separately.
+
+We record that \(T\) cannot fix all entries of \(M_3\). Otherwise \(\tau_3=1\) and using \(f=g=Z/|Z|\) on one grade-one circular coordinate in (2) gives a score at least \(2(\pi/4+\pi/32)-1>\lambda\). Indeed the squared coefficients in degrees one and three are \(\pi/4,\pi/32\), by projection onto \(Z\) and \(Z(2-|Z|^2)/\sqrt2\), with all squared coefficients summing to one.
+
+\subsection*{3. Response at one site}
+
+Set \(e=(1,0,\ldots,0)\). Write \(Y\) for all independent tensor arrays, using full tensor powers for complex blocks. The finite response \(R_l(Y)=(T_l G)(e)\) is defined by the Haar formula, conditioning each first evaluation point to equal \(e\). Explicitly, each term averages \(G\) over the orbit of the corresponding second point under the stabilizer of \(e\), with the appropriate coefficient, also including the adjoint terms. Thus it is a finite linear combination of spherical averages. Let \(R(Y)\) denote the corresponding limiting response.
+
+For precision, rotating the arrays by the induced orthogonal maps \(\Gamma_U\) gives \(X(v;\Gamma_U Y)=X(Uv;Y)\). These maps preserve their product Gaussian law. Consequently \(R_l(\Gamma_UY)=(T_lG)(Ue)\) almost everywhere. The map \(R\mapsto R(\Gamma_UY)\) is an isometry into the joint \(L^2\) of \(Y,U\) and has closed range. Weak operator convergence, applied to simple tensors and then by density, gives a weak limit \((TG)(Ue)\) in that range. This defines \(R\) unambiguously in \(L^2\) and gives \(R=f(X(e))|R|\) almost surely. The analogous identity holds on interchanging \(f,g\).
+
+When we scale any finite collection of entire Gaussian blocks by a common \(s\ge1\), the resulting law is equivalent to the original and remains rotation invariant. This also works for scaling one row after a fixed unitary change among finitely many grade-one blocks. For the scaled law \(\gamma_s\) we have \[
+            \int |R|^2\,d\gamma_s\le1,\qquad
+            \int |R_l|^2\,d\gamma_s\le\|T_l\|^2.               \tag{3}
+\] Indeed the response identities still hold by equivalence, so one may integrate over \(U\) and use the operator norms and \(|G|=1\).
+
+One elementary consequence will be used repeatedly. If \(R\) is polynomial in the perpendicular entries of one row, with all other variables fixed, it is constant in those entries almost everywhere. This holds also on any measurable subset of the other variables where such polynomial behavior occurs. Write the row as \((x,z)\) with \(x\) its value at \(e\) (one real or one complex coordinate), \(z\) the rest. A polynomial of degree \(k\) in \(z\) with nonvanishing leading term has conditional second moment under \(z\mapsto sz\) asymptotic to a positive multiple of \(s^{2k}\). On a fixed bounded set of \(x\) the scaled density has a lower bound of order \(s^{-2}\) or better. By Fatou and (3), degree \(k\ge2\) on any positive-measure set is impossible. An affine function cannot take values almost everywhere in the single ray \(f(X(e))[0,\infty)\) unless it is constant. This excludes degree one.
+
+\subsection*{4. Fourier incidence and the product with shared variables}
+
+Enumerate whole Gaussian blocks as in the appendix. For a finite prefix fix the remaining arrays, called the tail. The finite collection of tensor arrays has real Euclidean space \(Y\). For a site \(v\) on the sphere let \(L_v:Y\to E\) denote evaluation in these blocks. Write \[
+              Y=L_e^* E\oplus Z,\qquad Z=\ker L_e,\qquad y=L_e^*x+z .
+\] Here \(e\) is the first unit vector in the underlying complex space. At this site the phase \(f\) becomes a function \(f_0(x)\) independent of \(z\). Write \(R(x,z)\) for the section of the response at \(e\). Thus \[
+                   R=f_0(x)|R|.                                  \tag{4}
+\] Fourier transforms use the real scalar product. In frequency variables \((k,\omega)\in E\oplus Z\), put \[
+                 \mathcal I=\bigcup_{\|v\|=1}L_v^*E .
+\] This cone is closed since \(L_v L_v^*=I\) and the sphere is compact.
+
+For almost every tail \(R\) has polynomially weighted square integrability and its Fourier transform \textbf{annihilates every compactly supported smooth test vanishing on \(\mathcal I\)}. For the first assertion, dilate the whole finite prefix by \(s\ge1\) and use the row scaling estimate (3). The Gaussian density on the ball of radius \(s\) is bounded below by \(c s^{-\dim Y}\), so \[
+         \mathbb E_{\rm tail}\int_{|y|\le s}|R(y)|^2\,dy \le C s^{\dim Y}.
+\] Summing dyadic shells gives the assertion, with a deterministic polynomial weight. The same estimate is uniform for the approximating Haar operators. For each such operator the response is a superposition of pullbacks \(g_v(L_v y)\) of bounded sections at sites \(v\). The Fourier transform of each pullback has the stated property by using product coordinates with \(L_v\) the first projection. This assertion passes to the weak limit after integration against a bounded measurable function of the tail. Indeed the inverse Fourier transform of the test is Schwartz. On a fixed ball weak Gaussian \(L^2\) convergence applies after dividing out the positive density, and the dyadic estimate controls the complement uniformly. Now use a countable dense set of tests vanishing on the cone, on each compact support box, to obtain the almost sure conclusion. Conjugation has the same property since the cone is centrally symmetric. This gives more than support containment, by excluding derivatives normal to the cone wherever its smooth geometry is used.
+
+\subsubsection*{4.1. Higher-grade frequencies}
+
+Suppose \(\omega\) has a nonzero entry in a block of grade at least two at some point of \(\mathcal I\). On a neighborhood of this \(\omega\), the associated \(k\) is a smooth function \(b(\omega)\) on the cone, extending smoothly off it. Here are details. In a complex block the adjoint is a scalar times the conjugate evaluation tensor. In a real block one can use the full real space of Hermitian tensors on \((\mathbb C^d)^{\otimes p}\), with inner product the real trace pairing, for grade \(2p\). In either case the perpendicular part records all entries except the one with every index equal to \(1\). A nonzero perpendicular block implies some \(v_l\ne0\) with \(l\ne1\). Its all-\(l\) entry is nonzero. Dividing the entry with a single \(l\) replaced by \(1\) by that all-\(l\) entry yields \(v_1/v_l\) or its conjugate. Both entries belong to the perpendicular part. This ratio reconstructs each block\textquotesingle s missing all-\(1\) entry from one entry with a single \(l\), multiplying by the ratio or its conjugate. For real blocks take real parts in the extension. This works even at \(v_1=0\).
+
+In this neighborhood the partial transform in \(z\) therefore has the form \[
+              \widehat R_z(x,\omega)=e^{i\langle b(\omega),x\rangle}S(\omega)
+\] with a distribution \(S\). Indeed the full transform acts only on the restriction of a test to the graph, by the annihilation property. On a relatively compact neighborhood one can extend a test from the graph by multiplying by a smooth cutoff equal to one near the graph. The formula for \(\overline R\) has the same exponential factor. From (4) we have \(R=f_0^2\overline R\), so after partial transformation and cancellation, \(S=f_0(x)^2 S'\) for almost all \(x\). To justify the almost-everywhere assertion one may first test against a countable dense collection in the \(\omega\) variable, using the polynomially weighted \(L^2\) estimate and Fubini. If \(f_0^2\) is nonconstant this forces both distributions to vanish on the neighborhood. Thus a nonconstant \(f_0^2\) leaves only grade-one perpendicular frequencies.
+
+\subsection*{5. Elimination of higher grades}
+
+Here and below, a tempered distribution whose Fourier support in a specified group of variables is zero-frequency only is polynomial in those variables, with distribution coefficients in the others. One proof applies a sufficiently large power of each frequency coordinate to annihilate the transform. A distribution of finite order supported on the zero plane is killed by this multiplication, by inserting a cutoff in a shrinking neighborhood of the plane and using Taylor\textquotesingle s formula. Inverse transformation gives vanishing derivatives of a fixed order. For locally square-integrable functions, testing and Fubini give ordinary polynomials on almost every corresponding section. This observation also works after a fixed real linear coordinate change.
+
+The law of \(f^2\) is uniform on the circle by its rotation weight two. For almost every full array the sections of \(f^2\) are nonconstant for all sufficiently large prefix lengths. In fact the largest atom of the law on a section tends to zero almost surely. Partition the circle into \(m\) equal arcs. Conditional probabilities of membership given the remaining arrays converge to \(1/m\) by the reverse martingale theorem and the independent tail law. Apply this for every \(m\). The section law in question is exactly the conditional law because the prefix evaluations are independent of the tail.
+
+By §4.1, on every sufficiently large such section the response is polynomial in the perpendicular variables of every higher-grade block. Apply the last observation of §3 to each fixed row on these sections, for each prefix length. Membership in the event of a nonconstant \(f^2\) section depends only on the tail. Thus \(R\) is independent of the perpendicular entries of every higher-grade row, meaning it is measurable without them, modulo null sets.
+
+We give the tensor consequence in a form that will also apply to ordinary grade-one rows. Define \[
+                       S_j=\lim_l (T_l M_j)(e)
+\] entrywise, using the same stabilizer formula. These limits exist. Indeed by equivariance \((T_l M_j)(Ue)\) is obtained from \((T_l M_j)(e)\) by the unitary tensor action of \(U\), so weak convergence in \(L^2\) implies weak, hence ordinary, convergence of these finite arrays by applying the inverse action and integrating. The arrays \(S_j\) are symmetric separately in holomorphic and antiholomorphic slots, invariant under the stabilizer of \(e\), and contracting a holomorphic with an antiholomorphic slot gives \(S_{j-2}\) since \(\|v\|^2=1\). We have \(S_1=e\).
+
+Suppose the Hermite expansion of \(g\) has a nonzero coefficient of total grade \(j\ge3\) using a row whose perpendicular entries are absent from \(R\). Use the complex Wick basis in each circular variable and the real Hermite basis in weight-zero variables. This forces \(S_j\) to have no perpendicular entry in any tensor slot belonging to that row. Here is the verification. A monomial of the basis uses some number of copies of each evaluation and its conjugate, with the real blocks using just copies of the real evaluation. Project onto the corresponding array chaos, prescribing these orders separately in every block and separately in the holomorphic and antiholomorphic variables of each circular block. The projection of \(g(X(v))\) is exactly that coefficient times the normalized Wick product of those evaluations. Its coefficient tensor is the product of their evaluating tensors, symmetrized in repeated copies of the same kind, which leaves the product unchanged. These facts follow by expanding the Gaussian Wick exponential, or taking the top-degree parts and subtracting all contractions. The substitution by the unit evaluation preserves the chaos degrees and the norm. No other basis monomial has the same list of orders. The product tensor is \(M_j(v)\) with slots reordered, since the total circle weight is one. On real weight-zero blocks the real tensor space of Hermitian matrices complexifies to the whole matrix space, so the same identification holds there. Applying \(T_l\) and evaluating at \(e\) changes \(M_j\) to \((T_l M_j)(e)\), and weak convergence of the responses proves the assertion with \(S_j\). Absence of the perpendicular variables means that the block tensor is supported on copies of its sole evaluation direction at \(e\), whose slots are all first-coordinate directions.
+
+Separate symmetry now forces all slots of at least one kind to be supported on \(e\). Invariance under the unitary acting as the identity on \(e\) and as a common phase on \(e^\perp\) forces the same for the other kind. Thus \(S_j\) is proportional to \(M_j(e)\), with scalar one by contraction to \(S_1\). Contracting to \(S_3\) and using equivariance forces \(T M_3=M_3\), excluded in §2.
+
+A higher-grade block can occur in a weight-one coefficient only in total grade at least three. Hence \(g\) uses grade-one blocks alone. Applying the argument to \(TF\) in place of \(TG\) proves the same for \(f\). We can therefore discard all other blocks from the arrays.
+
+\subsection*{6. Two independent directions in grade one}
+
+We have reduced the input \(g\) to grade-one blocks only in §5. Apply the first part of §4 to this reduced response.
+
+At a remaining point with \(\omega\ne0\), the grade-one perpendicular rows form a complex rank-one matrix \(\omega=\xi\eta^*\), with \(\xi\) a nonzero vector in the grade-one coordinate space and \(\eta\in\mathbb C^{d-1}\) nonzero. The frequency \(k\) lies in the complex line of \(\xi\), with no higher-grade entries. Indeed the presence of any nonzero perpendicular frequency requires \(v\) not parallel to \(e\), so a higher-grade block with zero perpendicular part contributes zero everywhere. Call the line of \(\xi\) the row direction of \(\omega\). It depends smoothly on \(\omega\) on a chart by using any nonzero column.
+
+Suppose \(f_0^2\) is nonconstant and the union of the Fourier supports of \(R,\bar R\) has two distinct row directions off \(\omega=0\). We claim that there is a constant \(c\) of modulus one such that \[
+              \operatorname{supp}\mathcal F(R-c\bar R)
+                            \subset\{\omega=0\}.                 \tag{5}
+\] Write \(P=\mathcal F R,\ Q=\mathcal F\bar R\) on the full variables. The identity \[
+           R(x,z)\bar R(x,w)=\bar R(x,z)R(x,w)
+\] follows from (4). It implies \[
+                       P\otimes Q=Q\otimes P                     \tag{6}
+\] locally on every pair of nonzero perpendicular frequency charts with distinct row directions.
+
+We justify (6) carefully. Take small relatively compact perpendicular charts around the two frequencies, choosing nonzero columns and keeping the two resulting complex lines uniformly separated. On the supports in these charts \(k,k'\) lie in the respective lines. Thus \(|k|+|k'|\le C|k+k'|\). The Fourier transform of the displayed physical-space identity says the pushforwards of the two tensor products by \[
+      (k,\omega,k',\omega')\longmapsto(k+k',\omega,\omega')
+\] are equal on these charts. To prove this statement, first multiply each full transform by a smooth \(k\)-cutoff \(\chi(k/M)\) equal to one near zero, with \(\chi\) real and even. The corresponding functions converge to the originals in a polynomially weighted \(L^2\) norm by the approximate identity in \(x\). For instance translations on this weighted space are strongly continuous and their norms grow at most polynomially, so Schwartz convolution gives convergence. Products in the shared variable converge as tempered distributions by Cauchy--Schwarz, since for each \(x\) the two remaining variables are integrated separately against rapidly decaying weights. With the cutoffs the common-variable product corresponds to the indicated pushforward up to the same Fourier normalization. Indeed for tests with compact perpendicular frequency support one can insert additional smooth cutoffs identically one there separately in \(\omega,\omega'\) since the \(z,w\) variables are disjoint. All spectra are then compact, and Fourier inversion for compactly supported distributions proves the formula directly by taking their tensor product. Finally the bound on \(|k|+|k'|\) makes the pushforward proper over compact tests on the given charts, and the cutoffs are eventually one in a neighborhood of the relevant support. This proves the pushforward equality.
+
+It remains to undo addition. The two lines give smooth linear recovery of \(k,k'\) from their sum on the support, by projecting onto the span of the two chosen columns and solving for the two coefficients by the inverse Gram matrix. For any compact test in the two original frequency variables substitute these recovered vectors, adding cutoffs in the sum and perpendicular variables equal to one on the image of its support. The pullback of this test agrees with the original on the incident pairs with only grade-one frequencies. The annihilation property in §4 applies to any compact test vanishing on those pairs. Indeed it extends to tensor products by applying it first to one test variable, leaving a smooth function vanishing on the other cone, and then to that variable. The recovered pullback can be cut off at large \(k,k'\) by the same properness estimate. Thus the pushforward equality proves (6).
+
+On two such charts where the restrictions of \((P,Q)\) are both nonzero as pairs, (6) implies the two pairs of distributions are proportional to one common nonzero vector in \(\mathbb C^2\). To see this, test on the first chart with any function giving a nonzero pair of values. Every test on the second then gives a pair collinear with it. Reverse the roles. Any other point in the union of supports away from \(\omega=0\) has line distinct from at least one of these two anchor directions. Comparing on arbitrarily small neighborhoods with one anchor shows the same proportionality throughout. Conjugation and reflection of frequencies interchange \(P\) and \(Q\), so the common vector has entries of equal modulus. This proves (5).
+
+\subsection*{7. Passing from one line per section to a deterministic line}
+
+For an integer \(m\) let \(E_m\) be the event that \(R\) varies as a function of the first \(m\) rows\textquotesingle{} perpendicular entries with everything else fixed, including all \(x\) coordinates. Formally the conditional variance over those entries is positive. These events increase modulo null sets. Their union has positive probability, since otherwise \(R\) would be independent of every perpendicular row and §5 would make \(g\) linear in the grade-one coordinates. No mean-zero linear Gaussian variable has modulus one. Fix \(m\) with \(\Pr(E_m)>0\).
+
+Given the tail past \(n\ge m\), the conditional probability of \(E_m\) tends to \(\Pr(E_m)\) almost surely. The maximal atom of \(f_0^2\) tends to zero by §5. Hence on almost every sequence of tails, for all sufficiently large \(n\) this conditional probability exceeds the maximal atom. On such a section the case (5) of §6 is impossible. Indeed (5) makes \((1-c\overline{f_0}^2)R\) polynomial in \(z\). For almost every \(x\) with \(f_0(x)^2\ne c\), the section of \(R\) itself is polynomial in \(z\). By §3 it is constant in each of those perpendicular rows on the set of polynomial sections. This statement applies even if \(c\) varies with the tail, since polynomiality in each row can be tested measurably by vanishing derivatives of some order in the distribution sense using countably many test functions. Thus the conditional probability of \(E_m\) could be no larger than that atom. The same reasoning excludes Fourier support only at \(\omega=0\).
+
+Consequently, for almost every sequence of tails and all sufficiently large \(n\), the perpendicular Fourier support of the section off zero has exactly one row direction \(\ell_n\subset\mathbb C^n\). It is measurable in the tail, since nonvanishing of the transform on a given open set is detected by a countable dense family of test functions. Open conditions on the row line can be tested on the nonzero column charts of §6.
+
+We spell out consistency because the line initially depends on the entire remaining array. For a section with this line, the perpendicular spectrum is contained in the linear subspace of matrices with columns in \(\ell_n\). Thus in physical space it is polynomial in all perpendicular directions orthogonal to that subspace, with coefficients depending on the other variables. On restricting to almost every shorter section of length \(r<n\), the perpendicular spectrum there lies in the subspace with columns in the projection of \(\ell_n\) to the first \(r\) coordinates. Indeed any direction in the first \(r\) perpendicular rows orthogonal to that projection is still orthogonal after extending it by zeros. The vanishing of sufficiently high derivatives in these directions passes to almost every shorter section by Fubini, using a basis of the subspace. This argument is made for each fixed outer tail, then integrated. The required directions can be chosen measurably by ordinary finite-dimensional orthogonalization.
+
+For every fixed \(r\ge m\) the projection onto the first \(r\) coordinates must be nonzero eventually, almost surely. Otherwise the section of length \(r\) would have only zero perpendicular frequency and would be constant in those perpendicular entries by §3. More precisely, this implication holds on the event of a zero projection at length \(n\), so it forces \(\Pr(E_m\mid\text{tail past }n)=0\) there. This is impossible for large \(n\). Moreover the projected lines are eventually equal as \(n\) increases, since any two sufficiently large lengths with nonzero perpendicular spectrum have consistent lines. This eventual value is measurable in the independent tail sigma field and hence deterministic. Denote it by \(L_r\). They are consistent under projection.
+
+For each fixed \(r\ge m\) the spectrum of almost every section of length \(r\) therefore lies in the subspace with columns in \(L_r\). Polynomiality and §3, after a deterministic unitary change in these \(r\) rows, remove every perpendicular row direction orthogonal to \(L_r\). Equivalently, if \(a\) is any finite unit vector orthogonal to the corresponding \(L_r\) after zero padding, the response does not use the perpendicular part of the row in direction \(a\). The row convention here identifies the frequency direction with the corresponding physical direction by the real Euclidean inner product on complex rows.
+
+The subspace of finite row directions so removed has codimension one in the space of finitely supported sequences, by consistency of the \(L_r\). Its closure has codimension at most one in \(\ell^2\). Apply the tensor consequence in §5 after each finite unitary row change. In every degree at least three, all Hermite tensors of \(g\) vanish on any slot in the removed subspace (with conjugation in conjugate slots). By continuity they vanish there also on its closure. Thus only one complex Gaussian coordinate can occur in those degrees. In degree one an additional complex-linear form in independent coordinates would be unbounded conditionally on that one coordinate, contrary to \(|g|=1\). If the closure were the whole space, \(g\) would be linear, also impossible. Hence \(g\) depends on one grade-one circular Gaussian coordinate.
+
+\subsection*{8. The scalar obstruction}
+
+Project \(f\) by conditional expectation onto that coordinate \(Z\). This preserves \(c_1,c_3\), since the corresponding projections of \(g\) depend on \(Z\) alone. It also preserves weight one and the disk bound. Thus the two functions have the form \((Z/|Z|)F(t)\) and \((Z/|Z|)G(t)\), where \(t=|Z|^2\) and \(|F|,|G|\le1\). Put \(u=2-t\) and use probability measure \(\nu\) of density \(t^{1/2}e^{-t}/\Gamma(3/2)\) on \((0,\infty)\). Projection onto \(Z\) and \(Z(2-t)/\sqrt2\) gives \[
+       c_1-c_3=\frac{\pi}{4}\langle F,M G\rangle_\nu,\qquad
+       M=1\otimes1-\tfrac12 u\otimes u .
+\] Here \(v\otimes v\) is the rank-one operator \(h\mapsto v\langle v,h\rangle\). Let \(h=M1=(2+t)/4\) and \(A=\int h^{-1}d\nu\). The self-adjoint operator \(h^{-1/2}M h^{-1/2}\) has eigenvalue one on \(\sqrt h\) and, by the trace, its other nonzero eigenvalue is \(8-7A\). Indeed \(u=4(1-h)\) and \(\int h\,d\nu=7/8\). By Jensen \(A\ge8/7\), and \(A\le136/107<9/7\). For the latter, integrate \[
+ \frac4{2+t}\ \le\
+ \frac{4+2t\big((4t^2-28t+35)/107\big)^2}{2+t}.
+\] The right side is a polynomial of degree four with integral \(136/107\) by \(\int t^j d\nu=(3/2)_j\). The weighted operator therefore has norm one. Cauchy--Schwarz gives \(|c_1-c_3|\le(\pi/4)\int h\,d\nu=7\pi/32\), contradicting §2. \(\square\)
+
+\section*{Appendix. The compactness argument}
+
+Use the Hermitian inner product conjugate-linear in the first argument. For a nonzero finite complex matrix \(A\) define \[
+ B(A)=\max_{|z_i|=|w_j|=1}\operatorname{Re}\sum_{ij} A_{ij}\overline{z_i}w_j,
+ \qquad V(A)=\max_{\|x_i\|=\|y_j\|=1}\operatorname{Re}\sum_{ij}A_{ij}\langle x_i,y_j\rangle,
+ \] and put \[
+K=\sup_{A\ne0}\frac{V(A)}{B(A)}
+\] over all finite matrix sizes and unrestricted complex Hilbert spaces. Overall phase rotation allows absolute values instead of real parts.
+
+We use finiteness of \(K\) from \href{https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/AG/AG-22.pdf\#page=47}{Grothendieck\textquotesingle s theorem, §4, no. 2}. Also \(K>1\). For example take three rows, each with two nonzero entries \(1,-1\) on successive pairs \((1,2),(2,3),(3,1)\), and three more rows replacing \(-1\) by \(1\). Three orthogonal column vectors give value \(6\sqrt2\) after choosing the row vectors. For phases each pair contributes \(|z-w|+|z+w|\le2\sqrt2\) with equality requiring perpendicular directions in the real plane, impossible simultaneously.
+
+\subsection*{2. A saturated pair with rotation covariance}
+
+Normalize a hypothetical finite extremizer by \(V(A)=1\), so \(B(A)=\lambda=1/K\). Choose maximizing unit vectors and representatives \(u_1,\ldots,u_N\in\mathbb C^r\) of their distinct complex projective directions. Absorb the changes of phase into the entries, merge identical labels on each side, pad missing labels with zeros and average with the conjugate transpose. The resulting Hermitian matrix \(D\) has \[
+            \operatorname{Re}\sum D_{ij}\langle u_i,u_j\rangle=1,\qquad
+            B(D)=\lambda.
+\] Indeed merging restricts admissible phases, Hermitian averaging cannot increase \(B\), and the definition of \(K\) gives the reverse inequality. At least one off-diagonal entry is nonzero, since otherwise the vector test is also a phase test.
+
+Our Gaussian space consists of independent standard real Gaussians of even grade \(d\ge2\) and weight zero, and standard circular complex Gaussians of grade \(d\ge1\) and positive weight \(m\le d\) with \(d-m\) even. Take countably many coordinates of each allowed kind. A standard circular coordinate is \((X+iY)/\sqrt2\) for independent standard reals. Let \(R_\theta\) act as multiplication by \(e^{im\theta}\) on each complex coordinate of weight \(m\) and fix the real coordinates. A function has weight one if \(h(R_\theta X)=e^{i\theta}h(X)\) in \(L^2\) for every \(\theta\). Let \(P_d\) denote the orthogonal projection to real Hermite products of total grade \(d\), allowing complex coefficients. Real and imaginary coordinates in a complex block have the same grade.
+
+For a block \((d,m)\) use the tensor \[
+        U_i=u_i^{\otimes (d+m)/2}\otimes\bar u_i^{\otimes (d-m)/2}.
+\] For \(m>0\) let \(X(i)\) in that block be \(\sum_\alpha (U_i)_\alpha Y_\alpha\) for independent standard circular Gaussians, using the same array at every site. For \(m=0\), take real Gaussian linear evaluations on the real span of these tensors, whose inner products are real. Arrays for different blocks are independent. Thus the correlation between sites \(i,j\), in the convention \(\mathbb E\overline{X(i)}X(j)\), is \(r_0^de^{im\theta}\) when \(\langle u_i,u_j\rangle=r_0e^{i\theta}\). Consequently for weight-one \(f,g\) bounded by one, \[
+ \mathbb E\overline{f(X(i))}g(X(j))
+       = e^{i\theta}\sum_{d\ge1}r_0^d c_d,\qquad
+ c_d=\mathbb E\overline{P_df}\,P_dg.                            \tag{1}
+\] Indeed this is independent real Gaussian noise of correlations \(r_0^d\) on the blocks of grade \(d\), followed at the second site by \(R_\theta\). The coefficients have absolute sum at most one. The right hand side vanishes at \(r_0=0\).
+
+\textbf{Lemma.} There exist weight-one measurable phases \(f,g\) on this space satisfying \[
+          \operatorname{Re}\sum_{ij} D_{ij}\overline{f(X(i))}g(X(j))
+                              =\lambda \quad\text{almost surely}.            \tag{2}
+\]
+
+\textbf{Proof.} We detail the rotation issue in the compactness argument, since convergence of the laws of two functions alone need not preserve the circle action. Consider the coordinatewise closure \(\mathcal C\) of sequences \(c_d\) from pairs of weight-one functions bounded by one on finitely many ordinary complex Gaussian coordinates, all of grade and weight one. It is compact and all its sequences still have absolute sum at most one. Every sequence in this closure has a realization by bounded weight-one functions on our graded space.
+
+For the last assertion take a converging sequence and apply \href{https://arxiv.org/pdf/2610.16180v2\#page=8}{Jones, \emph{Regularity lemma for Gaussian polynomials}, v2, §3.3, Theorem 3.5} to all real and imaginary Hermite projections simultaneously, padding the input by unused complex Gaussian coordinates. Here are the details ensuring equivariance. In the Hilbert ultrapower of real degree-\(d\) chaos, rotations of the inputs act orthogonally. On its complexification the possible weights are \(-d,-d+2,\ldots,d\), by writing the degree-\(d\) Wick products in complex coordinates and their conjugates. The same finite list holds in the ultrapower because its projections onto these weights can be written as fixed finite Fourier sums of rotations, using more than \(2d\) roots of unity. The primitive subspace in Jones\textquotesingle s theorem is invariant. Indeed its orthogonal complement is generated by top-degree products of lower-degree elements, and rotations commute with the product and degree projections. Choose an orthonormal real basis of this primitive space adapted to the action, consisting of fixed vectors and orthonormal pairs rotating by \(m\theta\) for the positive weights \(m\). Such a basis follows by pairing complex conjugate weight spaces, taking normalized real and imaginary parts of a complex orthonormal basis of the positive weight space and orienting the pairs appropriately.
+
+The identification with Hermite polynomials of primitive Gaussian variables in Jones\textquotesingle s Theorem 3.5 intertwines rotations. It does so on primitives by construction and on their top products by equivariance of multiplication and projection, using the identification of top products with the graded Hermite basis in \href{https://arxiv.org/pdf/2610.16180v2\#page=9}{Lemma 3.7}. A countable family of projected functions uses only countably many basis coordinates, including their rotation partners. They have exactly the allowed grades and weights. Their limits \(p_d,q_d\) retain weight one and satisfy \(\mathbb E\bar p_d q_d=c_d\) by the Hilbert space identification.
+
+The sums \(p=\sum p_d,\ q=\sum q_d\) converge in \(L^2\) by the norm bound. To see that \(|p|\le1\), for \(0<t<1\) and each \(M\) apply the joint convergence in law in Jones\textquotesingle s theorem to the first \(M\) projections. Their sum with multipliers \(t^d\) in the approximants differs in \(L^2\) by at most \(t^{M+1}\) from full Gaussian noise smoothing, which takes values in the disk. Thus \[
+ \mathbb E\left(\left|\sum_{d\le M} t^d p_d\right|-1\right)_+^2
+                         \le t^{2M+2}
+\] by bounded continuous truncations of the displayed test function. Let \(M\to\infty\) and then \(t\uparrow1\). The same holds for \(q\). This proves the realization assertion.
+
+Next, approximate \(x/\|x\|\) off zero in \(\mathbb C^k\) uniformly to error \(1/k\) by a measurable unit-vector map with finite range. For the finite range, \(\lambda\) times its Gram matrix is in the convex hull of phase products \(\bar z_i w_j\), by separation over the reals and the definition of \(K\). Pull the resulting random phases back to Gaussian space. Project each function to weight one by averaging \(e^{-i\theta}h(e^{i\theta}x)\) over the circle. The resulting functions are disk valued. Their expected product with the first factor conjugated approximates \(\lambda\langle x/\|x\|,y/\|y\|\rangle\) to error at most \(2/k\), since the ideal kernel is unchanged under the two corresponding projections.
+
+Take a weak subsequential limit of their coefficient laws on \(\mathcal C\). At each real \(0<t<1\) the functional \(\sum t^dc_d\) is continuous. Its limiting mean is \(\lambda t\) by applying the preceding estimate to \(t\)-correlated Gaussian vectors and using the law of large numbers. Hence the mean coefficients are \(\lambda\mathbf1_{d=1}\), so by (1) and absolute summability the expected correlations for the finite test are \(\lambda\langle u_i,u_j\rangle\), including the diagonal. For every sequence this gives a score at most \(\lambda\), since it is realized by disk-valued functions and the phase bound extends to the disk by convexity. The mean score is \(\lambda\). Select any sequence giving equality and a realizing pair. Replace each disk-valued function \(h\) independently with a random phase of mean \(h\) preserving weight one. Where \(h\ne0\) use \(\pm h/|h|\) with plus probability \((1+|h|)/2\), implemented by one uniform threshold for the whole function. Where \(h=0\) use a fair sign times the phase of an extra grade-one coordinate. The score stays \(\lambda\) in expectation and is at most \(\lambda\) for every assignment. This proves (2). \(\square\)
+
+\end{document}

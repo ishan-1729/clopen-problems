@@ -1,0 +1,16 @@
+Dugongue/MathProofs
+Rogerhu12/Langlands
+ishan-1729/clopen-problems
+leanprover-community/LeanSearchClient
+leanprover-community/ProofWidgets4
+leanprover-community/aesop
+leanprover-community/batteries
+leanprover-community/import-graph
+leanprover-community/mathlib4
+leanprover-community/plausible
+leanprover-community/quote4
+leanprover/elan
+leanprover/lean4-cli
+openai/math
+shok-ing/maths-2026
+the-omega-institute/trureturing

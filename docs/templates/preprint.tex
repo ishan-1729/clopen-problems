@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+% Replace the sample fields before building a release. Keep the PDF title plain.
+\newcommand{\paperTitle}{Manuscript title}
+\newcommand{\shortTitle}{Short running title}
+\newcommand{\plainTitle}{Manuscript title}
+\newcommand{\paperVersion}{1}
+
+\fancyhead[L]{\small\scshape \shortTitle}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={\plainTitle},pdfauthor={},
+  pdfsubject={Mathematics preprint, version \paperVersion}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v\paperVersion\par}
+\vspace{2mm}
+{\LARGE\bfseries\color{ink} \paperTitle\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+% Replace all bracketed prompts. The theorem may open the paper directly.
+\textbf{Abstract.} [State the question, outcome and main idea.]
+
+\textbf{Theorem.} [Give the complete quantified statement and cite the original question.]
+
+\subsection{1. The proof}
+[Give the proof, including exceptional cases, definitions and dependencies.]
+\hfill\(\square\)
+
+\subsection{Formal verification}
+[Identify the Lean declaration and explain how it encodes the statement above.]
+
+\begin{thebibliography}{9}
+\bibitem{source} [Give the precise source and a stable link.]
+\end{thebibliography}
+\end{document}

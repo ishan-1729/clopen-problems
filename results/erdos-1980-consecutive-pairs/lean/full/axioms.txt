@@ -1,0 +1,5 @@
+'ConsecutiveProducts.classify23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConsecutiveProducts.classify34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConsecutiveProducts.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConsecutiveProducts.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConsecutiveProducts.erdos_1980' depends on axioms: [propext, Classical.choice, Quot.sound]

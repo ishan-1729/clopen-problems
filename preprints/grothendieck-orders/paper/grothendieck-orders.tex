@@ -1,0 +1,786 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\paperTitle}{No finite real order attains the Grothendieck constant}
+\newcommand{\shortTitle}{Real Grothendieck constants}
+\newcommand{\plainTitle}{No finite real order attains the Grothendieck constant}
+\newcommand{\paperVersion}{1}
+
+\colorlet{green}{ink}\colorlet{lake}{ink}\colorlet{navy}{ink}
+\newcommand{\sectiontitle}[1]{\subsection*{#1}}
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\displayfit}[1]{\par\noindent\makebox[\linewidth][c]{\fitmath{#1}}\par}
+\fancyhead[L]{\small\scshape \shortTitle}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={\plainTitle},pdfauthor={},
+  pdfsubject={Mathematics preprint, version \paperVersion}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v\paperVersion\par}
+\vspace{2mm}
+{\LARGE\bfseries\raggedright\color{ink} \paperTitle\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.}
+For every finite vector dimension $d$, the real Grothendieck constant
+of order $d$ is strictly smaller than the unrestricted constant.
+Equality would give a rotation-invariant operator on the sphere and
+a pair of Gaussian signs saturating its scalar bound. We control
+changes of sign under Gaussian noise to obtain Fourier restrictions
+on the positive and negative parts of the response. These force one
+sign to depend on a single Gaussian coordinate, contrary to a
+one-dimensional integral inequality.
+
+\sectiontitle{1. The finite-order question}
+
+For a nonzero real rectangular matrix $A$ of finite size, write
+\[
+ B(A)=\max_{\epsilon_i,\delta_j\in\{-1,1\}}
+          \sum_{i,j} A_{ij}\epsilon_i\delta_j,\qquad
+ V_d(A)=\max_{x_i,y_j\in S^{d-1}}\sum_{i,j} A_{ij}\ip{x_i}{y_j}.
+\]
+Set $K(d)=\sup_{A\ne0}V_d(A)/B(A)$ and $K=\sup_{d\ge1} K(d)$.
+Grothendieck's inequality gives $K<\infty$.
+
+\textbf{Theorem.} For every positive integer $d$ one has $K(d)<K$.
+
+Brunner et al.\ \cite[p.~4]{Br} proposed this strict inequality as
+a sufficient condition for binary dimension witnesses. Bri\"et,
+Buhrman and Toner \cite[pp.~1--2]{BBT} proved the witness assertion
+by comparing different vector dimensions in the numerator and
+denominator. Here the denominator always uses signs, and the matrix
+sizes may increase without bound even at fixed $d$. Whether
+$K(d)<K(d+1)$ holds at every step is a stronger question.
+
+The recent \href{https://hexagonmath.org/pdf/2612.09267v1\#page=2}
+{\emph{A bounded-degree gap for the real Grothendieck constant},
+Hexagon 2612.09267v1, pp.~2--3} also uses Fourier analysis on finite
+sections. Its degree bound concerns the support graph of the matrix.
+Here we allow all such graphs and fix the dimension of the vectors.
+
+We put $\lambda=1/K$. The two results of Braverman, Makarychev,
+Makarychev and Naor \cite[Theorems 1.1 and 1.3]{BMMN} used below are
+\begin{equation}\label{eq:gap}
+ \lambda>\kappa:=\frac{2\log(1+\sqrt{2})}{\pi},
+ \qquad
+ \int_{\R^2}a(x)b(y)e^{-(x^2+y^2)/2}\sin(xy)\,dx\,dy
+ \le 2\sqrt{2}\log(1+\sqrt{2})
+\end{equation}
+for measurable signs $a,b$. The integral bound extends to real
+functions of modulus at most one, by averaging independent random
+thresholds uniform on $[-1,1]$.
+
+Assume for a contradiction that $K(d)=K$. The matrix with rows
+$(1,1)$ and $(1,-1)$ gives $K\ge\sqrt{2}$ by taking two orthogonal
+unit column vectors and the normalized sum and difference as row
+vectors. Thus $d\ge2$ since $K(1)=1$.
+
+\sectiontitle{2. A sharp operator on the sphere}
+
+Choose matrices $A_l$ with $V_d(A_l)=1$ and $B(A_l)\to\lambda$,
+and maximizing vectors $u_i,v_j$ for each $l$. Use invariant
+probability measure on the sphere and Haar probability on $O(d)$.
+Define $T_l$ on real $L^2(S^{d-1})$ by
+\[
+ \ip{F}{T_lG}=\frac12\E_U\sum_{i,j}(A_l)_{ij}
+   \big[F(Uu_i)G(Uv_j)+F(Uv_j)G(Uu_i)\big].
+\]
+The form is bounded in absolute value by $B(A_l)$ for
+$|F|,|G|\le1$, by convexity. On $L^2$ its norm is at most $KB(A_l)$.
+Indeed, the functions of $U$ in each summand are Hilbert vectors
+with norms $\|F\|_2,\|G\|_2$, and the finitely many vectors concerned
+span a finite-dimensional space.
+
+By separability, a subsequence converges in the weak operator
+topology to a self-adjoint contraction $T$ commuting with rotations.
+The scalar bound is
+\begin{equation}\label{eq:scalar}
+ |\ip{F}{TG}|\le\lambda\qquad (|F|,|G|\le1).
+\end{equation}
+Write $M_j(v)=v^{\otimes j}$ and apply operators entrywise, summing
+inner products over tensor entries. Then $\|M_j\|_2=1$ and
+$\ip{M_1}{T_l M_1}=1$. Equality for the contraction $T$ gives
+$TM_1=M_1$. Contracting any two slots of $M_j$ gives $M_{j-2}$,
+so the degrees fixed entrywise by $T$ are closed under this operation.
+There is a largest positive odd degree $k$ with $TM_k=M_k$.
+Otherwise $T$ fixes all odd polynomials and by density all odd
+$L^2$ functions, contradicting \eqref{eq:scalar} for the sign of a
+linear coordinate. Set $\tau_j=\ip{M_j}{T M_j}$, so $|\tau_j|\le1$
+and $\tau_k=1$.
+
+\sectiontitle{3. Selecting an optimal Gaussian pair}
+
+We use the graded Gaussian framework of Heilman, Jones and Malavolta
+\cite[Section 3, Lemma 3.5(ii)]{HJM}. A short argument below derives
+the required coefficient law directly from Jones's compactness theorem.
+It will let us fix a single pair before taking any sections.
+
+Let $X_s$ be independent standard normals with positive integer
+grades $a_s$, with countably infinitely many variables of each
+grade. Oddness means antisymmetry under
+$X_s\mapsto (-1)^{a_s}X_s$ simultaneously. Write $P_j$ for orthogonal
+projection onto the closed span of the normalized Hermite monomials
+with multi-index $\alpha$ of finite support and total grade
+$\sum_s a_s\alpha_s=j$. For two odd functions $f,g$ bounded in
+modulus by one set
+\[
+ c_j=\ip{P_jf}{P_jg},\qquad H_c(z)=\sum_{j\ge1}c_jz^j.
+\]
+All even coefficients vanish and $\sum_j |c_j|\le1$ by Cauchy--Schwarz.
+If $X,X'$ have independent coordinate pairs with respective Gaussian
+correlations $t^{a_s}$, then $\E f(X)g(X')=H_c(t)$ for $-1\le t\le1$.
+This follows from the Hermite generating function and $L^2$ approximation.
+
+\begin{lemma}\label{lem:law}
+The set $\cC$ of such coefficient sequences is compact for coordinatewise
+convergence. There is a probability law on $\cC$ with
+$\E c_j=\lambda\one_{\{j=1\}}$.
+\end{lemma}
+\begin{proof}
+For a sequence of pairs, apply Jones \cite[Theorem 3.8 and Lemma A.4]{J}
+to the countable family of all their Hermite projections. Each member
+has fixed homogeneous grade and $L^2$ norm at most one. Along a
+subsequence these projections converge jointly in law to $p_j,r_j$
+in the respective grades on the graded product, with convergence of
+all finite mixed moments. Summing second moments over finite sets gives
+$\sum_j\|p_j\|_2^2,\sum_j\|r_j\|_2^2\le1$.
+
+The limits $p=\sum p_j$, $r=\sum r_j$ in $L^2$ are odd and remain
+bounded by one in modulus. Indeed, for $0<t<1$ Gaussian noise
+averaging multiplies grade $j$ by $t^j$ and preserves the bound.
+Its truncation through grade $M$ has $L^2$ error at most $t^{M+1}$.
+The lower semicontinuity inequality for convergence in law, applied
+to $(|x|-1)_+^2$, gives
+\[
+ \left\|\left(\left|\sum_{j\le M}t^jp_j\right|-1\right)_+\right\|_2
+ \le t^{M+1}.
+\]
+Let $M\to\infty$ and then $t\uparrow1$ in $L^2$. The same holds for $r$.
+Thus the limiting coefficients $\ip{p_j}{r_j}$ belong to $\cC$,
+proving compactness in this metrizable topology.
+
+In dimension $h$ approximate $x/\|x\|$ off zero by an odd Borel
+map $u_h(x)$ to a finite subset of the unit sphere with uniform
+error at most $1/h$. One can use a finite net on a Borel choice of
+one point of each antipodal pair, then extend by oddness. On this
+finite range the matrix $\lambda(\ip{u}{v})_{u,v}$ lies in the
+convex hull of sign products. Otherwise a separating matrix would
+violate $V_h(A)\le K B(A)$. Pull the corresponding random pair of
+signs back by $u_h$, on $h$ grade-one variables, and take the odd
+part on each side. Bilinearity and oddness of $u_h$ preserve the
+expected product $\lambda\ip{u_h(x)}{u_h(y)}$.
+
+For $t$-correlated standard Gaussian vectors the latter expectation,
+now averaged over the vectors too, tends to $\lambda t$ by the law
+of large numbers. Take a weak subsequential limit of the induced
+laws on $\cC$. For $|t|<1$, $H_c(t)$ is continuous in $c$ by a
+uniform tail estimate, so the limit law satisfies $\E H_c(t)=\lambda t$.
+Comparing coefficients proves the lemma.
+\end{proof}
+
+Take independent standard Gaussian tensors $Y_s$ in the full real
+tensor powers $(\R^d)^{\otimes b_s}$ with $b_s=k a_s$. Call the
+tensor $Y_s$ a row. Define
+\[
+ X_s(v)=\ip{Y_s}{v^{\otimes b_s}},\qquad
+ F(v)=f(X(v)),\quad G(v)=g(X(v)).
+\]
+At each $v$ we have the standard product law. Between sites $v,w$
+the $s$th correlation is $(\ip{v}{w}^k)^{a_s}$.
+For $0<t\le1$ let $f_t$ denote the noise average of $f$ with
+correlations $t^{a_s}$. Then
+\begin{equation}\label{eq:score}
+ \E_Y\ip{f_t(X(\cdot))}{TG}
+   =\sum_{j\ge1} t^j c_j\tau_{kj}.
+\end{equation}
+For $T_l$ this follows by the Haar formula and the preceding
+correlation identity. Uniform operator bounds, absolute summability
+and weak convergence give \eqref{eq:score}. Smoothing $g$ instead
+gives the same score.
+
+Let $D_t(c)=\lambda-\sum_jt^jc_j\tau_{kj}$. It is nonnegative by
+\eqref{eq:scalar}. For the law in Lemma~\ref{lem:law},
+$\E D_t=\lambda(1-t)$ and $\E H_c(i)=i\lambda$ by absolute
+summability. With $t_l=1-2^{-l}$, $l\ge1$, it follows that some
+$c\in\cC$ satisfies
+\begin{equation}\label{eq:select}
+ D_1(c)=0,\qquad \sum_l2^{3l/4}D_{t_l}(c)<\infty,\qquad
+ \operatorname{Im} H_c(i)>\kappa .
+\end{equation}
+Indeed the first two properties hold almost surely, and the last
+has positive probability by \eqref{eq:gap}.
+
+We can take $f,g$ to be signs. For any realizing pair round each
+member $h$ independently to $a(x)\operatorname{sign}(a(x)h(x)-s)$,
+with $s$ uniform on $[-1,1]$ and $a(x)$ the sign of a grade-one
+coordinate. The rounded functions are odd almost everywhere and
+have mean $h(x)$ over $s$. Independence preserves every mixed
+coefficient in expectation. Nonnegativity of $D_t$ and absolute
+summability show as before that some rounded pair satisfies all of
+\eqref{eq:select}. Fix it and use $c$ for its coefficients.
+
+\sectiontitle{4. The response at a single point}
+
+At $t=1$, \eqref{eq:score} and \eqref{eq:select} imply
+$\ip{F}{TG}=\lambda$ almost surely, because each score is at most
+$\lambda$. Optimizing the signs on each side separately shows
+\begin{equation}\label{eq:saturation}
+             TG=F|TG|,\qquad TF=G|TF|
+\end{equation}
+almost everywhere on the product of the arrays and the sphere.
+For example $\int |TG|$ is at most $\lambda$ by \eqref{eq:scalar},
+and the nonnegative difference $|TG|-F TG$ has integral zero.
+
+\textbf{Point evaluation by equivariance.}
+Put $e=e_1$. To avoid choosing point values of an $L^2$ output,
+first define $R_l(Y)$ using the Haar formula for $(T_l G)(e)$.
+For a term with first site $u$ and second site $v$, average
+$g(X(Uv))$ over the rotations with $Uu=e$, using the invariant
+probability on that coset. Include the transposed terms with the
+same weights as in $T_l$. For the array transformation
+$(\Gamma_U Y)_s=(U^\top)^{\otimes b_s}Y_s$ one has
+$X(v;\Gamma_UY)=X(Uv;Y)$, so disintegrating Haar measure gives
+\[
+              R_l(\Gamma_UY)=(T_lG)(Ue)
+\]
+almost everywhere in $Y,U$.
+
+The map $R\mapsto R(\Gamma_UY)$ is an isometry from array $L^2$ into
+the joint space for $Y,U$ and hence has weakly closed range. The
+right side converges weakly to $(TG)(Ue)$. Indeed, applying $T_l$
+in the sphere variable converges weakly on the product space,
+first on simple tensors and then by density and uniform boundedness.
+Pullback by $U\mapsto Ue$ is isometric. We obtain a weak limit $R$
+of $R_l$ with $R(\Gamma_UY)=(TG)(Ue)$. Thus, writing $X=X(e)$,
+\begin{equation}\label{eq:R}
+                       R=f(X)|R|,\qquad \E|R|=\lambda .
+\end{equation}
+This follows by the isometry from \eqref{eq:saturation} and the
+average score. All arguments below through Section 6 apply also
+with $f,g$ interchanged and with the corresponding response.
+
+\textbf{Scaling.}
+Dilate finitely many whole rows by a factor $s\ge1$. This can also
+be done after any fixed orthogonal mixing of finitely many rows of
+equal degree. The resulting measure $\gamma_s$ is equivalent to the
+original Gaussian measure and still invariant under $\Gamma_U$.
+Averaging the preceding response identities in $U$, using $|G|=1$,
+gives
+\begin{equation}\label{eq:scale}
+       \int |R|^2\,d\gamma_s\le1,\qquad
+       \int |R_l|^2\,d\gamma_s\le\|T_l\|^2 .
+\end{equation}
+
+We will use a consequence of \eqref{eq:scale} for $R$ and its
+positive and negative parts $R^\pm=\max(\pm R,0)$. Split one row
+into the scalar coordinate $x$ at $e$ and all its perpendicular
+coordinates $z$, leaving the other rows fixed. On almost every
+section where the function is polynomial in $z$, that polynomial
+is constant. In fact, for fixed $x$ and other rows, the squared
+Gaussian norm of a nonconstant polynomial evaluated at $sz$ grows
+as a positive constant times $s^{2h}$, where $h\ge1$ is its degree.
+The density of the dilated scalar $x$ relative to its original law
+is at least $1/s$. Fatou's lemma, dilating just that whole row,
+excludes a positive-measure family of such sections. Polynomiality
+is measurable by testing the vanishing of all distributional derivatives
+of some order on a countable dense family of smooth compactly supported
+tests.
+
+\textbf{Switches of sign.}
+For independent fresh standard normal variables $N_s$ let
+$X'_s=t^{a_s}X_s+\sqrt{1-t^{2a_s}}N_s$, $0<t<1$. We have
+\begin{equation}\label{eq:switch}
+ \E\big[|R|\one_{\{f(X)\ne f(X')\}}\big]=D_t(c)/2 .
+\end{equation}
+Indeed $\E[f(X')R]=\E[f_t(X)R]$ equals \eqref{eq:score} by the
+isometry and equivariance. Now use \eqref{eq:R}.
+
+For a fixed coordinate $s$, differentiating the Gaussian density
+and using $\E N_s=0$ gives
+\[
+ |\partial_s f_t(X)|
+ \le\frac{2t^{a_s}}{\sqrt{1-t^{2a_s}}}
+       \E_N |N_s|\one_{\{f(X)\ne f(X')\}}.
+\]
+Here and below we use bounded Borel representatives. For any
+finite set of coordinates one first integrates over the other
+noise variables and then convolves in these coordinates, obtaining
+smooth sections. H\"older's inequality under the weight $|R|$ gives
+\begin{equation}\label{eq:cost}
+ \E |R|\,|\partial_s f_t|
+ \le\frac{2(3\lambda)^{1/4}}{\sqrt{1-t^2}}
+       \big(D_t(c)/2\big)^{3/4}.
+\end{equation}
+Also $\E |R|\,|f_t-f|\le D_t(c)$. By \eqref{eq:select}, the bound
+in \eqref{eq:cost} is $O(2^{-l/16})$ along $t=t_l$.
+Both estimates are summable. For any finite block of rows, fixing
+almost every choice of the remaining rows, we therefore have
+\begin{equation}\label{eq:local}
+ f_{t_l}R\longrightarrow |R|,\qquad
+ R\,\partial_s f_{t_l}\longrightarrow0
+ \quad\text{in }L^1_{\mathrm{loc}}
+\end{equation}
+in the Euclidean variables of the block, for each scalar coordinate
+$s$ in it. This follows by Tonelli and the positive lower bound
+for the finite Gaussian density on compact sets. There are only
+countably many finite blocks.
+
+\sectiontitle{5. Fourier restrictions on finite sections}
+
+On a finite block of rows let $\mathcal Y$ be its Euclidean array
+space, $E$ the real space with one coordinate per row, and
+$L_v:\mathcal Y\to E$ the evaluation map at $v$. Write
+\[
+ y=L_e^*x+z,\qquad x\in E,\quad z\in Z=\ker L_e,
+ \qquad (p,\omega)\in E\oplus Z
+\]
+for physical and dual coordinates, using the Fourier kernel
+$e^{-i\ip{y}{\xi}}$. The other rows will be called the tail of
+this block. Define
+\[
+             \cI=\bigcup_{\|v\|=1} L_v^* E .
+\]
+It is closed because $L_v^*$ is isometric and the sphere is compact.
+
+\begin{lemma}\label{lem:fourier}
+On almost every tail section, $R$ is tempered and its transform
+is supported in $\cI$. Every polynomial vanishing on $\cI$
+annihilates $\widehat R$ by multiplication. If the polynomial is
+at most linear in $p$ collectively, it also annihilates the
+transforms of $|R|$ and $R^\pm$.
+\end{lemma}
+\begin{proof}
+Dilate the entire block in \eqref{eq:scale} and put $D=\dim\mathcal Y$.
+The scaled density on $\{|y|\le s\}$ is at least a constant times
+$s^{-D}$. Thus for $W=R$ or $R_l$,
+\[
+ \E_{\rm tail}\int_{|y|\le s}|W(y)|^2\,dy\le C s^D
+ \qquad (s\ge1).
+\]
+Summing on dyadic shells gives a uniform bound for the expected
+integral of $(1+|y|)^{-D-2}|W|^2$. In particular almost every
+section is tempered.
+
+With the tail fixed, $R_l$ is a superposition, against finite signed
+measures, of bounded functions of $L_v y$. In coordinates along
+$L_v^*E$ and its orthogonal complement each transform is a distribution
+on the first subspace times a point mass at zero in the complementary
+frequency variables. It has no normal derivatives. Hence both the
+support assertion and the polynomial annihilation hold for $R_l$.
+
+For any Schwartz test in $y$ we can pass to the limit after multiplying
+by any bounded measurable tail function and integrating over the tail.
+On bounded $y$ sets divide the test by the Gaussian density and use
+weak $L^2$ convergence. The complement contributes uniformly little
+by the weighted bound and Cauchy--Schwarz. This proves each testing
+identity for almost every tail. Take countable dense test families
+off the closed set $\cI$ for support, and in Schwartz space for
+annihilation. For the polynomials it suffices to take bases in every
+finite degree, also for the subspaces of degree at most one in $p$.
+
+In physical variables each equation of the latter kind is
+\[
+        \left(D_0(\partial_z)+
+        \sum_s \partial_{x_s}D_s(\partial_z)\right) R=0
+\]
+with constant coefficients, possibly complex. The smoothed sign
+$f_{t_l}$ depends on the block only through $x$. Applying the same
+operator to $f_{t_l}R$ leaves exactly
+$\sum_s D_s(\partial_z)(R\partial_s f_{t_l})$. This tends to zero
+in distributions by \eqref{eq:local}, which also identifies the limit
+of $f_{t_l}R$ with $|R|$. Linearity gives the assertion for $R^\pm$.
+\end{proof}
+
+\textbf{Eliminating the perpendicular entries of higher-degree rows.}
+A point of $\cI$ has row $s$ equal to a scalar times $v^{\otimes b_s}$,
+with the same $v$ for every row. Index tensor entries by words on
+$\{1,\ldots,d\}$, so $p_s$ is the all-$1$ entry. For $b_r\ge2$,
+$l\ne1$, and every row $s$, we have the incidence equation
+\begin{equation}\label{eq:inc}
+ p_s\,\omega_{r,l\cdots l}
+       =\omega_{r,1l\cdots l}\,\omega_{s,l1\cdots1}.
+\end{equation}
+A nonzero perpendicular component of row $r$ at a point of
+$\supp\widehat R$ implies $\omega_{r,l\cdots l}\ne0$ for some $l\ne1$.
+This uses the actual support in $\cI$ for $R$ alone.
+
+On the open chart in $\omega$ where that denominator is nonzero,
+\eqref{eq:inc} solves all $p_s=\beta_s(\omega)$ smoothly. By
+Lemma~\ref{lem:fourier}, multiplication by $p_s-\beta_s(\omega)$
+annihilates both transforms on the entire cylinder over the chart.
+Writing $\beta=(\beta_s)_s$, partial inversion in $p$ gives
+\[
+ \cF_z R=e^{i\ip{\beta(\omega)}x}S(\omega),
+ \qquad
+ \cF_z |R|=e^{i\ip{\beta(\omega)}x}S'(\omega).
+\]
+Indeed, after removing the exponential all $x$ derivatives vanish.
+One can first localize to a relatively compact subchart in $\omega$,
+on which the multipliers and their derivatives grow at most
+polynomially in $x$.
+
+For almost every $x$ these are identities of distributions in the chart.
+To see this, the weighted $L^2$ estimate makes the sections in $z$
+tempered for almost every $x$ and gives locally integrable pairings
+in $x$ against Schwartz tests. Test first on a countable dense set of
+chart functions and then use continuity. Now \eqref{eq:R} gives
+$S'=f(X(e))S$ for almost every $x$, after cancellation of the smooth
+exponential on that section. If the section of $f$ takes both signs
+on sets of positive measure, then $S=0$. Hence in that case every
+perpendicular frequency in row $r$ vanishes on $\supp\widehat R$.
+
+We record the support principle used to return to physical space.
+If the Fourier support of a tempered distribution lies in the plane
+$\xi_j=0$, then some power of $\xi_j$ annihilates its transform.
+Indeed, take the power larger than the distribution order and multiply
+a compact test times that power by a smooth cutoff to
+$|\xi_j|\le2\epsilon$, equal to one near zero. All derivatives up
+to the required order tend uniformly to zero as $\epsilon\downarrow0$.
+After inversion a high derivative in the corresponding physical
+coordinate vanishes. For a subspace, using orthonormal coordinates
+gives polynomial dependence in the normal variables. For a locally
+square-integrable function this holds on almost every section by
+Fubini applied to compactly supported tests, since distributions
+with vanishing high derivatives are polynomials in those variables.
+
+For the first $n$ rows in any fixed enumeration, the conditional
+probabilities of the two signs of $f(X(e))$ given the tail tend
+almost surely to $1/2$. This follows from reverse martingale convergence,
+independence of the tail sigma field from every finite block, and oddness.
+Thus for almost every array all sufficiently long prefixes have
+nonconstant sign sections. On each such tail event the support
+principle gives polynomial dependence on the perpendicular entries
+of every higher-degree row in the prefix. By \eqref{eq:scale} and
+the single-row argument of Section 4 this dependence is constant.
+For a fixed row the union of these tail events over prefixes containing
+it has full probability. We conclude that $R$ is independent of
+that row's perpendicular entries in the sense of being measurable
+in the remaining variables.
+
+\sectiontitle{6. Consequences for Hermite tensors}
+
+Set $C_j=\lim_l(T_lM_j)(e)$, using the same coset averages as
+for $R_l$. The limit exists in finite dimension. In fact,
+$(T_l M_j)(Ue)=U^{\otimes j}(T_lM_j)(e)$, so applying
+$(U^\top)^{\otimes j}$ and integrating in $U$ gives convergence
+from weak convergence on the sphere. Hence $(TM_j)(Ue)=U^{\otimes j}C_j$
+almost everywhere. The tensor $C_j$ is symmetric in all its slots,
+contraction of two slots gives $C_{j-2}$, and $C_1=e$.
+
+Take a nonzero normalized Hermite coefficient $g_\alpha$ of $g$,
+of odd grade $J=\sum_s a_s\alpha_s$. In the Gaussian array expansion
+of $R$, project to degree $\alpha_s$ in each row $s$. The coefficient
+tensor is
+\begin{equation}\label{eq:tensor}
+                  g_\alpha C_{kJ},
+\end{equation}
+grouping the slots into $\alpha_s$ copies of a block of size $b_s$
+for each $s$. Indeed, the isometry of degree-$h$ Gaussian chaos with
+symmetric tensors sends $u^{\otimes h}$ for a unit vector $u$ to the
+normalized Hermite polynomial of $\ip{u}{Y}$. The generating function
+gives the inner product $\ip{u}{v}^h$, and pure powers span these
+spaces. Applied to $g(X(v))$ the tensor is
+$g_\alpha\bigotimes_s(v^{\otimes b_s})^{\otimes\alpha_s}
+ =g_\alpha v^{\otimes kJ}$. Average to obtain \eqref{eq:tensor}
+for $R_l$ with its corresponding tensor and pass to the weak limit.
+
+If $R$ ignores the perpendicular entries of any row used by $\alpha$,
+its projection in that row uses only the scalar direction
+$e^{\otimes b_s}$. Full symmetry in the $kJ$ slots therefore forces
+$C_{kJ}$ to be a multiple of $e^{\otimes kJ}$. Contraction to $C_1$
+makes the multiple one. Equivariance now gives $TM_{kJ}=M_{kJ}$,
+which by maximality of $k$ forces $J=1$.
+
+If $k>1$, every row has degree at least two. Section 5 then forces
+$g$ to be a linear Gaussian form, impossible for an odd sign.
+Consequently $k=1$. No row of grade greater than one can occur in
+$g$, since its use would give $J>1$. Interchanging the two sides
+gives the same conclusion for $f$. Discard all rows except the
+grade-one rows, which we enumerate anew.
+
+\sectiontitle{7. Separation of row directions}
+
+Fix a prefix of $n$ of the remaining rows, viewed as an $n$-by-$d$
+matrix with first column $x$ and remaining columns $z$. Work on a
+tail section where all preceding conclusions apply. The cone $\cI$
+now consists of matrices $(p,\omega)$ of rank at most one. Every
+two-by-two minor is at most linear in $p$. Thus all these minors
+annihilate both
+\[
+                        P=\cF(R^+),\qquad Q=\cF(R^-)
+\]
+by Lemma~\ref{lem:fourier}. In particular both are supported on
+$\cI$. On a chart where a specified entry of $\omega$ is nonzero
+they annihilate every compactly supported smooth test vanishing on
+$\cI$. Indeed, using this entry as pivot the minors express each
+coordinate outside its row and column as a smooth function of those
+in its row and column. A test vanishing on the resulting graph is
+locally a sum of its defining equations times smooth functions, by
+integration along the normal coordinate segments. Local cutoffs and a
+partition of unity give the assertion.
+
+For a support point with $\omega\ne0$, the columns of $\omega$ span
+a line in $\R^n$ which we call its row direction. The column $p$
+also belongs to this line.
+
+\begin{lemma}\label{lem:add}
+For any two support points of $P$ and $Q$, respectively, with
+nonzero perpendicular frequencies, their row directions coincide.
+\end{lemma}
+
+\begin{proof}
+Suppose the lines are different. Choose small relatively compact
+open neighborhoods $U,V$ of the two perpendicular frequencies.
+On each choose one nonzero column, so that the two selected columns
+stay uniformly separated in angle up to sign on $U\times V$.
+Consider the addition map
+\[
+ A(p,\omega,p',\omega')=(p+p',\omega,\omega').
+\]
+Over these charts on the product of the two cones,
+\begin{equation}\label{eq:proper}
+                  |p|+|p'|\le C|p+p'|.
+\end{equation}
+In particular, the pushforward of $P\otimes Q$ under $A$ is defined
+on tests with compact support in $\R^n\times U\times V$.
+We show that this pushforward is zero.
+
+For fixed $x$ and tail, the sign $f(X(e))$ is independent of $z$.
+Equation \eqref{eq:R} therefore implies
+\begin{equation}\label{eq:product}
+                     R^+(x,z)R^-(x,w)=0
+\end{equation}
+almost everywhere with the same $x$ and separate variables $z,w$.
+To justify Fourier transformation of the product, first multiply
+$P,Q$ by $\chi(p/M),\chi(p'/M)$ with $\chi$ smooth, compactly
+supported and equal to one near zero. The inverse transforms converge
+to $R^\pm$ in a common polynomially weighted $L^2$ norm as $M\to\infty$.
+Indeed, the norm is of the form
+\[
+  \|a\|_*^2=\int |a(x,z)|^2(1+|(x,z)|)^{-N}\,dx\,dz
+\]
+by the estimate in Section 5. Translations in $x$ are strongly
+continuous by density and have operator norms growing at most
+polynomially in the displacement. Convolution with the rescaled
+Schwartz kernel of the cutoff is consequently an approximate identity.
+
+The product map $(a,b)\mapsto a(x,z)b(x,w)$ is continuous from two
+such spaces into tempered distributions. For any Schwartz test $\psi$,
+a sufficiently large $L$ gives
+\[
+ |\psi(x,z,w)|\le C_\psi
+ (1+|(x,z)|)^{-N/2}(1+|(x,w)|)^{-N/2}
+ (1+|z|)^{-L}(1+|w|)^{-L}.
+\]
+Apply Cauchy--Schwarz on the triple space, grouping $a$ with the
+extra $w$ weight and $b$ with the extra $z$ weight.
+
+For the cutoff products the Fourier transform is the indicated
+pushforward up to the nonzero normalization constant. To see this
+for a given frequency test, insert smooth compact cutoffs also
+in $\omega,\omega'$, equal to one near its two projected supports.
+This does not change the pairing, since convolution in $z$ acts
+only on the first factor and convolution in $w$ only on the second.
+The preceding weighted bound justifies these separate convolutions
+by approximation. With compact Fourier supports, Fourier inversion
+on the tensor product gives the formula directly, as the exponential
+factors combine by adding $p,p'$. By \eqref{eq:proper}, on the
+support of $P\otimes Q$ over the compact test the first cutoffs
+are identically one in a neighborhood for all sufficiently large $M$.
+Passing to the limit and using \eqref{eq:product} proves the vanishing.
+
+Finally $p,p'$ can be recovered smoothly from $s=p+p'$ on the
+incident pairs. Write $L$ for the matrix whose columns are the two
+chosen columns of $\omega,\omega'$. The vector
+$(L^\top L)^{-1}L^\top s$ gives their two scalar coefficients.
+Multiply each coefficient by its column to recover $p,p'$.
+Substitute these recovered vectors in any compact smooth test on
+the two charts. Multiply by a smooth cutoff in $s$ equal to one
+near the sum image of its support. The result is a compact test in
+$(s,\omega,\omega')$. Its pullback agrees with the original test on
+the product cone. By \eqref{eq:proper} large cutoffs in $p,p'$ can
+be inserted as needed. The difference pairs to zero with $P\otimes Q$
+by the vanishing-test property, applied first to $Q$ for each fixed
+point of the first cone, then to $P$. Thus $P\otimes Q$ vanishes on
+the charts. This contradicts the existence of the two support points,
+by testing on products of tests supported near them.
+\end{proof}
+
+\sectiontitle{8. A deterministic line}
+
+Write $\mathcal T_n$ for the sigma field of all rows after $n$.
+For each $m$, let $E_m^\pm$ be the event that the conditional variance
+of $R^\pm$ in the perpendicular entries of the first $m$ rows is
+positive, with every other variable held fixed. For some $m$ one
+event has positive probability. Otherwise $R$ ignores every
+perpendicular row, and Section 6 would make $g$ linear. Since
+$g$ is odd and replacing $Y$ by $-Y$ interchanges $R^+$ and $R^-$,
+both events have positive probability for this same $m$.
+
+Almost surely, for all sufficiently large $n$, both
+$\Pr(E_m^\pm\mid\mathcal T_n)$ are positive by reverse martingale
+convergence and independence. On each such tail section, both
+Fourier transforms have support points with $\omega\ne0$, up to a
+null set of tails. Otherwise the support principle of Section 5
+would give polynomial dependence on all perpendicular variables
+in the prefix. The scaling argument would force constancy in each
+row and hence zero conditional probability for the corresponding
+event. Here the event that the spectrum is contained in $\omega=0$
+belongs to $\mathcal T_n$, by testing on a countable dense set of
+Fourier tests away from that plane.
+
+Lemma~\ref{lem:add} now gives a common line $\ell_n\subset\R^n$
+for all support points with $\omega\ne0$ on both sides. This line is
+$\mathcal T_n$-measurable. For any open set of lines, membership
+can be tested by whether the support meets the open set where some
+nonzero column has direction in that set. Again countably many
+tests suffice. Define $\ell_n$ arbitrarily on the exceptional event
+where both spectra are not available.
+
+\textbf{Compatibility of projections.}
+For $r<n$ let $\pi_r$ be the coordinate projection to the first $r$
+rows. On a length-$n$ section with both spectra present, almost
+every further section at length $r$ has both perpendicular spectra
+contained in the matrices with columns in $\pi_r\ell_n$.
+Indeed, each direction on the first $r$ rows orthogonal to
+$\pi_r\ell_n$ remains orthogonal to $\ell_n$ when extended by zeros.
+In any perpendicular column a sufficiently high derivative in
+this direction vanishes by the support principle. The equation
+passes to almost every shorter section by testing in the first
+$r$ rows and applying Fubini. Taking a finite basis gives the
+claimed spectral containment. One can choose the basis measurably
+by orthogonalizing projections of the coordinate vectors, dropping
+zero vectors. Derivative orders are integers and the tests may
+be taken from countable dense families, so these conclusions hold
+simultaneously almost surely for all $r<n$.
+
+For fixed $r\ge m$ the projection $\pi_r\ell_n$ is eventually
+nonzero almost surely. If it were zero on a tail event where both
+conditional probabilities are positive, the same polynomiality
+and scaling argument would give constancy in the first $r$
+perpendicular rows there. Moreover, along almost every array, for
+all sufficiently large $n'>n$ the spectral containment just proved
+gives $\ell_n=\pi_n\ell_{n'}$, since the shorter section has a
+nonzero perpendicular frequency. Thus the projected lines at
+length $r$ are eventually constant. The eventual value is measurable
+in the completed tail sigma field, hence deterministic by the
+zero-one law. Denote it by $L_r$. These lines are consistent under
+projection, and the perpendicular spectra on almost every length-$r$
+section have columns in $L_r$.
+
+\textbf{Returning to Gaussian coordinates.}
+For each $r\ge m$ choose an orthonormal basis of $L_r^\perp$.
+After an orthogonal change of these $r$ rows, the support principle
+and \eqref{eq:scale} show that $R$ ignores the perpendicular entries
+in each of these directions. Such a change commutes with evaluation
+at any site and with $\Gamma_U$. Thus the computation of Section 6
+applies in the new coordinates, with the same change of variables
+on the inputs of $g$. This is immediate for $R_l$ and passes to $R$
+by weak convergence.
+
+The spaces $L_r^\perp$, embedded by appending zeros, form an increasing
+family. Their union has codimension one among finitely supported
+sequences. Indeed, modulo this union all such sequences are multiples
+of a fixed vector of $\R^m$ outside $L_m^\perp$, by consistency.
+Hence its closure $W$ in $\ell^2$ has codimension at most one.
+
+By Section 6 each Hermite coefficient of $g$ of degree at least
+three involving one of these removed directions vanishes. Equivalently,
+the corresponding symmetric tensor vanishes in each slot on their
+span and, by continuity, on $W$. This tensor description extends from
+finite coordinates by density and the Hermite isometry. Thus all
+higher terms use only $W^\perp$. The linear term cannot have a nonzero
+component in $W$, since that would add an independent unbounded Gaussian
+to a function of the complementary coordinates, contrary to $|g|=1$.
+There are no even terms. The space $W^\perp$ therefore has dimension
+one, and $g$ is a function of a single standard Gaussian coordinate.
+
+\sectiontitle{9. The one-dimensional contradiction}
+
+Condition $f$ on that same coordinate. This leaves every $c_j$
+unchanged, since $P_jg$ is measurable in the coordinate and
+$c_j=\ip{f}{P_jg}$. In this way $H_c$ is an ordinary one-dimensional
+Gaussian correlation of two real functions $a,b$ of modulus at most one.
+For $|z|<1$ its analytic continuation is the integral of $a(u)b(v)$
+against the kernel
+\[
+ \frac1{2\pi\sqrt{1-z^2}}
+ \exp\left(-\frac{u^2-2zuv+v^2}{2(1-z^2)}\right).
+\]
+Use the square root positive at zero. In diagonal coordinates the
+quadratic coefficients are proportional to $(1\pm z)^{-1}$ and have
+positive real parts. The integral is analytic on the disk and agrees
+with the series for real $z$. Along $z=it$, $0\le t\le1$, the
+integrands have a common integrable Gaussian majorant. Absolute
+summability gives continuity of the series at $i$ as well. Letting
+$t\uparrow1$ and setting $u=\sqrt2 x$, $v=\sqrt2 y$ gives
+\[
+ \operatorname{Im}H_c(i)
+ =\frac1{\pi\sqrt2}
+ \int_{\R^2}a(\sqrt2 x)b(\sqrt2 y)
+             e^{-(x^2+y^2)/2}\sin(xy)\,dx\,dy
+ \le\kappa
+\]
+by \eqref{eq:gap}. This contradicts \eqref{eq:select} and proves
+the theorem. \hfill$\square$
+
+\smallskip
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Br} N. Brunner, S. Pironio, A. Ac\'in, N. Gisin,
+A. A. M\'ethot and V. Scarani, \emph{Testing the Hilbert space
+dimension}, \href{https://arxiv.org/pdf/0802.0760v2\#page=4}
+{arXiv:0802.0760v2}, 2008.
+\bibitem{BBT} J. Bri\"et, H. Buhrman and B. Toner,
+\emph{A generalized Grothendieck inequality and entanglement in XOR games},
+\href{https://arxiv.org/pdf/0901.2009v1\#page=2}{arXiv:0901.2009v1}, 2009.
+\bibitem{BMMN} M. Braverman, K. Makarychev, Y. Makarychev and A. Naor,
+\emph{The Grothendieck constant is strictly smaller than Krivine's bound},
+\href{https://arxiv.org/pdf/1103.6161v3}{arXiv:1103.6161v3},
+Theorems 1.1 and 1.3.
+\bibitem{HJM} S. Heilman, C. Jones and G. Malavolta,
+\emph{Primal/Dual Method for the Grothendieck Constant},
+\href{https://arxiv.org/pdf/2610.10477v2\#page=11}
+{arXiv:2610.10477v2}, 2026.
+\bibitem{J} C. Jones, \emph{Regularity lemma for Gaussian polynomials},
+\href{https://arxiv.org/pdf/2610.16180v2\#page=11}
+{arXiv:2610.16180v2}, 2026.
+\end{thebibliography}
+
+\end{document}

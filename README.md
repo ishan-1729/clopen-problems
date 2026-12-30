@@ -7,7 +7,7 @@ Mathematical preprints, proofs and counterexamples. Select a problem for its sta
 ## Results
 
 <!-- results:start -->
-**13 papers** · ✅ 5 Lean replays · 🟡 3 saved axiom reports · ⬜ 5 proposed proofs without Lean
+**18 papers** · ✅ 6 Lean replays · 🟡 3 saved axiom reports · ⬜ 9 written proofs
 
 | Problem | Result | Lean | Paper |
 |---|---|:---:|:---:|
@@ -24,6 +24,11 @@ Mathematical preprints, proofs and counterexamples. Select a problem for its sta
 | [Andrews–El Bachraoui on two-color partitions](results/two-color-partitions/) | Negative coefficients for every m > 4 | [✅](LEDGER.md#cp-009) | [PDF](results/two-color-partitions/two-color-partitions.pdf) |
 | [Gadre–Katre on two-by-two matrix cubes](results/matrix-three-cubes/) | Exactly three over number-field orders of discriminant prime to 3 | [✅](LEDGER.md#cp-006) | [PDF](results/matrix-three-cubes/matrix-three-cubes.pdf) |
 | [Scalar periods at conductor 30](results/conductor-thirty/) | 36 forced singularities, including nonreal ones | [🟡](LEDGER.md#cp-007) | [PDF](results/conductor-thirty/conductor-thirty.pdf) |
+| [Real Grothendieck constants](preprints/grothendieck-orders/) | A strict gap at each fixed vector dimension over the reals | [⬜](LEDGER.md#pp-008) | [PDF](preprints/grothendieck-orders/grothendieck-orders.pdf) |
+| [Complex Grothendieck constants](preprints/complex-grothendieck/) | A strict gap at each fixed complex vector dimension | [⬜](LEDGER.md#pp-009) | [PDF](preprints/complex-grothendieck/complex-grothendieck.pdf) |
+| [Sums and products on a matching](preprints/matching-sums-products/) | Distinct integer labels with both counts of order at most (n log n)^(6/7) | [⬜](LEDGER.md#pp-015) | [PDF](preprints/matching-sums-products/matching-sums-products.pdf) |
+| [Alon’s flat-torus question](preprints/euclidean-torus/) | Superlinear size in all sufficiently large dimensions | [⬜](LEDGER.md#pp-027) | [PDF](preprints/euclidean-torus/euclidean-torus.pdf) |
+| [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | Two main terms of orders X^(1/3) and X^(1/4) with error O(X^(1/5)) | [✅](LEDGER.md#cp-011) | [PDF](results/erdos-1980-consecutive-pairs/erdos-1980-consecutive-pairs.pdf) |
 <!-- results:end -->
 
 ## Reproduce the results

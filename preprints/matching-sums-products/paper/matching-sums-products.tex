@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\paperTitle}{Sublinear sums and products on an integer matching}
+\newcommand{\shortTitle}{Integer matchings}
+\newcommand{\plainTitle}{Sublinear sums and products on an integer matching}
+\newcommand{\paperVersion}{1}
+
+\colorlet{green}{ink}\colorlet{lake}{ink}\colorlet{navy}{ink}
+\newcommand{\sectiontitle}[1]{\subsection*{#1}}
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\displayfit}[1]{\par\noindent\makebox[\linewidth][c]{\fitmath{#1}}\par}
+\fancyhead[L]{\small\scshape \shortTitle}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={\plainTitle},pdfauthor={},
+  pdfsubject={Mathematics preprint, version \paperVersion}}
+
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v\paperVersion\par}
+\vspace{2mm}
+{\LARGE\bfseries\raggedright\color{ink} \paperTitle\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} We construct distinct positive integer labels on a matching with \(n\) edges for which the numbers of different sums and products are both \(O((n\log n)^{6/7})\).
+
+\subsection*{The question and the answer}
+
+Write \(M_n\) for \(n\) disjoint edges. For a graph \(G\), label its vertices by \textbf{pairwise distinct} integers. Let \(S\) and \(P\) be the sets of endpoint sums and products over its edges. Write \(SP_{\mathbb Z}(G)\) for the minimum of \(\max(|S|,|P|)\) over all such labelings.
+
+\href{https://arxiv.org/pdf/0905.0135\#page=24}{Alon, Angel, Benjamini and Lubetzky, \emph{Sums and products along sparse graphs}, §1.2 and §6, p. 24} asked whether \(SP_{\mathbb Z}(M_n)=n^{1-o(1)}\), and expressed their belief in this estimate. Equivalently, for each \(\varepsilon>0\) and all sufficiently large \(n\), every labeling would have at least \(n^{1-\varepsilon}\) distinct sums or at least that many distinct products.
+
+\textbf{Theorem 1.} For every sufficiently large \(n\) there are \(2n\) pairwise distinct \textbf{positive} integers paired so that
+
+\[
+  \max(|S|,|P|)\ll (n\log n)^{6/7}.
+\]
+
+This answers the question negatively. For example the proposed lower bound fails for \(\varepsilon=1/8\). The optimal exponent remains open. The result is compatible with a power improvement over the elementary square-root lower bound.
+
+\subsection*{A congruence that does two jobs}
+
+The factors \(e/c\) and \(c/e\) in the construction of \href{https://arxiv.org/pdf/1802.06405\#page=2}{Alon, Ruzsa and Solymosi, Theorem 3} cancel in the product. Their two free coefficients give many edges through the same vertex. Introduce a common denominator \(d\) and use
+
+\[
+ x=\frac{e a}{cd},\qquad y=\frac{c b}{ed},\qquad
+ e^2 a+c^2 b\equiv 0\pmod d.                                      \tag{1}
+\]
+
+The congruence removes \(d\) from the sum. At the same time, on a complete set of unit representatives it gives a permutation \(a\leftrightarrow b\). Once the factors of \textbf{either} endpoint are identified, the edge is forced.
+
+Take disjoint finite prime pools \(U,V\). Let \(c,e>1\) run through families of integers with all prime factors in \(U,V\) respectively. Let \(d>1\) run through any finite family of integers coprime to all primes in both pools. Use \(1\le a<d\) with \(\gcd(a,d)=1\), and let \(1\le b<d\) be the unique representative of \(-e^2c^{-2}a\bmod d\). Retain a pair only when neither \(a\) nor \(b\) is divisible by any prime of \(U\cup V\).
+
+Both fractions in (1) are reduced. A denominator has prime factors in exactly one of the two pools, revealing the side and the full pool part \(c\) or \(e\), including multiplicities. Its remaining part gives \(d\). The pool part of the numerator gives the other factor \(e\) or \(c\). Division gives \(a\) or \(b\), then (1) gives the missing coefficient. Thus no rational label occurs twice, even across sides or across moduli. The outputs satisfy
+
+\[
+ x+y=\frac{f}{ce},\qquad  f=\frac{e^2a+c^2b}{d}\in\mathbb Z,\quad
+ 0<f<e^2+c^2,\qquad xy=\frac{ab}{d^2}.                              \tag{2}
+\]
+
+One common multiple of all denominators scales all labels into positive integers. This multiplies sums by the same constant and products by its square, preserving all cardinalities.
+
+\subsection*{Proof of Theorem 1}
+
+Take a large integer \(D\) and put \(C=D^{3/4}(\log D)^{1/2}\). Use the primes in \([C,2C)\) and \([2C,4C)\) as the two pools, taking one prime for each of \(c,e\). By the \href{https://dlmf.nist.gov/27.12}{prime number theorem} each pool has size \(\asymp C/\log C\), and their combined reciprocal sum is \(O(1/\log C)\). Use all integers in \([D,2D)\) as candidate moduli, deleting multiples of any pool prime.
+
+The surviving moduli have \(\sum_d\varphi(d)\gg D^2\). Indeed, before deletion,
+
+\[
+ \sum_{D\le d<2D}\frac{\varphi(d)}d
+ \ge D-\sum_{p\le 2D}\frac{D/p+1}{p}
+ \ge D/4-O(\log D),
+\]
+
+by the product formula for \(\varphi\) and \(\sum_{j\ge2}j^{-2}\le1/4+\int_2^\infty t^{-2}\,dt\). At most \(O(D/\log C+C/\log C)=o(D)\) moduli are deleted. For fixed \(c,e,d\), the number of excluded unit representatives because of \(a\) or \(b\) is at most \(2d\sum_{p\in U\cup V}1/p\), by the permutation. Summing proves that each \(c,e\) yields \(\gg D^2\) edges. The total number is
+
+\[
+ N\gg \frac{C^2 D^2}{(\log C)^2}\asymp \frac{D^{7/2}}{\log D}.
+\]
+
+For each \(c,e\) there are \(O(C^2)\) possible \(f\) in (2), independent of the modulus. For each \(d\) there are \(O(D^2)\) possible \(ab\), independent of \(c,e\). Hence
+
+\[
+ |S|\ll C^4/(\log C)^2\ll D^3,\qquad |P|\ll D^3.
+\]
+
+Choose \(D=\lceil K(n\log n)^{2/7}\rceil\) with a sufficiently large absolute constant \(K\). Then \(N\ge n\). Retain any \(n\) edges and clear denominators as above. This proves the theorem for all sufficiently large \(n\). \(\square\)
+
+\subsection*{How small can the labels be made?}
+
+With labels bounded by a fixed polynomial in \(n\), every nonzero product has \(n^{o(1)}\) representations. Indeed \(\tau(m)\ll_\varepsilon m^\varepsilon\) follows by using \(j+1\le 2^j\le p^{\varepsilon j}\) at primes \(p\ge2^{1/\varepsilon}\) and absorbing \(\sup_{j\ge0}(j+1)p^{-\varepsilon j}\) for the finitely many smaller primes. At most one edge uses zero. So a fixed power saving needs greater heights. A power of \(\log n\) bits per label already suffices.
+
+\textbf{Theorem 2.} Fix \(q>(3+\sqrt5)/2\) and write
+
+\[
+ \rho=1-1/q,\qquad \beta=\frac{2+\rho}{2(1+\rho)},\qquad
+ \gamma=1+\rho+2\beta\rho,\qquad \theta=\frac{2+\rho}{\gamma}.
+\]
+
+For every sufficiently large \(n\) we can use \(2n\) distinct positive labels at most \(\exp(O_q((\log n)^q))\) with both counts at most \(n^{\theta+o(1)}\). Here \(\theta<1\). In particular \(q=3\) gives \(\theta=40/41\).
+
+\textbf{Proof.} Set \(Y=(\log D)^q\). Use the primes in \([Y,2Y)\), \([2Y,4Y)\) and \([4Y,8Y)\) as three separate pools. Let \(c,e\) each run through products of \(\lfloor\beta\log D/\log Y\rfloor\) distinct primes in the respective first two pools. Use products of \(\lfloor\log D/\log Y\rfloor\) distinct primes in the third pool for \(d\).
+
+In a pool of \(L\asymp Y/\log Y\) primes, products of \(j=\lfloor t\log D/\log Y\rfloor\) distinct primes for fixed \(t>0\) have size \(D^{t+o(1)}\) uniformly. Their count is \(\binom Lj=D^{t\rho+o(1)}\), since \((L/j)^j\le\binom Lj\le(\mathrm e L/j)^j\) and \(\log(L/j)=(q-1)\log\log D+O_q(1)\) for the two fixed values of \(t\). The combined reciprocal sum of all three pools is \(o(1)\). Thus \(\varphi(d)=(1-o(1))d\) uniformly and the two exclusions on the coefficients cost \(o(d)\) as before. The number of edges is \(D^{\gamma+o(1)}\).
+
+By (2) the number of sums is at most \(D^{2\beta\rho+2\beta+o(1)}\) and the number of products at most \(D^{\rho+2+o(1)}\). The exponents agree. Also \(\gamma-(2+\rho)=(\rho^2+\rho-1)/(1+\rho)>0\) by the assumption on \(q\). The product of \textbf{all} the pool primes is a common denominator since the chosen factors are squarefree and from disjoint pools. Its logarithm is \(O(Y)\) by the prime number theorem. The rational labels before scaling have size \(\le D^{O(1)}\).
+
+Take the first dyadic \(D\) above a fixed starting value providing at least \(n\) edges. Comparing with the previous dyadic value gives \(D=n^{1/\gamma+o(1)}\) even without monotonicity. Restricting to \(n\) edges and scaling proves the assertion. \(\square\)
+
+The threshold here is sufficient for this construction. No sharpness claim is made.
+
+\end{document}

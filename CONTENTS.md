@@ -20,7 +20,7 @@ Chapter I uses a compact Fourier calculation. [Rogerhu12, Volume III, Theorem 82
 
 The assertions of Chapter III concern the geometric setting over a separably closed field of positive characteristic. Compatibility under proper maps of families requires a proper map of total spaces.
 
-[PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) · [LaTeX](preprints/density-and-monodromy/paper/density-and-monodromy.tex) · [Guide](preprints/density-and-monodromy/) · [Ledger](LEDGER.md#pp-001)
+[PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) · [LaTeX](preprints/density-and-monodromy/paper/density-and-monodromy.tex) · [Source ZIP](archives/density-and-monodromy-source.zip) · [Guide](preprints/density-and-monodromy/) · [Ledger](LEDGER.md#pp-001)
 
 ## PP-005
 
@@ -30,7 +30,7 @@ Let $X$ be smooth, connected and quasi-projective over $\mathbb C$, with a smoot
 
 The proposed conclusion is a lattice over the ring of integers of a number field when the class is isolated with these data fixed. The argument uses ordinary isolation. It builds finite approximations to transport on local ramified covers, using the local proofs in [Litt, §§3–5](https://hexagonmath.org/pdf/2612.01289v1). Litt treats the compact case.
 
-[PDF](preprints/simpson-integrality/simpson-integrality.pdf) · [LaTeX](preprints/simpson-integrality/paper/simpson-integrality.tex) · [Guide](preprints/simpson-integrality/) · [Ledger](LEDGER.md#pp-005)
+[PDF](preprints/simpson-integrality/simpson-integrality.pdf) · [LaTeX](preprints/simpson-integrality/paper/simpson-integrality.tex) · [Source ZIP](archives/simpson-integrality-source.zip) · [Guide](preprints/simpson-integrality/) · [Ledger](LEDGER.md#pp-005)
 
 ## PP-002
 
@@ -42,7 +42,7 @@ The paper deduces this from the [bounded-degree truncated Vojta inequality, Theo
 
 [Campana, Remark 12.22(2)](https://arxiv.org/pdf/0705.0737v8#page=146) already relates orbifold Bombieri–Lang to finiteness of core images on an open set. The argument here modifies the base to control contact at contracted divisors and uses bounded-degree specialization and interpolation to pass to finitely generated fields.
 
-[PDF](preprints/campana-iv-a/campana-iv-a.pdf) · [LaTeX](preprints/campana-iv-a/paper/campana-iv-a.tex) · [Guide](preprints/campana-iv-a/) · [Ledger](LEDGER.md#pp-002)
+[PDF](preprints/campana-iv-a/campana-iv-a.pdf) · [LaTeX](preprints/campana-iv-a/paper/campana-iv-a.tex) · [Source ZIP](archives/campana-iv-a-source.zip) · [Guide](preprints/campana-iv-a/) · [Ledger](LEDGER.md#pp-002)
 
 ## PP-004
 
@@ -52,7 +52,7 @@ The proposed construction realizes the fundamental group of every connected comp
 
 The construction uses the core, a finite gerbe and meridian relations. Its inputs include [Liu, Theorem 1.2](https://jihaoliu.org/pdf/2610.0006.pdf#page=4) on abelianity for special orbifolds and [Jiang and Li, Theorem A](https://arxiv.org/pdf/2611.39577v2) on relative projective realization.
 
-[PDF](preprints/orbifold-realization/orbifold-realization.pdf) · [LaTeX](preprints/orbifold-realization/paper/orbifold-realization.tex) · [Guide](preprints/orbifold-realization/) · [Ledger](LEDGER.md#pp-004)
+[PDF](preprints/orbifold-realization/orbifold-realization.pdf) · [LaTeX](preprints/orbifold-realization/paper/orbifold-realization.tex) · [Source ZIP](archives/orbifold-realization-source.zip) · [Guide](preprints/orbifold-realization/) · [Ledger](LEDGER.md#pp-004)
 
 ## PP-003
 
@@ -62,7 +62,7 @@ Loeser’s 1996 question concerns a perverse sheaf on a torus over an algebraica
 
 [Gabber and Loeser, Theorem 3.4.3](https://webusers.imj-prg.fr/~francois.loeser/gabber_loeser.pdf) establish local freeness. [Ji, Lemma 2.13](https://arxiv.org/pdf/2408.08482#page=9) gives the mixed extension with field coefficients. The proposed argument performs the extension on the universal integral twist, chooses a basis over a local coefficient ring and restricts it to the entire comparison open.
 
-[PDF](preprints/loeser-mellin/loeser-mellin.pdf) · [LaTeX](preprints/loeser-mellin/paper/loeser-mellin.tex) · [Guide](preprints/loeser-mellin/) · [Ledger](LEDGER.md#pp-003)
+[PDF](preprints/loeser-mellin/loeser-mellin.pdf) · [LaTeX](preprints/loeser-mellin/paper/loeser-mellin.tex) · [Source ZIP](archives/loeser-mellin-source.zip) · [Guide](preprints/loeser-mellin/) · [Ledger](LEDGER.md#pp-003)
 
 <a name="additive-number-theory"></a>
 
@@ -72,7 +72,7 @@ Loeser’s 1996 question concerns a perverse sheaf on a torus over an algebraica
 
 How many fourth powers suffice for every $2\times2$ integer matrix? Five suffice by the common-characteristic-polynomial construction. Trace and entry congruences show that $\operatorname{diag}(1,5)$ cannot be a sum of four. See [Gadre and Katre, §7](https://arxiv.org/pdf/math/0702445#page=6) for representability over orders.
 
-[PDF](results/matrix-fourth-powers/matrix-fourth-powers.pdf) · [LaTeX](results/matrix-fourth-powers/paper/matrix-fourth-powers.tex) · [Guide](results/matrix-fourth-powers/) · [Ledger](LEDGER.md#cp-002)
+[PDF](results/matrix-fourth-powers/matrix-fourth-powers.pdf) · [LaTeX](results/matrix-fourth-powers/paper/matrix-fourth-powers.tex) · [Source ZIP](archives/matrix-fourth-powers-source.zip) · [Guide](results/matrix-fourth-powers/) · [Ledger](LEDGER.md#cp-002)
 
 ## CP-004
 
@@ -80,7 +80,7 @@ How many fourth powers suffice for every $2\times2$ integer matrix? Five suffice
 
 For every $n\ge1$ and $r\ge2$, the minimum product of Hadwiger numbers over $r$-part decompositions of the edges of $K_n$ is $n$. Empty parts are allowed. The lower bound even applies to overlapping covers. This answers [Hogben, Lin and Young, Conjecture 1.7](https://arxiv.org/pdf/1604.08817#page=4).
 
-[PDF](results/hadwiger-product/hadwiger-product.pdf) · [LaTeX](results/hadwiger-product/paper/hadwiger-product.tex) · [Guide](results/hadwiger-product/) · [Ledger](LEDGER.md#cp-004)
+[PDF](results/hadwiger-product/hadwiger-product.pdf) · [LaTeX](results/hadwiger-product/paper/hadwiger-product.tex) · [Source ZIP](archives/hadwiger-product-source.zip) · [Guide](results/hadwiger-product/) · [Ledger](LEDGER.md#cp-004)
 
 ## CP-003
 
@@ -88,7 +88,7 @@ For every $n\ge1$ and $r\ge2$, the minimum product of Hadwiger numbers over $r$-
 
 [McCarty](https://arxiv.org/abs/1706.07451) asks about linear bounds for the Colin de Verdière parameter. For every $\varepsilon>0$ and all sufficiently large $n$, a connected graph $G$ of order $n$ has connected complement and $\mu(G)+\mu(\overline G)<\varepsilon n$. There is also no universal $C>0$ giving the edge bound $|E(G)|\le C\mu(G)n$.
 
-[PDF](results/graph-complements/graph-complements.pdf) · [LaTeX](results/graph-complements/paper/graph-complements.tex) · [Guide](results/graph-complements/) · [Ledger](LEDGER.md#cp-003)
+[PDF](results/graph-complements/graph-complements.pdf) · [LaTeX](results/graph-complements/paper/graph-complements.tex) · [Source ZIP](archives/graph-complements-source.zip) · [Guide](results/graph-complements/) · [Ledger](LEDGER.md#cp-003)
 
 ## CP-008
 
@@ -96,7 +96,7 @@ For every $n\ge1$ and $r\ge2$, the minimum product of Hadwiger numbers over $r$-
 
 [Li and Shao, Conjecture 8.3](https://arxiv.org/html/2610.03122v1#S8) asks whether the matching polytope of every simple graph is Ehrhart positive. A bipartite graph on 416 vertices with 520 edges has a linear Ehrhart coefficient strictly between $-89$ and $-88$. The construction includes 521 certified lattice-point counts.
 
-[PDF](results/matching-polytopes/matching-polytopes.pdf) · [LaTeX](results/matching-polytopes/paper/matching-polytopes.tex) · [Guide](results/matching-polytopes/) · [Ledger](LEDGER.md#cp-008)
+[PDF](results/matching-polytopes/matching-polytopes.pdf) · [LaTeX](results/matching-polytopes/paper/matching-polytopes.tex) · [Source ZIP](archives/matching-polytopes-source.zip) · [Guide](results/matching-polytopes/) · [Ledger](LEDGER.md#cp-008)
 
 ## CP-005
 
@@ -104,7 +104,7 @@ For every $n\ge1$ and $r\ge2$, the minimum product of Hadwiger numbers over $r$-
 
 For the Mahler measure of the cyclovariety at conductor $k$, subtract $\frac12\log k$. The remainder tends to $-\gamma/2$ for odd $k$ and $-(\gamma+\log 2)/2$ for even $k$, with $\gamma$ Euler’s constant. This is the first-order expansion in [Cornelissen, Hokken and Ringeling, §10(vi)](https://arxiv.org/abs/2507.09303v3). The weaker logarithmic comparison is due to Vaseghi.
 
-[PDF](results/mahler-asymptotics/mahler-asymptotics.pdf) · [LaTeX](results/mahler-asymptotics/paper/mahler-asymptotics.tex) · [Guide](results/mahler-asymptotics/) · [Ledger](LEDGER.md#cp-005)
+[PDF](results/mahler-asymptotics/mahler-asymptotics.pdf) · [LaTeX](results/mahler-asymptotics/paper/mahler-asymptotics.tex) · [Source ZIP](archives/mahler-asymptotics-source.zip) · [Guide](results/mahler-asymptotics/) · [Ledger](LEDGER.md#cp-005)
 
 ## CP-009
 
@@ -112,7 +112,7 @@ For the Mahler measure of the cyclovariety at conductor $k$, subtract $\frac12\l
 
 For $k=2$, can any $m>4$ make all coefficients in the two-color series nonnegative? [Andrews and El Bachraoui, Open Problem 1](https://arxiv.org/pdf/2507.09276#page=10) records a negative coefficient for $m=5$. For every $m\ge6$ the series has infinitely many negative coefficients.
 
-[PDF](results/two-color-partitions/two-color-partitions.pdf) · [LaTeX](results/two-color-partitions/paper/two-color-partitions.tex) · [Guide](results/two-color-partitions/) · [Ledger](LEDGER.md#cp-009)
+[PDF](results/two-color-partitions/two-color-partitions.pdf) · [LaTeX](results/two-color-partitions/paper/two-color-partitions.tex) · [Source ZIP](archives/two-color-partitions-source.zip) · [Guide](results/two-color-partitions/) · [Ledger](LEDGER.md#cp-009)
 
 ## CP-006
 
@@ -120,7 +120,7 @@ For $k=2$, can any $m>4$ make all coefficients in the two-color series nonnegati
 
 For every number-field order $R$ with discriminant prime to three, every element of $M_2(R)$ is a sum of three cubes. Two cubes cannot represent $\operatorname{diag}(3,0)$. The result answers [Gadre and Katre, Remark 5.6](https://arxiv.org/pdf/math/0702445#page=5).
 
-[PDF](results/matrix-three-cubes/matrix-three-cubes.pdf) · [LaTeX](results/matrix-three-cubes/paper/matrix-three-cubes.tex) · [Guide](results/matrix-three-cubes/) · [Ledger](LEDGER.md#cp-006)
+[PDF](results/matrix-three-cubes/matrix-three-cubes.pdf) · [LaTeX](results/matrix-three-cubes/paper/matrix-three-cubes.tex) · [Source ZIP](archives/matrix-three-cubes-source.zip) · [Guide](results/matrix-three-cubes/) · [Ledger](LEDGER.md#cp-006)
 
 ## CP-007
 
@@ -128,4 +128,44 @@ For every number-field order $R$ with discriminant prime to three, every element
 
 Can a scalar period at even conductor have a differential annihilator with only real singularities? At conductor 30 every annihilator of actual order $r$ has 36 prescribed zeros of its leading polynomial, including nonreal zeros. The algebraic argument addresses [Cornelissen, Hokken and Ringeling, §10(vii)](https://arxiv.org/abs/2507.09303v3). The paper also gives a separate analytic argument outside the Lean proof.
 
-[PDF](results/conductor-thirty/conductor-thirty.pdf) · [LaTeX](results/conductor-thirty/paper/conductor-thirty.tex) · [Guide](results/conductor-thirty/) · [Ledger](LEDGER.md#cp-007)
+[PDF](results/conductor-thirty/conductor-thirty.pdf) · [LaTeX](results/conductor-thirty/paper/conductor-thirty.tex) · [Source ZIP](archives/conductor-thirty-source.zip) · [Guide](results/conductor-thirty/) · [Ledger](LEDGER.md#cp-007)
+
+## PP-008
+
+**No finite real order attains the Grothendieck constant** · Functional analysis · v1
+
+For each fixed positive integer d, the real Grothendieck constant of order d is strictly smaller than the unrestricted real constant. Both dimensions of the rectangular matrix may vary.
+
+[Guide](preprints/grothendieck-orders/) · [PDF](preprints/grothendieck-orders/grothendieck-orders.pdf) · [LaTeX](preprints/grothendieck-orders/paper/grothendieck-orders.tex) · [Source ZIP](archives/grothendieck-orders-source.zip)
+
+## PP-009
+
+**Strict separation at every finite complex Grothendieck order** · Functional analysis · v1
+
+For each positive integer d the complex Grothendieck constant with vectors in complex dimension d is strictly below the unrestricted complex constant, even with both matrix sizes free.
+
+[Guide](preprints/complex-grothendieck/) · [PDF](preprints/complex-grothendieck/complex-grothendieck.pdf) · [LaTeX](preprints/complex-grothendieck/paper/complex-grothendieck.tex) · [Source ZIP](archives/complex-grothendieck-source.zip)
+
+## PP-015
+
+**Sublinear sums and products on an integer matching** · Additive combinatorics · v1
+
+For a matching of n disjoint edges there are 2n distinct positive integer labels with both the number of edge sums and the number of edge products bounded by O((n log n)^(6/7)).
+
+[Guide](preprints/matching-sums-products/) · [PDF](preprints/matching-sums-products/matching-sums-products.pdf) · [LaTeX](preprints/matching-sums-products/paper/matching-sums-products.tex) · [Source ZIP](archives/matching-sums-products-source.zip)
+
+## PP-027
+
+**Equilateral sets on the flat Euclidean torus** · Discrete geometry · v1
+
+On the flat Euclidean torus of dimension d, the maximum equilateral cardinality divided by d tends to infinity as d grows. The construction works for all sufficiently large dimensions.
+
+[Guide](preprints/euclidean-torus/) · [PDF](preprints/euclidean-torus/euclidean-torus.pdf) · [LaTeX](preprints/euclidean-torus/paper/euclidean-torus.tex) · [Source ZIP](archives/euclidean-torus-source.zip)
+
+## CP-011
+
+**Consecutive products with the same prime factors** · Number theory · v1
+
+Count integer pairs 1 < m < n < X for which m(m + 1) and n(n + 1) have the same prime divisors. The proof counts two parametrized families and bounds the remaining pairs using a rational-point inequality and a classification of exceptional curves.
+
+[Guide](results/erdos-1980-consecutive-pairs/) · [PDF](results/erdos-1980-consecutive-pairs/erdos-1980-consecutive-pairs.pdf) · [LaTeX](results/erdos-1980-consecutive-pairs/paper/erdos-1980-consecutive-pairs.tex) · [Source ZIP](archives/erdos-1980-consecutive-pairs-source.zip) · [Lean theorem](results/erdos-1980-consecutive-pairs/lean/full/Audit.lean#L46)

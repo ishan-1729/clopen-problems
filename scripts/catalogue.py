@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import re
 
+from audit_links import paths
+
 ROOT = Path(__file__).resolve().parents[1]
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 FIELDS = "ID,Problem,Field,Outcome,Lean,Last replay,Public deposit,Priority,Declaration,Directory".split(",")
@@ -79,17 +81,19 @@ def read_ledger():
 
 
 def build(rows):
+    folders = {p.relative_to(ROOT).parts[:2] for p in paths() if len(p.relative_to(ROOT).parts) >= 3}
     for prefix, folder in (("PP-", "preprints"), ("CP-", "results")):
         expected = sorted(r["Directory"] for r in rows if r["ID"].startswith(prefix))
-        if expected != sorted(p.name for p in Path(folder).iterdir() if p.is_dir()):
+        if expected != sorted(name for group, name in folders if group == folder):
             raise ValueError(f"Ledger and {folder} directories disagree")
 
     symbols = {"Verified": "✅", "Saved report": "🟡", "Not formalized": "⬜"}
     counts = {s: sum(r["Lean"] == s for r in rows) for s in symbols}
     index = [
-        f"**{len(rows)} papers** · ✅ {counts['Verified']} Lean replays · "
+        f"**{len(rows)} papers** · ✅ {counts['Verified']} Lean "
+        f"{'replay' if counts['Verified'] == 1 else 'replays'} · "
         f"🟡 {counts['Saved report']} saved axiom reports · "
-        f"⬜ {counts['Not formalized']} proposed proofs without Lean",
+        f"⬜ {counts['Not formalized']} written proofs",
         "",
         "| Problem | Result | Lean | Paper |",
         "|---|---|:---:|:---:|",
@@ -117,7 +121,7 @@ def build(rows):
         guide = f"[{label}]({folder}/)"
         links = (f"[PDF]({pdf}) · [LaTeX]({tex}) · [Guide]({folder}/) · "
                  f"[Catalogue](CONTENTS.md#{anchor})")
-        status = "Not formalized"
+        status = "Written proof"
         if formal:
             target, report, replay = proof_links(row, folder)
             date = row["Last replay"]
@@ -133,7 +137,10 @@ def build(rows):
             details.extend([f"[`{row['Declaration']}`]({target}) · [Replay script]({replay}) · "
                             f"[Axiom report]({report})", ""])
         else:
-            details.extend(["Proposed written proof. No Lean formalization accompanies this paper.", ""])
+            note = "Proposed written proof."
+            if (folder / "checks" / "DensityThreshold.lean").is_file():
+                note += f" The [arithmetic calculation]({folder}/checks/) covers only the numerical and logical steps."
+            details.extend([note, ""])
 
     source = Path("README.md").read_text()
     if source.count(START) != 1 or source.count(END) != 1 or source.index(START) > source.index(END):

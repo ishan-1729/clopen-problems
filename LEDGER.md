@@ -6,11 +6,11 @@ A replay date records a complete local Lean run. A saved report records the expe
 
 | ID | Problem | Lean | Public deposit | Priority |
 |---|---|---|---|---|
-| [PP-001](#pp-001) | [de Jong, Esnault–Kerz and Kashiwara](preprints/density-and-monodromy/) | ⬜ Not formalized | GitHub 2026-12-29 | Unclaimed |
-| [PP-005](#pp-005) | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | ⬜ Not formalized | GitHub 2026-12-29 | Unclaimed |
-| [PP-002](#pp-002) | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | ⬜ Not formalized | GitHub 2026-12-29 | Unclaimed |
-| [PP-004](#pp-004) | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | ⬜ Not formalized | GitHub 2026-12-29 | Unclaimed |
-| [PP-003](#pp-003) | [Loeser’s Mellin-transform freeness conjecture](preprints/loeser-mellin/) | ⬜ Not formalized | GitHub 2026-12-29 | Unclaimed |
+| [PP-001](#pp-001) | [de Jong, Esnault–Kerz and Kashiwara](preprints/density-and-monodromy/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
+| [PP-005](#pp-005) | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
+| [PP-002](#pp-002) | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
+| [PP-004](#pp-004) | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
+| [PP-003](#pp-003) | [Loeser’s Mellin-transform freeness conjecture](preprints/loeser-mellin/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
 | [CP-002](#cp-002) | [Fourth Waring number of M₂(ℤ)](results/matrix-fourth-powers/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
 | [CP-004](#cp-004) | [Hogben–Lin–Young on Hadwiger products](results/hadwiger-product/) | 🟡 Saved axiom report | GitHub 2026-12-29 | Unclaimed |
 | [CP-003](#cp-003) | [McCarty’s complement and edge questions](results/graph-complements/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
@@ -19,6 +19,11 @@ A replay date records a complete local Lean run. A saved report records the expe
 | [CP-009](#cp-009) | [Andrews–El Bachraoui on two-color partitions](results/two-color-partitions/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
 | [CP-006](#cp-006) | [Gadre–Katre on two-by-two matrix cubes](results/matrix-three-cubes/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
 | [CP-007](#cp-007) | [Scalar periods at conductor 30](results/conductor-thirty/) | 🟡 Saved axiom report | GitHub 2026-12-29 | Unclaimed |
+| [PP-008](#pp-008) | [Real Grothendieck constants](preprints/grothendieck-orders/) | ⬜ Written proof | Unpublished | Unclaimed |
+| [PP-009](#pp-009) | [Complex Grothendieck constants](preprints/complex-grothendieck/) | ⬜ Written proof | Unpublished | Unclaimed |
+| [PP-015](#pp-015) | [Sums and products on a matching](preprints/matching-sums-products/) | ⬜ Written proof | Unpublished | Unclaimed |
+| [PP-027](#pp-027) | [Alon’s flat-torus question](preprints/euclidean-torus/) | ⬜ Written proof | Unpublished | Unclaimed |
+| [CP-011](#cp-011) | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | ✅ Replayed 2026-12-30 | Unpublished | Unclaimed |
 
 ## PP-001
 
@@ -28,7 +33,7 @@ Finite geometric image, strong arithmetic density and semisimplicity in positive
 
 [PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) · [LaTeX](preprints/density-and-monodromy/paper/density-and-monodromy.tex) · [Guide](preprints/density-and-monodromy/) · [Catalogue](CONTENTS.md#pp-001)
 
-Proposed written proof. No Lean formalization accompanies this paper.
+Proposed written proof.
 
 ## PP-005
 
@@ -38,7 +43,7 @@ Integral lattices for isolated local systems with fixed torsion determinant.
 
 [PDF](preprints/simpson-integrality/simpson-integrality.pdf) · [LaTeX](preprints/simpson-integrality/paper/simpson-integrality.tex) · [Guide](preprints/simpson-integrality/) · [Catalogue](CONTENTS.md#pp-005)
 
-Proposed written proof. No Lean formalization accompanies this paper.
+Proposed written proof.
 
 ## PP-002
 
@@ -48,7 +53,7 @@ Non-density of core images via truncated Vojta.
 
 [PDF](preprints/campana-iv-a/campana-iv-a.pdf) · [LaTeX](preprints/campana-iv-a/paper/campana-iv-a.tex) · [Guide](preprints/campana-iv-a/) · [Catalogue](CONTENTS.md#pp-002)
 
-Proposed written proof. No Lean formalization accompanies this paper.
+Proposed written proof.
 
 ## PP-004
 
@@ -58,7 +63,7 @@ Realization by a smooth projective surface.
 
 [PDF](preprints/orbifold-realization/orbifold-realization.pdf) · [LaTeX](preprints/orbifold-realization/paper/orbifold-realization.tex) · [Guide](preprints/orbifold-realization/) · [Catalogue](CONTENTS.md#pp-004)
 
-Proposed written proof. No Lean formalization accompanies this paper.
+Proposed written proof.
 
 ## PP-003
 
@@ -68,7 +73,7 @@ A global basis on the comparison locus.
 
 [PDF](preprints/loeser-mellin/loeser-mellin.pdf) · [LaTeX](preprints/loeser-mellin/paper/loeser-mellin.tex) · [Guide](preprints/loeser-mellin/) · [Catalogue](CONTENTS.md#pp-003)
 
-Proposed written proof. No Lean formalization accompanies this paper.
+Proposed written proof.
 
 ## CP-002
 
@@ -149,3 +154,53 @@ Exactly three over number-field orders of discriminant prime to 3.
 [PDF](results/conductor-thirty/conductor-thirty.pdf) · [LaTeX](results/conductor-thirty/paper/conductor-thirty.tex) · [Guide](results/conductor-thirty/) · [Catalogue](CONTENTS.md#cp-007)
 
 [`C30.conductor_thirty`](results/conductor-thirty/lean/full/Result.lean#L39) · [Replay script](results/conductor-thirty/lean/full/replay.sh) · [Axiom report](results/conductor-thirty/lean/full/axioms.txt)
+
+## PP-008
+
+**Real Grothendieck constants** · Functional analysis
+
+A strict gap at each fixed vector dimension over the reals.
+
+[PDF](preprints/grothendieck-orders/grothendieck-orders.pdf) · [LaTeX](preprints/grothendieck-orders/paper/grothendieck-orders.tex) · [Guide](preprints/grothendieck-orders/) · [Catalogue](CONTENTS.md#pp-008)
+
+Proposed written proof.
+
+## PP-009
+
+**Complex Grothendieck constants** · Functional analysis
+
+A strict gap at each fixed complex vector dimension.
+
+[PDF](preprints/complex-grothendieck/complex-grothendieck.pdf) · [LaTeX](preprints/complex-grothendieck/paper/complex-grothendieck.tex) · [Guide](preprints/complex-grothendieck/) · [Catalogue](CONTENTS.md#pp-009)
+
+Proposed written proof.
+
+## PP-015
+
+**Sums and products on a matching** · Additive combinatorics
+
+Distinct integer labels with both counts of order at most (n log n)^(6/7).
+
+[PDF](preprints/matching-sums-products/matching-sums-products.pdf) · [LaTeX](preprints/matching-sums-products/paper/matching-sums-products.tex) · [Guide](preprints/matching-sums-products/) · [Catalogue](CONTENTS.md#pp-015)
+
+Proposed written proof.
+
+## PP-027
+
+**Alon’s flat-torus question** · Discrete geometry
+
+Superlinear size in all sufficiently large dimensions.
+
+[PDF](preprints/euclidean-torus/euclidean-torus.pdf) · [LaTeX](preprints/euclidean-torus/paper/euclidean-torus.tex) · [Guide](preprints/euclidean-torus/) · [Catalogue](CONTENTS.md#pp-027)
+
+Proposed written proof.
+
+## CP-011
+
+**Erdős on consecutive products with equal prime support** · Number theory
+
+Two main terms of orders X^(1/3) and X^(1/4) with error O(X^(1/5)).
+
+[PDF](results/erdos-1980-consecutive-pairs/erdos-1980-consecutive-pairs.pdf) · [LaTeX](results/erdos-1980-consecutive-pairs/paper/erdos-1980-consecutive-pairs.tex) · [Guide](results/erdos-1980-consecutive-pairs/) · [Catalogue](CONTENTS.md#cp-011)
+
+[`ConsecutiveProducts.erdos_1980`](results/erdos-1980-consecutive-pairs/lean/full/Audit.lean#L46) · [Replay script](results/erdos-1980-consecutive-pairs/lean/full/replay.sh) · [Axiom report](results/erdos-1980-consecutive-pairs/lean/full/axioms.txt)
