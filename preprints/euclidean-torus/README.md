@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#pp-027) · [Ledger](../../LEDGER.md#pp-027)
 
-**PP-027** · Proposed proof · v1 · 30 December 2026
+**PP-027** · Proposed proof · v1
 
 [Read the PDF](euclidean-torus.pdf) · [LaTeX source](paper/euclidean-torus.tex) · [Alon’s question](https://web.math.princeton.edu/~nalon/PDFS/equitor.pdf)
 

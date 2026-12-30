@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#cp-006) · [CP-006 ledger](../../LEDGER.md#cp-006) · [Verification](../../docs/verification.md)
 
-**CP-006** · Lean proof · v1 · 29 December 2026
+**CP-006** · Lean proof · v1
 
 [Manuscript](matrix-three-cubes.pdf) · [LaTeX](paper/matrix-three-cubes.tex) · [End-to-end Lean proof](lean/) · [Construction checks](checks/verify_cubes.py) · [Quadratic-order tests](checks/audit_cubes.py)
 

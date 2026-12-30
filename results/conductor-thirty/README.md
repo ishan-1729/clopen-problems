@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#cp-007) · [CP-007 ledger](../../LEDGER.md#cp-007) · [Verification](../../docs/verification.md)
 
-**CP-007** · Lean proof · v1 · 29 December 2026
+**CP-007** · Lean proof · v1
 
 [Manuscript](conductor-thirty.pdf) · [LaTeX](paper/conductor-thirty.tex) · [End-to-end Lean proof](lean/) · [Arithmetic checks](checks/)
 

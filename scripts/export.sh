@@ -25,6 +25,6 @@ git archive --format=tar "$tree" | tar -xf - -C "$tmp"
   bash verify.sh records
   python3 -B scripts/validate.py --pdf
 )
-git archive --format=zip --prefix=clopen-problems/ --output="$tmp/edition.zip" "$tree"
+TZ=UTC git archive --format=zip --mtime=1980-01-01T00:00:00Z --prefix=clopen-problems/ --output="$tmp/edition.zip" "$tree"
 (set -C; cat "$tmp/edition.zip" > "$dest")
 sha256sum "$dest"

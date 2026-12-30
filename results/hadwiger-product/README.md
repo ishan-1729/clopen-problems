@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#cp-004) · [CP-004 ledger](../../LEDGER.md#cp-004) · [Verification](../../docs/verification.md)
 
-**CP-004** · Lean proof · v1 · 29 December 2026
+**CP-004** · Lean proof · v1
 
 [Manuscript](hadwiger-product.pdf) · [LaTeX](paper/hadwiger-product.tex) · [End-to-end Lean proof](lean/)
 

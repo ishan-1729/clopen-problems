@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#pp-005) · [Ledger](../../LEDGER.md#pp-005)
 
-**PP-005** · Proposed proof · v3 · 29 December 2026
+**PP-005** · Proposed proof · v3
 
 [Read the PDF](simpson-integrality.pdf) · [LaTeX source](paper/simpson-integrality.tex)
 

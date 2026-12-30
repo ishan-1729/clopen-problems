@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#pp-003) · [Ledger](../../LEDGER.md#pp-003)
 
-**PP-003** · Proposed proof · v2 · 29 December 2026
+**PP-003** · Proposed proof · v2
 
 [Read the PDF](loeser-mellin.pdf) · [LaTeX source](paper/loeser-mellin.tex)
 

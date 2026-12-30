@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#cp-009) · [CP-009 ledger](../../LEDGER.md#cp-009) · [Verification](../../docs/verification.md)
 
-**CP-009** · Lean proof · v1 · 29 December 2026
+**CP-009** · Lean proof · v1
 
 [Manuscript](two-color-partitions.pdf) · [LaTeX](paper/two-color-partitions.tex) · [End-to-end Lean proof](lean/) · [Product checks](checks/verify_andrews.py) · [Independent tests](checks/audit_andrews.py)
 

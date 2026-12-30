@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#pp-001) · [Ledger](../../LEDGER.md#pp-001)
 
-**PP-001** · Proposed proof · v1 · 29 December 2026
+**PP-001** · Proposed proof · v1
 
 [Read the PDF](density-and-monodromy.pdf) · [LaTeX source](paper/density-and-monodromy.tex)
 

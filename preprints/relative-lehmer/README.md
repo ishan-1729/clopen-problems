@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#pp-010) · [Ledger](../../LEDGER.md#pp-010)
 
-**PP-010** · Proposed proof · v2 · 30 December 2026
+**PP-010** · Proposed proof · v2
 
 [Read the PDF](relative-lehmer.pdf) · [LaTeX source](paper/relative-lehmer.tex) · [Silverman, Conjecture 1](https://arxiv.org/pdf/2402.14771#page=2)
 

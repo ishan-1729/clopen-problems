@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#pp-009) · [Ledger](../../LEDGER.md#pp-009)
 
-**PP-009** · Proposed proof · v1 · 30 December 2026
+**PP-009** · Proposed proof · v1
 
 [Read the PDF](complex-grothendieck.pdf) · [LaTeX source](paper/complex-grothendieck.tex) · [Complex Grothendieck inequality](https://doi.org/10.1007/BF02790792)
 

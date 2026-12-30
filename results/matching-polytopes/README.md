@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#cp-008) · [CP-008 ledger](../../LEDGER.md#cp-008) · [Verification](../../docs/verification.md)
 
-**CP-008** · Lean proof · v1 · 29 December 2026
+**CP-008** · Lean proof · v1
 
 [Manuscript](matching-polytopes.pdf) · [LaTeX](paper/matching-polytopes.tex) · [End-to-end Lean proof](lean/) · [Independent computations](checks/)
 

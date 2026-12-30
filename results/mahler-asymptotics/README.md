@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#cp-005) · [CP-005 ledger](../../LEDGER.md#cp-005) · [Verification](../../docs/verification.md)
 
-**CP-005** · Lean proof · v1 · 29 December 2026
+**CP-005** · Lean proof · v1
 
 [Manuscript (PDF)](mahler-asymptotics.pdf) · [LaTeX](paper/mahler-asymptotics.tex) · [Lean proofs and scope](lean/)
 

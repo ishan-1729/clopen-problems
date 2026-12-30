@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#cp-011) · [Ledger](../../LEDGER.md#cp-011)
 
-**CP-011** · Lean proof · v1 · 30 December 2026
+**CP-011** · Lean proof · v1
 
 [Manuscript (PDF)](erdos-1980-consecutive-pairs.pdf) · [LaTeX](paper/erdos-1980-consecutive-pairs.tex) · [Lean proofs and scope](lean/) · [Finite checks](checks/)
 

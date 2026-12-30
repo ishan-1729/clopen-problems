@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#pp-015) · [Ledger](../../LEDGER.md#pp-015)
 
-**PP-015** · Proposed proof · v1 · 30 December 2026
+**PP-015** · Proposed proof · v1
 
 [Read the PDF](matching-sums-products.pdf) · [LaTeX source](paper/matching-sums-products.tex) · [The matching question](https://arxiv.org/pdf/0905.0135#page=24)
 

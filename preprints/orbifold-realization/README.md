@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#pp-004) · [Ledger](../../LEDGER.md#pp-004)
 
-**PP-004** · Proposed proof · v3 · 29 December 2026
+**PP-004** · Proposed proof · v3
 
 [Read the PDF](orbifold-realization.pdf) · [LaTeX source](paper/orbifold-realization.tex)
 

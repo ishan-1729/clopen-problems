@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#cp-003) · [CP-003 ledger](../../LEDGER.md#cp-003) · [Verification](../../docs/verification.md)
 
-**CP-003** · Lean proof · v1 · 29 December 2026
+**CP-003** · Lean proof · v1
 
 [Manuscript](graph-complements.pdf) · [LaTeX](paper/graph-complements.tex) · [End-to-end Lean proof](lean/)
 

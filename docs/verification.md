@@ -53,8 +53,6 @@ cmp "$out/loeser-mellin.pdf" loeser-mellin.pdf
 
 Exact PDF bytes can depend on the TeX distribution and font versions.
 
-## Update the indexes
+## Verify the indexes
 
-Edit [LEDGER.csv](../LEDGER.csv), then run `python3 -B scripts/catalogue.py --write`. Use `python3 -B scripts/catalogue.py` to check the generated views. The [root manifest](../SHA256SUMS) covers the tracked release files except itself and the Git ignore file.
-
-The [edition guide](RELEASING.md) covers manuscript layout and snapshot export.
+Run `python3 -B scripts/catalogue.py` to compare the generated views with [LEDGER.csv](../LEDGER.csv). The [root manifest](../SHA256SUMS) covers the tracked files except itself and the Git ignore file.

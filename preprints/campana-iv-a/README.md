@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#pp-002) · [Ledger](../../LEDGER.md#pp-002)
 
-**PP-002** · Proposed proof · v2 · 29 December 2026
+**PP-002** · Proposed proof · v2
 
 [Read the PDF](campana-iv-a.pdf) · [LaTeX source](paper/campana-iv-a.tex)
 

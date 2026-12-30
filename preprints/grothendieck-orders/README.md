@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#pp-008) · [Ledger](../../LEDGER.md#pp-008)
 
-**PP-008** · Proposed proof · v1 · 30 December 2026
+**PP-008** · Proposed proof · v1
 
 [Read the PDF](grothendieck-orders.pdf) · [LaTeX source](paper/grothendieck-orders.tex) · [Finite-order comparison](https://hexagonmath.org/pdf/2612.09267v1#page=2)
 

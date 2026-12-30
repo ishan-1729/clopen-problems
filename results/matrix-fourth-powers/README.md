@@ -2,7 +2,7 @@
 
 [Clopen Problems](../../README.md) · [Catalogue](../../CONTENTS.md#cp-002) · [CP-002 ledger](../../LEDGER.md#cp-002) · [Verification](../../docs/verification.md)
 
-**CP-002** · ✅ Full Lean proof · v1 · 29 December 2026
+**CP-002** · ✅ Full Lean proof · v1
 
 [Manuscript](matrix-fourth-powers.pdf) · [LaTeX](paper/matrix-fourth-powers.tex) · [Lean source](lean/MatrixFourth.lean) · [Axiom report](lean/axioms.txt)
 
