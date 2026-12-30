@@ -7,11 +7,17 @@ A replay date records a complete local Lean run. A saved report records the expe
 | ID | Problem | Lean |
 |---|---|---|
 | [PP-001](#pp-001) | [Esnault–Kerz, Conjecture 3.3 on strong arithmetic density](preprints/density-and-monodromy/)<br>[Kashiwara’s geometric conjectures in positive characteristic](preprints/density-and-monodromy/)<br>[de Jong’s finite geometric image conjecture (2.3)](preprints/density-and-monodromy/) | ⬜ Written proof |
+| [PP-008](#pp-008) | [Real Grothendieck constants](preprints/grothendieck-orders/) | ⬜ Written proof |
+| [PP-009](#pp-009) | [Complex Grothendieck constants](preprints/complex-grothendieck/) | ⬜ Written proof |
+| [PP-010](#pp-010) | [Silverman’s elliptic Lehmer question](preprints/relative-lehmer/) | ⬜ Written proof |
 | [PP-005](#pp-005) | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | ⬜ Written proof |
 | [PP-002](#pp-002) | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | ⬜ Written proof |
+| [PP-015](#pp-015) | [Sums and products on a matching](preprints/matching-sums-products/) | ⬜ Written proof |
 | [PP-004](#pp-004) | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | ⬜ Written proof |
 | [PP-003](#pp-003) | [Loeser’s Mellin-transform freeness conjecture](preprints/loeser-mellin/) | ⬜ Written proof |
+| [PP-027](#pp-027) | [Alon’s flat-torus question](preprints/euclidean-torus/) | ⬜ Written proof |
 | [CP-002](#cp-002) | [Fourth Waring number of M₂(ℤ)](results/matrix-fourth-powers/) | ✅ Replayed 2026-12-29 |
+| [CP-011](#cp-011) | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | ✅ Replayed 2026-12-30 |
 | [CP-004](#cp-004) | [Hogben–Lin–Young on Hadwiger products](results/hadwiger-product/) | 🟡 Saved axiom report |
 | [CP-003](#cp-003) | [McCarty’s complement and edge questions](results/graph-complements/) | ✅ Replayed 2026-12-29 |
 | [CP-008](#cp-008) | [Li–Shao on matching polytopes](results/matching-polytopes/) | 🟡 Saved axiom report |
@@ -19,12 +25,6 @@ A replay date records a complete local Lean run. A saved report records the expe
 | [CP-009](#cp-009) | [Andrews–El Bachraoui on two-color partitions](results/two-color-partitions/) | ✅ Replayed 2026-12-29 |
 | [CP-006](#cp-006) | [Gadre–Katre on two-by-two matrix cubes](results/matrix-three-cubes/) | ✅ Replayed 2026-12-29 |
 | [CP-007](#cp-007) | [Scalar periods at conductor 30](results/conductor-thirty/) | 🟡 Saved axiom report |
-| [PP-008](#pp-008) | [Real Grothendieck constants](preprints/grothendieck-orders/) | ⬜ Written proof |
-| [PP-009](#pp-009) | [Complex Grothendieck constants](preprints/complex-grothendieck/) | ⬜ Written proof |
-| [PP-015](#pp-015) | [Sums and products on a matching](preprints/matching-sums-products/) | ⬜ Written proof |
-| [PP-027](#pp-027) | [Alon’s flat-torus question](preprints/euclidean-torus/) | ⬜ Written proof |
-| [CP-011](#cp-011) | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | ✅ Replayed 2026-12-30 |
-| [PP-010](#pp-010) | [Silverman’s elliptic Lehmer question](preprints/relative-lehmer/) | ⬜ Written proof |
 
 ## PP-001
 
@@ -33,6 +33,36 @@ A replay date records a complete local Lean run. A saved report records the expe
 Proposed proofs in all ranks, including coefficient prime two when the base characteristic is odd.
 
 [PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) · [LaTeX](preprints/density-and-monodromy/paper/density-and-monodromy.tex) · [Guide](preprints/density-and-monodromy/) · [Catalogue](CONTENTS.md#pp-001)
+
+Proposed written proof.
+
+## PP-008
+
+**Real Grothendieck constants** · Functional analysis
+
+A strict gap at each fixed vector dimension over the reals.
+
+[PDF](preprints/grothendieck-orders/grothendieck-orders.pdf) · [LaTeX](preprints/grothendieck-orders/paper/grothendieck-orders.tex) · [Guide](preprints/grothendieck-orders/) · [Catalogue](CONTENTS.md#pp-008)
+
+Proposed written proof.
+
+## PP-009
+
+**Complex Grothendieck constants** · Functional analysis
+
+A strict gap at each fixed complex vector dimension.
+
+[PDF](preprints/complex-grothendieck/complex-grothendieck.pdf) · [LaTeX](preprints/complex-grothendieck/paper/complex-grothendieck.tex) · [Guide](preprints/complex-grothendieck/) · [Catalogue](CONTENTS.md#pp-009)
+
+Proposed written proof.
+
+## PP-010
+
+**Silverman’s elliptic Lehmer question** · Arithmetic geometry
+
+An inverse-degree bound relative to torsion, with an inseparability correction.
+
+[PDF](preprints/relative-lehmer/relative-lehmer.pdf) · [LaTeX](preprints/relative-lehmer/paper/relative-lehmer.tex) · [Guide](preprints/relative-lehmer/) · [Catalogue](CONTENTS.md#pp-010)
 
 Proposed written proof.
 
@@ -56,6 +86,16 @@ Non-density of core images via truncated Vojta.
 
 Proposed written proof.
 
+## PP-015
+
+**Sums and products on a matching** · Additive combinatorics
+
+Distinct integer labels with both counts of order at most (n log n)^(6/7).
+
+[PDF](preprints/matching-sums-products/matching-sums-products.pdf) · [LaTeX](preprints/matching-sums-products/paper/matching-sums-products.tex) · [Guide](preprints/matching-sums-products/) · [Catalogue](CONTENTS.md#pp-015)
+
+Proposed written proof.
+
 ## PP-004
 
 **Compact Kähler orbifold groups** · Complex geometry
@@ -76,6 +116,16 @@ A global basis on the comparison locus.
 
 Proposed written proof.
 
+## PP-027
+
+**Alon’s flat-torus question** · Discrete geometry
+
+Superlinear size in all sufficiently large dimensions.
+
+[PDF](preprints/euclidean-torus/euclidean-torus.pdf) · [LaTeX](preprints/euclidean-torus/paper/euclidean-torus.tex) · [Guide](preprints/euclidean-torus/) · [Catalogue](CONTENTS.md#pp-027)
+
+Proposed written proof.
+
 ## CP-002
 
 **Fourth Waring number of M₂(ℤ)** · Additive number theory
@@ -85,6 +135,16 @@ Exactly five fourth powers.
 [PDF](results/matrix-fourth-powers/matrix-fourth-powers.pdf) · [LaTeX](results/matrix-fourth-powers/paper/matrix-fourth-powers.tex) · [Guide](results/matrix-fourth-powers/) · [Catalogue](CONTENTS.md#cp-002)
 
 [`MatrixFourth.waring_number`](results/matrix-fourth-powers/lean/MatrixFourth.lean#L803) · [Replay script](results/matrix-fourth-powers/lean/replay.sh) · [Axiom report](results/matrix-fourth-powers/lean/axioms.txt)
+
+## CP-011
+
+**Erdős on consecutive products with equal prime support** · Number theory
+
+Two main terms of orders X^(1/3) and X^(1/4) with error O(X^(1/5)).
+
+[PDF](results/erdos-1980-consecutive-pairs/erdos-1980-consecutive-pairs.pdf) · [LaTeX](results/erdos-1980-consecutive-pairs/paper/erdos-1980-consecutive-pairs.tex) · [Guide](results/erdos-1980-consecutive-pairs/) · [Catalogue](CONTENTS.md#cp-011)
+
+[`ConsecutiveProducts.erdos_1980`](results/erdos-1980-consecutive-pairs/lean/full/Audit.lean#L46) · [Replay script](results/erdos-1980-consecutive-pairs/lean/full/replay.sh) · [Axiom report](results/erdos-1980-consecutive-pairs/lean/full/axioms.txt)
 
 ## CP-004
 
@@ -155,63 +215,3 @@ Exactly three over number-field orders of discriminant prime to 3.
 [PDF](results/conductor-thirty/conductor-thirty.pdf) · [LaTeX](results/conductor-thirty/paper/conductor-thirty.tex) · [Guide](results/conductor-thirty/) · [Catalogue](CONTENTS.md#cp-007)
 
 [`C30.conductor_thirty`](results/conductor-thirty/lean/full/Result.lean#L39) · [Replay script](results/conductor-thirty/lean/full/replay.sh) · [Axiom report](results/conductor-thirty/lean/full/axioms.txt)
-
-## PP-008
-
-**Real Grothendieck constants** · Functional analysis
-
-A strict gap at each fixed vector dimension over the reals.
-
-[PDF](preprints/grothendieck-orders/grothendieck-orders.pdf) · [LaTeX](preprints/grothendieck-orders/paper/grothendieck-orders.tex) · [Guide](preprints/grothendieck-orders/) · [Catalogue](CONTENTS.md#pp-008)
-
-Proposed written proof.
-
-## PP-009
-
-**Complex Grothendieck constants** · Functional analysis
-
-A strict gap at each fixed complex vector dimension.
-
-[PDF](preprints/complex-grothendieck/complex-grothendieck.pdf) · [LaTeX](preprints/complex-grothendieck/paper/complex-grothendieck.tex) · [Guide](preprints/complex-grothendieck/) · [Catalogue](CONTENTS.md#pp-009)
-
-Proposed written proof.
-
-## PP-015
-
-**Sums and products on a matching** · Additive combinatorics
-
-Distinct integer labels with both counts of order at most (n log n)^(6/7).
-
-[PDF](preprints/matching-sums-products/matching-sums-products.pdf) · [LaTeX](preprints/matching-sums-products/paper/matching-sums-products.tex) · [Guide](preprints/matching-sums-products/) · [Catalogue](CONTENTS.md#pp-015)
-
-Proposed written proof.
-
-## PP-027
-
-**Alon’s flat-torus question** · Discrete geometry
-
-Superlinear size in all sufficiently large dimensions.
-
-[PDF](preprints/euclidean-torus/euclidean-torus.pdf) · [LaTeX](preprints/euclidean-torus/paper/euclidean-torus.tex) · [Guide](preprints/euclidean-torus/) · [Catalogue](CONTENTS.md#pp-027)
-
-Proposed written proof.
-
-## CP-011
-
-**Erdős on consecutive products with equal prime support** · Number theory
-
-Two main terms of orders X^(1/3) and X^(1/4) with error O(X^(1/5)).
-
-[PDF](results/erdos-1980-consecutive-pairs/erdos-1980-consecutive-pairs.pdf) · [LaTeX](results/erdos-1980-consecutive-pairs/paper/erdos-1980-consecutive-pairs.tex) · [Guide](results/erdos-1980-consecutive-pairs/) · [Catalogue](CONTENTS.md#cp-011)
-
-[`ConsecutiveProducts.erdos_1980`](results/erdos-1980-consecutive-pairs/lean/full/Audit.lean#L46) · [Replay script](results/erdos-1980-consecutive-pairs/lean/full/replay.sh) · [Axiom report](results/erdos-1980-consecutive-pairs/lean/full/axioms.txt)
-
-## PP-010
-
-**Silverman’s elliptic Lehmer question** · Arithmetic geometry
-
-An inverse-degree bound relative to torsion, with an inseparability correction.
-
-[PDF](preprints/relative-lehmer/relative-lehmer.pdf) · [LaTeX](preprints/relative-lehmer/paper/relative-lehmer.tex) · [Guide](preprints/relative-lehmer/) · [Catalogue](CONTENTS.md#pp-010)
-
-Proposed written proof.

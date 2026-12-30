@@ -22,6 +22,30 @@ The assertions of Chapter III concern the geometric setting over a separably clo
 
 [PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) · [LaTeX](preprints/density-and-monodromy/paper/density-and-monodromy.tex) · [Source ZIP](archives/density-and-monodromy-source.zip) · [Guide](preprints/density-and-monodromy/) · [Ledger](LEDGER.md#pp-001)
 
+## PP-008
+
+**No finite real order attains the Grothendieck constant** · Functional analysis · v1
+
+For each fixed positive integer d, the real Grothendieck constant of order d is strictly smaller than the unrestricted real constant. Both dimensions of the rectangular matrix may vary.
+
+[Guide](preprints/grothendieck-orders/) · [PDF](preprints/grothendieck-orders/grothendieck-orders.pdf) · [LaTeX](preprints/grothendieck-orders/paper/grothendieck-orders.tex) · [Source ZIP](archives/grothendieck-orders-source.zip)
+
+## PP-009
+
+**Strict separation at every finite complex Grothendieck order** · Functional analysis · v1
+
+For each positive integer d the complex Grothendieck constant with vectors in complex dimension d is strictly below the unrestricted complex constant, even with both matrix sizes free.
+
+[Guide](preprints/complex-grothendieck/) · [PDF](preprints/complex-grothendieck/complex-grothendieck.pdf) · [LaTeX](preprints/complex-grothendieck/paper/complex-grothendieck.tex) · [Source ZIP](archives/complex-grothendieck-source.zip)
+
+## PP-010
+
+**Relative elliptic heights over geometric function fields** · Arithmetic geometry · v2
+
+For a nonisotrivial elliptic curve over a one-variable function field with algebraically closed constants, the proposed characteristic-zero bound is $\widehat h(P)\ge 1/(655360D)$, where $D$ is the degree of a nontorsion point over the full torsion field. In characteristic $p>0$ the bound is $1/(8192pD)$ over the maximal separable part of the torsion field. Passing to full torsion for arbitrary points requires an inseparability correction.
+
+[Guide](preprints/relative-lehmer/) · [PDF](preprints/relative-lehmer/relative-lehmer.pdf) · [LaTeX](preprints/relative-lehmer/paper/relative-lehmer.tex) · [Source ZIP](archives/relative-lehmer-source.zip)
+
 ## PP-005
 
 **Integrality of isolated local systems with fixed boundary classes** · Complex geometry · v3
@@ -43,6 +67,14 @@ The paper deduces this from the [bounded-degree truncated Vojta inequality, Theo
 [Campana, Remark 12.22(2)](https://arxiv.org/pdf/0705.0737v8#page=146) already relates orbifold Bombieri–Lang to finiteness of core images on an open set. The argument here modifies the base to control contact at contracted divisors and uses bounded-degree specialization and interpolation to pass to finitely generated fields.
 
 [PDF](preprints/campana-iv-a/campana-iv-a.pdf) · [LaTeX](preprints/campana-iv-a/paper/campana-iv-a.tex) · [Source ZIP](archives/campana-iv-a-source.zip) · [Guide](preprints/campana-iv-a/) · [Ledger](LEDGER.md#pp-002)
+
+## PP-015
+
+**Sublinear sums and products on an integer matching** · Additive combinatorics · v1
+
+For a matching of n disjoint edges there are 2n distinct positive integer labels with both the number of edge sums and the number of edge products bounded by O((n log n)^(6/7)).
+
+[Guide](preprints/matching-sums-products/) · [PDF](preprints/matching-sums-products/matching-sums-products.pdf) · [LaTeX](preprints/matching-sums-products/paper/matching-sums-products.tex) · [Source ZIP](archives/matching-sums-products-source.zip)
 
 ## PP-004
 
@@ -66,6 +98,14 @@ Loeser’s 1996 question concerns a perverse sheaf on a torus over an algebraica
 
 <a name="additive-number-theory"></a>
 
+## PP-027
+
+**Equilateral sets on the flat Euclidean torus** · Discrete geometry · v1
+
+On the flat Euclidean torus of dimension d, the maximum equilateral cardinality divided by d tends to infinity as d grows. The construction works for all sufficiently large dimensions.
+
+[Guide](preprints/euclidean-torus/) · [PDF](preprints/euclidean-torus/euclidean-torus.pdf) · [LaTeX](preprints/euclidean-torus/paper/euclidean-torus.tex) · [Source ZIP](archives/euclidean-torus-source.zip)
+
 ## CP-002
 
 **Five fourth powers of integral matrices in size two** · Additive number theory · v1
@@ -73,6 +113,14 @@ Loeser’s 1996 question concerns a perverse sheaf on a torus over an algebraica
 How many fourth powers suffice for every $2\times2$ integer matrix? Five suffice by the common-characteristic-polynomial construction. Trace and entry congruences show that $\operatorname{diag}(1,5)$ cannot be a sum of four. See [Gadre and Katre, §7](https://arxiv.org/pdf/math/0702445#page=6) for representability over orders.
 
 [PDF](results/matrix-fourth-powers/matrix-fourth-powers.pdf) · [LaTeX](results/matrix-fourth-powers/paper/matrix-fourth-powers.tex) · [Source ZIP](archives/matrix-fourth-powers-source.zip) · [Guide](results/matrix-fourth-powers/) · [Ledger](LEDGER.md#cp-002)
+
+## CP-011
+
+**Consecutive products with the same prime factors** · Number theory · v1
+
+Count integer pairs 1 < m < n < X for which m(m + 1) and n(n + 1) have the same prime divisors. In [Theorem 1.1](https://doi.org/10.5281/zenodo.25436083), Jingzhi Chen gives the leading term with an error of order $O(X^{1/4})$ under a truncated Vojta inequality. The paper isolates the second term and gives an $O(X^{1/5})$ remainder by classifying the exceptional curves.
+
+[Guide](results/erdos-1980-consecutive-pairs/) · [PDF](results/erdos-1980-consecutive-pairs/erdos-1980-consecutive-pairs.pdf) · [LaTeX](results/erdos-1980-consecutive-pairs/paper/erdos-1980-consecutive-pairs.tex) · [Source ZIP](archives/erdos-1980-consecutive-pairs-source.zip) · [Lean theorem](results/erdos-1980-consecutive-pairs/lean/full/Audit.lean#L46)
 
 ## CP-004
 
@@ -129,51 +177,3 @@ For every number-field order $R$ with discriminant prime to three, every element
 Can a scalar period at even conductor have a differential annihilator with only real singularities? At conductor 30 every annihilator of actual order $r$ has 36 prescribed zeros of its leading polynomial, including nonreal zeros. The algebraic argument addresses [Cornelissen, Hokken and Ringeling, §10(vii)](https://arxiv.org/abs/2507.09303v3). The paper also gives a separate analytic argument outside the Lean proof.
 
 [PDF](results/conductor-thirty/conductor-thirty.pdf) · [LaTeX](results/conductor-thirty/paper/conductor-thirty.tex) · [Source ZIP](archives/conductor-thirty-source.zip) · [Guide](results/conductor-thirty/) · [Ledger](LEDGER.md#cp-007)
-
-## PP-008
-
-**No finite real order attains the Grothendieck constant** · Functional analysis · v1
-
-For each fixed positive integer d, the real Grothendieck constant of order d is strictly smaller than the unrestricted real constant. Both dimensions of the rectangular matrix may vary.
-
-[Guide](preprints/grothendieck-orders/) · [PDF](preprints/grothendieck-orders/grothendieck-orders.pdf) · [LaTeX](preprints/grothendieck-orders/paper/grothendieck-orders.tex) · [Source ZIP](archives/grothendieck-orders-source.zip)
-
-## PP-009
-
-**Strict separation at every finite complex Grothendieck order** · Functional analysis · v1
-
-For each positive integer d the complex Grothendieck constant with vectors in complex dimension d is strictly below the unrestricted complex constant, even with both matrix sizes free.
-
-[Guide](preprints/complex-grothendieck/) · [PDF](preprints/complex-grothendieck/complex-grothendieck.pdf) · [LaTeX](preprints/complex-grothendieck/paper/complex-grothendieck.tex) · [Source ZIP](archives/complex-grothendieck-source.zip)
-
-## PP-015
-
-**Sublinear sums and products on an integer matching** · Additive combinatorics · v1
-
-For a matching of n disjoint edges there are 2n distinct positive integer labels with both the number of edge sums and the number of edge products bounded by O((n log n)^(6/7)).
-
-[Guide](preprints/matching-sums-products/) · [PDF](preprints/matching-sums-products/matching-sums-products.pdf) · [LaTeX](preprints/matching-sums-products/paper/matching-sums-products.tex) · [Source ZIP](archives/matching-sums-products-source.zip)
-
-## PP-027
-
-**Equilateral sets on the flat Euclidean torus** · Discrete geometry · v1
-
-On the flat Euclidean torus of dimension d, the maximum equilateral cardinality divided by d tends to infinity as d grows. The construction works for all sufficiently large dimensions.
-
-[Guide](preprints/euclidean-torus/) · [PDF](preprints/euclidean-torus/euclidean-torus.pdf) · [LaTeX](preprints/euclidean-torus/paper/euclidean-torus.tex) · [Source ZIP](archives/euclidean-torus-source.zip)
-
-## CP-011
-
-**Consecutive products with the same prime factors** · Number theory · v1
-
-Count integer pairs 1 < m < n < X for which m(m + 1) and n(n + 1) have the same prime divisors. In [Theorem 1.1](https://doi.org/10.5281/zenodo.25436083), Jingzhi Chen gives the leading term with an error of order $O(X^{1/4})$ under a truncated Vojta inequality. The paper isolates the second term and gives an $O(X^{1/5})$ remainder by classifying the exceptional curves.
-
-[Guide](results/erdos-1980-consecutive-pairs/) · [PDF](results/erdos-1980-consecutive-pairs/erdos-1980-consecutive-pairs.pdf) · [LaTeX](results/erdos-1980-consecutive-pairs/paper/erdos-1980-consecutive-pairs.tex) · [Source ZIP](archives/erdos-1980-consecutive-pairs-source.zip) · [Lean theorem](results/erdos-1980-consecutive-pairs/lean/full/Audit.lean#L46)
-
-## PP-010
-
-**Relative elliptic heights over geometric function fields** · Arithmetic geometry · v2
-
-For a nonisotrivial elliptic curve over a one-variable function field with algebraically closed constants, the proposed characteristic-zero bound is $\widehat h(P)\ge 1/(655360D)$, where $D$ is the degree of a nontorsion point over the full torsion field. In characteristic $p>0$ the bound is $1/(8192pD)$ over the maximal separable part of the torsion field. Passing to full torsion for arbitrary points requires an inseparability correction.
-
-[Guide](preprints/relative-lehmer/) · [PDF](preprints/relative-lehmer/relative-lehmer.pdf) · [LaTeX](preprints/relative-lehmer/paper/relative-lehmer.tex) · [Source ZIP](archives/relative-lehmer-source.zip)
