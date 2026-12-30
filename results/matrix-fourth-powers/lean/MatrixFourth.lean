@@ -12,11 +12,14 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Group
 
 import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.NumberTheory.Padics.ProperSpace
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.Topology.Instances.Matrix
 
 /-!
 # The fourth-power Waring number in size two over the integers
 
-The last theorem identifies the minimum by quantifying over all target
+The integral theorem identifies the minimum by quantifying over all target
 matrices and all possible numbers of summands. The proof includes the
 obstruction, the integral identities and the exceptional trace class.
 -/
@@ -119,18 +122,21 @@ private theorem valid (A : Matrix (Fin 2) (Fin 2) ℤ) : stamp (A^4) ∈ residue
   simpa only [ZMod.natCast_zmod_val] using
     h _ a.val_lt _ b.val_lt _ c.val_lt _ d.val_lt
 
-theorem impossible (A B C D : Matrix (Fin 2) (Fin 2) ℤ)
-    (e : A^4 + B^4 + C^4 + D^4 = !![1, 0; 0, 5]) : False := by
+private theorem impossible_stamp (A B C D : Matrix (Fin 2) (Fin 2) ℤ)
+    (eq : stamp (A^4 + B^4 + C^4 + D^4) = goalStamp) : False := by
   have h := separate
   simp only [List.all_eq_true, Bool.and_eq_true, Bool.not_eq_true'] at h
   have h₁ := (h _ (valid A) _ (valid B)).1
   have h₂ := (h _ (valid C) _ (valid D)).2
-  have eq := congrArg stamp e
   rw [add_assoc,stamp_add,stamp_add,stamp_add] at eq
-  have hs : stamp !![1, 0; 0, 5] = goalStamp := by decide +kernel
-  rw [hs] at eq
   rw [← eq,add_sub_cancel_right, h₁] at h₂
   exact Bool.noConfusion h₂
+
+theorem impossible (A B C D : Matrix (Fin 2) (Fin 2) ℤ)
+    (e : A^4 + B^4 + C^4 + D^4 = !![1, 0; 0, 5]) : False := by
+  apply impossible_stamp A B C D
+  rw [e]
+  decide +kernel
 end Obstruction
 
 theorem diag_not_four : ¬ ∃ A B C D : Matrix (Fin 2) (Fin 2) ℤ,
@@ -813,7 +819,98 @@ theorem waring_number : IsLeast {n : ℕ | Covers n} 5 := by
     refine ⟨f 0,f 1,f 2,f 3,?_⟩
     simpa [Fin.sum_univ_succ, ← add_assoc] using hf
 
+
+/-! ## Reduction modulo eight and the two corollaries -/
+
+abbrev Mat (R : Type) := Matrix (Fin 2) (Fin 2) R
+
+/-- Coverage by exactly n fourth powers over a coefficient ring R. -/
+def CoversOver (R : Type) [CommRing R] (n : ℕ) : Prop :=
+  ∀ X : Mat R, ∃ f : Fin n → Mat R, ∑ i, (f i)^4 = X
+
+private theorem lift_matrix {m : ℕ} (X : Mat (ZMod m)) :
+    ∃ Y : Mat ℤ, (Int.castRingHom (ZMod m)).mapMatrix Y = X := by
+  refine ⟨X.map (fun x => (x.cast : ℤ)), ?_⟩
+  ext i j
+  exact ZMod.intCast_zmod_cast (X i j)
+
+private theorem five_image {R : Type} [CommRing R] (Y : Mat ℤ) :
+    ∃ f : Fin 5 → Mat R, ∑ i, (f i)^4 = (Int.castRingHom R).mapMatrix Y := by
+  obtain ⟨f, hf⟩ := waring_number.1 Y
+  refine ⟨fun i => (Int.castRingHom R).mapMatrix (f i), ?_⟩
+  rw [← hf, map_sum]
+  simp only [map_pow]
+
+namespace Obstruction
+
+private theorem mod_eight (A B C D : Mat (ZMod 8))
+    (e : A^4 + B^4 + C^4 + D^4 = !![1, 0; 0, 5]) : False := by
+  obtain ⟨a, rfl⟩ := lift_matrix A
+  obtain ⟨b, rfl⟩ := lift_matrix B
+  obtain ⟨c, rfl⟩ := lift_matrix C
+  obtain ⟨d, rfl⟩ := lift_matrix D
+  simp only [← map_pow, ← map_add] at e
+  let reduce := ZMod.castHom (show 4 ∣ 8 by decide) (ZMod 4)
+  let record := fun X : Mat (ZMod 8) =>
+    (X 0 0 + X 1 1, reduce (X 0 0), reduce (X 0 1), reduce (X 1 0))
+  have compat (Y : Mat ℤ) : record ((Int.castRingHom (ZMod 8)).mapMatrix Y) = stamp Y := by
+    simp [record, stamp, RingHom.mapMatrix_apply]
+  exact impossible_stamp a b c d ((compat _).symm.trans
+    ((congrArg record e).trans (by decide +kernel)))
+
+end Obstruction
+
+private theorem optimal {R : Type} [CommRing R] (π : R →+* ZMod 8)
+    (h : CoversOver R 5) : IsLeast {n : ℕ | CoversOver R n} 5 := by
+  refine ⟨h, ?_⟩
+  intro n hn
+  by_contra! small
+  have extend {k : ℕ} (hk : n ≤ k) : CoversOver R k := by
+    induction k, hk using Nat.le_induction with
+    | base => exact hn
+    | succ k _ ih =>
+      intro X
+      obtain ⟨f,hf⟩ := ih X
+      refine ⟨Fin.cons 0 f, ?_⟩
+      rw [Fin.sum_univ_succ]
+      simp [hf]
+  obtain ⟨f,hf⟩ := extend (show n ≤ 4 by omega) !![1,0;0,5]
+  have hd : π.mapMatrix !![1,0;0,5] = (!![1,0;0,5] : Mat (ZMod 8)) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+    simpa only [Nat.cast_ofNat] using map_natCast π 5
+  have eq := (congrArg (π.mapMatrix (m := Fin 2)) hf).trans hd
+  simp only [map_sum, map_pow] at eq
+  apply Obstruction.mod_eight (π.mapMatrix (f 0)) (π.mapMatrix (f 1))
+    (π.mapMatrix (f 2)) (π.mapMatrix (f 3))
+  simpa [Fin.sum_univ_succ, ← add_assoc] using eq
+
+/-- The same minimum over every positive modulus divisible by eight. -/
+theorem waring_number_zmod (m : ℕ) [NeZero m] (hm : 8 ∣ m) :
+    IsLeast {n : ℕ | CoversOver (ZMod m) n} 5 := by
+  apply optimal (ZMod.castHom hm (ZMod 8))
+  intro X
+  obtain ⟨Y, rfl⟩ := lift_matrix X
+  exact five_image Y
+
+/-- The image of the five-term sum is compact and contains all integral matrices. -/
+theorem waring_number_padic :
+    IsLeast {n : ℕ | CoversOver ℤ_[2] n} 5 := by
+  apply optimal (PadicInt.toZModPow (p := 2) 3)
+  let S := fun f : Fin 5 → Mat ℤ_[2] => ∑ i, (f i)^4
+  let _ : CompactSpace (Mat ℤ_[2]) :=
+    inferInstanceAs (CompactSpace (Fin 2 → Fin 2 → ℤ_[2]))
+  have hc : Continuous S := continuous_finsetSum _ fun i _ => (continuous_apply i).pow 4
+  have hd : DenseRange ((Int.castRingHom ℤ_[2]).mapMatrix (m := Fin 2)) :=
+    DenseRange.piMap (fun _ : Fin 2 =>
+      DenseRange.piMap (fun _ : Fin 2 => PadicInt.denseRange_intCast (p := 2)))
+  intro X
+  exact hd.induction_on (p := fun Y => Y ∈ Set.range S) X
+    (isCompact_range hc).isClosed (fun Y => five_image Y)
+
 #print axioms diag_not_four
 #print axioms five_suffice
 #print axioms waring_number
+#print axioms waring_number_zmod
+#print axioms waring_number_padic
 end MatrixFourth

@@ -2,9 +2,13 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md) · [Proof ledger](LEDGER.md) · [Verification](docs/verification.md)
 
+## 30 December 2026 · Fourth powers over residue rings and the 2-adic integers
+
+[CP-002, version 3](results/matrix-fourth-powers/) relates the integral theorem to Katre and Garge’s Question 4 and adds historical references. Two new corollaries establish the same minimum of five over the 2-adic integers and modulo every positive multiple of eight. Both have Lean proofs. A [separate computation](results/matrix-fourth-powers/checks/check_mod8.py) enumerates the eight exceptions to four-term coverage modulo eight.
+
 ## 30 December 2026 · Matrix Waring problem
 
-[CP-002](CONTENTS.md#cp-002) now names the fourth Waring number in its title and states both bounds in the abstract. The argument and Lean proof are unchanged from [the original paper, *Five fourth powers of integral matrices in size two*](https://github.com/ishan-1729/clopen-problems/blob/44c5f176c10d82c73fcc53efe51a6a2c0806c0a6/results/matrix-fourth-powers/matrix-fourth-powers.pdf).
+[CP-002, version 2](https://github.com/ishan-1729/clopen-problems/tree/e7b83fe4bd0f0056cda172b0c2db7fb9e8133e3c/results/matrix-fourth-powers) names the fourth Waring number in its title and states both bounds in the abstract. The argument and Lean proof are unchanged from [the original paper, *Five fourth powers of integral matrices in size two*](https://github.com/ishan-1729/clopen-problems/blob/44c5f176c10d82c73fcc53efe51a6a2c0806c0a6/results/matrix-fourth-powers/matrix-fourth-powers.pdf).
 
 ## 30 December 2026 · Relative heights and consecutive products
 

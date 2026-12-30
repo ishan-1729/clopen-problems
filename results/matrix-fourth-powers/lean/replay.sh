@@ -10,4 +10,4 @@ report=$(mktemp)
 trap 'rm -f "$report"' EXIT
 lake env lean -j1 MatrixFourth.lean | tee "$report"
 diff -u axioms.txt "$report"
-echo 'Verified the lower bound, the five-term construction and the exact minimum.'
+echo 'Verified the lower bound, the five-term construction and the exact minima over the integers, residue rings and 2-adic integers.'

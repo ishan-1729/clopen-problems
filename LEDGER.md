@@ -16,7 +16,7 @@ A replay date records a complete local Lean run. A saved report records the expe
 | [PP-004](#pp-004) | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | ⬜ Written proof |
 | [PP-003](#pp-003) | [Loeser’s Mellin-transform freeness conjecture](preprints/loeser-mellin/) | ⬜ Written proof |
 | [PP-027](#pp-027) | [Alon’s flat-torus question](preprints/euclidean-torus/) | ⬜ Written proof |
-| [CP-002](#cp-002) | [Fourth Waring number of M₂(ℤ)](results/matrix-fourth-powers/) | ✅ Replayed 2026-12-29 |
+| [CP-002](#cp-002) | [Fourth Waring number of M₂(ℤ)](results/matrix-fourth-powers/) | ✅ Replayed 2026-12-30 |
 | [CP-011](#cp-011) | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | ✅ Replayed 2026-12-30 |
 | [CP-004](#cp-004) | [Hogben–Lin–Young on Hadwiger products](results/hadwiger-product/) | 🟡 Saved axiom report |
 | [CP-003](#cp-003) | [McCarty’s complement and edge questions](results/graph-complements/) | ✅ Replayed 2026-12-29 |
@@ -134,7 +134,7 @@ Exactly five fourth powers.
 
 [PDF](results/matrix-fourth-powers/matrix-fourth-powers.pdf) · [LaTeX](results/matrix-fourth-powers/paper/matrix-fourth-powers.tex) · [Guide](results/matrix-fourth-powers/) · [Catalogue](CONTENTS.md#cp-002)
 
-[`MatrixFourth.waring_number`](results/matrix-fourth-powers/lean/MatrixFourth.lean#L803) · [Replay script](results/matrix-fourth-powers/lean/replay.sh) · [Axiom report](results/matrix-fourth-powers/lean/axioms.txt)
+[`MatrixFourth.waring_number`](results/matrix-fourth-powers/lean/MatrixFourth.lean#L809) · [Replay script](results/matrix-fourth-powers/lean/replay.sh) · [Axiom report](results/matrix-fourth-powers/lean/axioms.txt)
 
 ## CP-011
 

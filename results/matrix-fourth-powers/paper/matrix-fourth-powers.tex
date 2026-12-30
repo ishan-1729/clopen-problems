@@ -31,17 +31,37 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 2}}
+\hypersetup{pdfauthor={},pdfsubject={Mathematics preprint, version 3}}
 \begin{document}
 \thispagestyle{plain}
-{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v2\par}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v3\par}
 \vspace{2mm}
 {\LARGE\bfseries\color{ink} The fourth Waring number of\\two-by-two integer matrices\par}
 \vspace{1mm}\hrule\vspace{4mm}
-\textbf{Abstract.} The fourth Waring number of $M_2(\ZZ)$ is five. We express every two-by-two integer matrix as a sum of five fourth powers under ordinary matrix multiplication. Congruences modulo eight and four rule out a sum of four for $\operatorname{diag}(1,5)$. We formalize both bounds in Lean.
+\textbf{Abstract.} We answer Question~4 of Katre and Garge for fourth powers of two-by-two integer matrices. In their notation, $g(2,4,\ZZ)=5$. We construct a representation for every matrix and show that $\operatorname{diag}(1,5)$ cannot be a sum of four fourth powers, even modulo eight. The same minimum holds over the integers modulo any positive multiple of eight and over the $2$-adic integers. We formalize the theorem and both corollaries in Lean.
 
-Gadre and Katre characterize when an unrestricted number of fourth powers suffices over orders in number fields \cite[Theorem 7.5]{GK}. Here we determine the least uniform bound over the integers. Two roots with the same characteristic polynomial make a free difference enter linearly. Four elementary shears solve the remaining divisibility problem.
+\secx{The question and the result}
+For a commutative ring $R$ with identity, let $M_n(R)$ denote the ring of $n$-by-$n$ matrices over $R$. Powers use ordinary matrix multiplication. Following Katre and Garge \cite[Question~4, p.~103]{KG}, write $g(n,k,R)$ for the least uniform number of $k$th powers needed to express the matrices that admit such a sum. Padding with zero matrices preserves the sum. Every matrix admits a representation in the three cases treated here.
 
+\textbf{Theorem.} For every $A\in M_2(\ZZ)$ there are $X_1,\ldots,X_5\in M_2(\ZZ)$ with
+\[
+ A=X_1^4+X_2^4+X_3^4+X_4^4+X_5^4.
+\]
+The matrix $\operatorname{diag}(1,5)$ requires all five terms. Thus $g(2,4,\ZZ)=5$.
+
+\secx{Earlier bounds}
+Connell's Problem~140, solved by Carlitz \cite{CC}, asks for the sharp bound for squares in this same ring. The answer is three. Newman \cite{N} asked about arbitrary powers \cite[\S2(a)]{KG}. Wang \cite{W} obtained bounds for integral matrices of size $n\ge2$, and Shou \cite{S} subsequently improved estimates in that problem. Richman \cite{R} gave a bound independent of the size for each exponent. His seven-term criterion assumes $n\ge k$, which excludes $(n,k)=(2,4)$.
+
+For size two and $k\ge 2$, the bound of Vaserstein \cite{V}, as recorded by Small \cite{Small}, gives
+\[
+ g(2,k,\ZZ)\le \left\lfloor\frac{G(k)+9}{2}\right\rfloor .
+\]
+Here $G(k)$ is the least number of positive $k$th powers sufficient for every sufficiently large integer. Davenport's $G(4)=16$ \cite{D} gives the upper bound $12$.
+
+Gadre and Katre \cite[Theorem~7.5]{GK} characterize representability over orders in number fields. Katre and Garge \cite[Theorem~6.4 and \S8]{KG} treat fourth powers over general rings and discuss the problem of minimality. Barai \cite{B} and Muangma and Rodtes \cite[\S1]{MR} also distinguish the question of representability from that of the least uniform bound.
+
+\textbf{Proof strategy.} First we rule out four terms by a congruence. For the upper bound we prescribe three traces and use two idempotents to fill the remaining entries. One residue class requires a different construction. There we pair two roots with the same characteristic polynomial and solve a single divisibility condition by integral changes of basis.
+\newpage
 \secx{1. Four terms cannot suffice}
 For $t=\tr X$, $D=\det X$ and $u=t^2-D$, Cayley--Hamilton gives
 \[
@@ -59,12 +79,21 @@ Let $A=\operatorname{diag}(1,5)$. Since $\tr A=6$, four terms allow just four mu
 \end{itemize}
 Padding by zero covers shorter representations. The Lean proof checks the obstruction independently. It records the trace modulo 8 and the top left and off-diagonal entries modulo 4. It verifies a list containing all 34 possible records and separates the sums of two records from their differences with the target using a finite set of residues.
 
+\textbf{A finite check.} The obstruction applies to every $A\equiv I\pmod4$ with $\tr A\equiv6\pmod8$. There are precisely eight such matrices modulo eight. For an independent check, let $S$ be the set of fourth powers of all $8^4$ matrices modulo eight. Start with $S_0=\{0\}$ and form $S_{j+1}=\{U+V:U\in S_j,\ V\in S\}$. Direct enumeration gives
+\[
+\begin{array}{c|rrrrr}
+j&1&2&3&4&5\\ \hline
+|S_j|&134&1493&3376&4088&4096
+\end{array}
+\]
+Thus the eight classes above account for every exception to four-term coverage modulo eight. The integral construction requires further work.
+
 \secx{2. The three prescribed traces}
 Write $A=\mat abcd$, $T=a+d$ and $H=T-2$. We reserve two triangular idempotents for the final two terms. For the others use
 \[
  L(t,D,y,e)=\mat{y}{e}{e(y(t-y)-D)}{t-y},\qquad e=\pm1.
 \]
-This matrix has trace $t$ and determinant $D$.
+This matrix has trace $t$ and determinant $D$. Its fourth power has top left entry $Py+Q$, where $P$ and $Q$ depend only on $t$ and $D$. Varying $y$ therefore changes the diagonal entries while preserving their sum. We choose three pairs $(t_i,u_i)$ with total fourth-power trace $H$ and solve a linear equation for the three $y_i$.
 \newpage
 \secx{3. Seven integral identities}
 Choose $x$ in the indicated row by solving the equation for $H$ for $x$. In the first two rows $x=2z+1$ is odd.
@@ -147,7 +176,38 @@ $(\beta,1+\alpha\beta)^{\mathsf T}+k(r,s)^{\mathsf T}$. The determinant is one. 
 
 Combine the four parameters by the Chinese remainder theorem, making them all zero modulo 4. This gives the required integral $R$ and hence the five roots. \hfill$\square$
 
-{\small\begin{thebibliography}{1}
-\bibitem{GK} A. S. Gadre and S. A. Katre, \emph{Waring's problem for matrices over orders in algebraic number fields}, \href{https://arxiv.org/abs/math/0702445}{arXiv:math/0702445}.
+\newpage
+\secx{7. Consequences of the obstruction modulo eight}
+The proof in \S1 uses only the trace modulo eight and the entries modulo four. In particular, a four-term representation of $\operatorname{diag}(1,5)$ in $M_2(\ZZ/8\ZZ)$ would give exactly the same contradiction.
+
+\textbf{Corollary 1.} For every positive integer $m$ divisible by eight,
+\[
+                    g(2,4,\ZZ/m\ZZ)=5.
+\]
+\textit{Proof.} Lift each entry of the target to an integer. Apply the theorem to the lift and reduce the five roots modulo $m$. Conversely, a four-term representation of the image of $\operatorname{diag}(1,5)$ would reduce to one modulo eight, since $8\mid m$. \hfill$\square$
+
+\textbf{Corollary 2.} For the ring $\ZZ_2$ of $2$-adic integers, $g(2,4,\ZZ_2)=5$.
+
+\textit{Proof.} Put $B=M_2(\ZZ_2)$ with the product topology on its four entries. The map
+\[
+ B^5\longrightarrow B,\qquad (X_1,\ldots,X_5)\longmapsto \sum_{i=1}^5 X_i^4
+\]
+is continuous. Its image is compact and hence closed in the Hausdorff space $B$. The theorem puts $M_2(\ZZ)$ in the image. Since $\ZZ$ is dense in $\ZZ_2$, this subset is dense in $B$, so the map is surjective. Reducing modulo eight again rules out four terms for $\operatorname{diag}(1,5)$. \hfill$\square$
+
+{\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\bibitem{B} R. Barai, \href{https://zbmath.org/7844379}{The Waring problem for matrices---past, present and future}, Math. Newsl. Ramanujan Math. Soc. \textbf{31} (2020), no.~2, 72--80.
+\bibitem{CC} I. Connell, Problem 140, solution by L. Carlitz, \href{https://doi.org/10.1017/S0008439500029854}{\emph{Canad. Math. Bull.} \textbf{11} (1968), 615--619.}
+\bibitem{D} H. Davenport, \href{https://doi.org/10.2307/1968889}{On Waring's problem for fourth powers}, Ann. of Math. (2) \textbf{40} (1939), 731--747.
+\bibitem{GK} A. S. Gadre and S. A. Katre, \href{https://arxiv.org/abs/math/0702445}{Waring's problem for matrices over orders in algebraic number fields}, arXiv:math/0702445 (2007).
+\bibitem{KG} S. A. Katre and A. S. Garge, \href{https://doi.org/10.1090/S0002-9939-2012-11297-3}{Matrices over commutative rings as sums of $k$-th powers}, Proc. Amer. Math. Soc. \textbf{141} (2013), 103--113.
+\bibitem{MR} K. Muangma and K. Rodtes, \href{https://arxiv.org/abs/2204.00924}{Matrices over commutative rings as sum of higher powers}, arXiv:2204.00924 (2022).
+\bibitem{N} M. Newman, \href{https://doi.org/10.2140/pjm.1985.118.497}{Sums of squares of matrices}, Pacific J. Math. \textbf{118} (1985), 497--506.
+\bibitem{R} D. R. Richman, \href{https://doi.org/10.1080/03081088708817831}{The Waring problem for matrices}, Linear Multilinear Algebra \textbf{22} (1987), 171--192.
+\bibitem{S} P. G. Shou, \href{https://ssjs.cbpt.cnki.net/portal/journal/portal/client/paper/cbb481142bd9bca78778bdd1a45a51ea}{A comment on Waring's problem concerning integer square matrices} (Chinese), Math. Pract. Theory (1993), no.~3, 68--70.
+\bibitem{Small} C. Small, \href{https://zbmath.org/4089659}{Review of L. N. Vaserstein, Noncommutative number theory}, Zbl 0666.10032.
+\bibitem{V} L. N. Vaserstein, \href{https://doi.org/10.1090/conm/083/991989}{Noncommutative number theory}, Contemp. Math. \textbf{83} (1989), 445--449.
+\bibitem{W} Z. X. Wang, \href{https://ssjs.cbpt.cnki.net/portal/journal/portal/client/paper/65680958df4d9753aa4267e83317e666}{Waring's problem for integer square matrices} (Chinese), Math. Pract. Theory (1987), no.~2, 80--84.
 \end{thebibliography}}
 \end{document}
