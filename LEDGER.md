@@ -6,7 +6,7 @@ A replay date records a complete local Lean run. A saved report records the expe
 
 | ID | Problem | Lean | Public deposit | Priority |
 |---|---|---|---|---|
-| [PP-001](#pp-001) | [de Jong, Esnault–Kerz and Kashiwara](preprints/density-and-monodromy/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
+| [PP-001](#pp-001) | [Esnault–Kerz, Conjecture 3.3 on strong arithmetic density](preprints/density-and-monodromy/)<br>Let X be a smooth geometrically connected variety over a finite field of characteristic p. Fix a continuous semisimple representation of its geometric étale fundamental group over a finite field of characteristic ℓ ≠ p. Among continuous semisimple $\overline{\mathbf Q}_\ell$-representations of this group with that semisimplified reduction, the arithmetic points (Frobenius-periodic classes) are Zariski dense in every closed subset invariant under a positive power of Frobenius that preserves the residual class.<br><br>[Kashiwara’s geometric conjectures in positive characteristic](preprints/density-and-monodromy/)<br>Consider separated schemes of finite type over a separably closed field of characteristic p > 0, with $\overline{\mathbf Q}_\ell$ coefficients for ℓ ≠ p. The proper direct image of any semisimple perverse sheaf splits as a direct sum of shifted semisimple perverse sheaves. For a projective morphism, relative hard Lefschetz holds for each relatively ample line bundle. Cup product with the a-th power of its first Chern class identifies perverse cohomology in degree −a with that in degree a twisted by (a), for every integer a ≥ 0. For a map to a smooth curve and a geometric closed point, the graded pieces of the centered monodromy filtration are semisimple after forgetting inertia. This holds for shifted nearby cycles of a semisimple perverse sheaf on the punctured family and shifted vanishing cycles of one on the total space.<br><br>[de Jong’s finite geometric image conjecture (2.3)](preprints/density-and-monodromy/)<br>For a normal integral separated scheme of finite type over a finite field of characteristic p, every continuous finite-dimensional representation of its arithmetic étale fundamental group over $k((t))$ has finite geometric image when k is a finite field of characteristic ℓ ≠ p. | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
 | [PP-005](#pp-005) | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
 | [PP-002](#pp-002) | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
 | [PP-004](#pp-004) | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
@@ -28,9 +28,21 @@ A replay date records a complete local Lean run. A saved report records the expe
 
 ## PP-001
 
-**de Jong, Esnault–Kerz and Kashiwara** · Arithmetic geometry
+Arithmetic geometry
 
-Finite geometric image, strong arithmetic density and semisimplicity in positive characteristic.
+Proposed proofs in all ranks, including coefficient prime two when the base characteristic is odd.
+
+**Esnault–Kerz, Conjecture 3.3 on strong arithmetic density**
+
+Let X be a smooth geometrically connected variety over a finite field of characteristic p. Fix a continuous semisimple representation of its geometric étale fundamental group over a finite field of characteristic ℓ ≠ p. Among continuous semisimple $\overline{\mathbf Q}_\ell$-representations of this group with that semisimplified reduction, the arithmetic points (Frobenius-periodic classes) are Zariski dense in every closed subset invariant under a positive power of Frobenius that preserves the residual class.
+
+**Kashiwara’s geometric conjectures in positive characteristic**
+
+Consider separated schemes of finite type over a separably closed field of characteristic p > 0, with $\overline{\mathbf Q}_\ell$ coefficients for ℓ ≠ p. The proper direct image of any semisimple perverse sheaf splits as a direct sum of shifted semisimple perverse sheaves. For a projective morphism, relative hard Lefschetz holds for each relatively ample line bundle. Cup product with the a-th power of its first Chern class identifies perverse cohomology in degree −a with that in degree a twisted by (a), for every integer a ≥ 0. For a map to a smooth curve and a geometric closed point, the graded pieces of the centered monodromy filtration are semisimple after forgetting inertia. This holds for shifted nearby cycles of a semisimple perverse sheaf on the punctured family and shifted vanishing cycles of one on the total space.
+
+**de Jong’s finite geometric image conjecture (2.3)**
+
+For a normal integral separated scheme of finite type over a finite field of characteristic p, every continuous finite-dimensional representation of its arithmetic étale fundamental group over $k((t))$ has finite geometric image when k is a finite field of characteristic ℓ ≠ p.
 
 [PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) · [LaTeX](preprints/density-and-monodromy/paper/density-and-monodromy.tex) · [Guide](preprints/density-and-monodromy/) · [Catalogue](CONTENTS.md#pp-001)
 

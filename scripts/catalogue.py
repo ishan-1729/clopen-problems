@@ -118,7 +118,13 @@ def build(rows):
         for file in (pdf, tex, folder / "README.md"):
             if not file.is_file():
                 raise ValueError(f"Missing {file}")
-        guide = f"[{label}]({folder}/)"
+        # A single paper can address several questions in the same Problem cell.
+        claims = [part.partition(" — ") for part in label.split(" • ")]
+        guide = "<br><br>".join(
+            f"[{name}]({folder}/)" + (f"<br>{statement}" if statement else "")
+            for name, _, statement in claims
+        )
+        heading = row["Field"] if len(claims) > 1 else f"**{claims[0][0]}** · {row['Field']}"
         links = (f"[PDF]({pdf}) · [LaTeX]({tex}) · [Guide]({folder}/) · "
                  f"[Catalogue](CONTENTS.md#{anchor})")
         status = "Written proof"
@@ -131,8 +137,12 @@ def build(rows):
         index.append(f"| {guide} | {row['Outcome']} | {cell} | [PDF]({pdf}) |")
         ledger.append(f"| [{key}](#{anchor}) | {guide} | {symbol} {status} | "
                       f"{row['Public deposit']} | {row['Priority']} |")
-        details.extend([f"## {key}", "", f"**{label}** · {row['Field']}", "",
-                        row["Outcome"] + ".", "", links, ""])
+        details.extend([f"## {key}", "", heading, "",
+                        row["Outcome"] + ".", ""])
+        for name, _, statement in claims:
+            if statement:
+                details.extend([f"**{name}**", "", statement, ""])
+        details.extend([links, ""])
         if formal:
             details.extend([f"[`{row['Declaration']}`]({target}) · [Replay script]({replay}) · "
                             f"[Axiom report]({report})", ""])
