@@ -13,4 +13,5 @@ leanprover/elan
 leanprover/lean4-cli
 openai/math
 shok-ing/maths-2026
+tadamcz/erdos126
 the-omega-institute/trureturing

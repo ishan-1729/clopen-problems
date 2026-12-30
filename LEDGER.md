@@ -13,8 +13,10 @@ A replay date records a complete local Lean run. A saved report records the expe
 | [PP-005](#pp-005) | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | ⬜ Written proof |
 | [PP-002](#pp-002) | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | ⬜ Written proof |
 | [PP-015](#pp-015) | [Sums and products on a matching](preprints/matching-sums-products/) | ⬜ Written proof |
+| [PP-016](#pp-016) | [Balog and Balog–Roche-Newton](preprints/products-of-sumsets/) | ⬜ Written proof |
 | [PP-004](#pp-004) | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | ⬜ Written proof |
 | [PP-003](#pp-003) | [Loeser’s Mellin-transform freeness conjecture](preprints/loeser-mellin/) | ⬜ Written proof |
+| [PP-021](#pp-021) | [Many sums and products](preprints/many-sums-products/) | ⬜ Written proof |
 | [PP-027](#pp-027) | [Alon’s flat-torus question](preprints/euclidean-torus/) | ⬜ Written proof |
 | [CP-002](#cp-002) | [Fourth Waring number of M₂(ℤ)](results/matrix-fourth-powers/) | ✅ Replayed 2026-12-30 |
 | [CP-011](#cp-011) | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | ✅ Replayed 2026-12-30 |
@@ -96,6 +98,16 @@ Distinct integer labels with both counts of order at most (n log n)^(6/7).
 
 Proposed written proof.
 
+## PP-016
+
+**Balog and Balog–Roche-Newton** · Additive combinatorics
+
+Near-quadratic growth for A(A+A) and near-cubic growth for three sumsets.
+
+[PDF](preprints/products-of-sumsets/products-of-sumsets.pdf) · [LaTeX](preprints/products-of-sumsets/paper/products-of-sumsets.tex) · [Guide](preprints/products-of-sumsets/) · [Catalogue](CONTENTS.md#pp-016)
+
+Proposed written proof.
+
 ## PP-004
 
 **Compact Kähler orbifold groups** · Complex geometry
@@ -113,6 +125,16 @@ Proposed written proof.
 A global basis on the comparison locus.
 
 [PDF](preprints/loeser-mellin/loeser-mellin.pdf) · [LaTeX](preprints/loeser-mellin/paper/loeser-mellin.tex) · [Guide](preprints/loeser-mellin/) · [Catalogue](CONTENTS.md#pp-003)
+
+Proposed written proof.
+
+## PP-021
+
+**Many sums and products** · Additive combinatorics
+
+Sharp leading constant one for the subset and large-fold limits.
+
+[PDF](preprints/many-sums-products/many-sums-products.pdf) · [LaTeX](preprints/many-sums-products/paper/many-sums-products.tex) · [Guide](preprints/many-sums-products/) · [Catalogue](CONTENTS.md#pp-021)
 
 Proposed written proof.
 

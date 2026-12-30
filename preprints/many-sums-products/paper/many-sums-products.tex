@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\paperTitle}{Leading constants for simple and iterated sums and products}
+\newcommand{\shortTitle}{Many sums and products}
+\newcommand{\plainTitle}{Leading constants for simple and iterated sums and products}
+\newcommand{\paperVersion}{2}
+
+\colorlet{green}{ink}\colorlet{lake}{ink}\colorlet{navy}{ink}
+\newcommand{\sectiontitle}[1]{\subsection*{#1}}
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\displayfit}[1]{\par\noindent\makebox[\linewidth][c]{\fitmath{#1}}\par}
+\fancyhead[L]{\small\scshape \shortTitle}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={\plainTitle},pdfauthor={},
+  pdfsubject={Mathematics preprint, version \paperVersion}}
+
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v\paperVersion\par}
+\vspace{2mm}
+{\LARGE\bfseries\raggedright\color{ink} \paperTitle\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} Over every characteristic-zero field, the logarithm of the minimum total number of subset sums and subset products of an \(n\)-element set is asymptotic to \((\log n)^2/\log\log n\). For sums and products of \(k\) elements with repetitions allowed, take the lower limiting exponent as the set size tends to infinity at fixed \(k\). Over the reals and complexes this exponent is asymptotic to \(\log k/\log\log k\) as \(k\to\infty\). Both lower bounds hold uniformly in characteristic zero. The proof uses a moment inequality that controls additive dimension and multiplicative rank separately.
+
+\section*{I. Subset sums and products}
+
+For a field \(F\) of characteristic zero and a finite set \(A\subset F\), put \[
+ \Sigma A=\left\{\sum_{x\in S}x:S\subseteq A\right\},\qquad
+ \Pi A=\left\{\prod_{x\in S}x:S\subseteq A\right\}.
+\] The empty subset is allowed. The elements within one sum or product must be distinct. Write \(g_F(n)=\min_{|A|=n}(|\Sigma A|+|\Pi A|)\), and define \(g_{\mathbb N}\) analogously on the positive integers. All logarithms are natural.
+
+\textbf{Theorem 1.} Uniformly in \(F\), as \(n\to\infty\), \[
+ \log g_F(n)=(1+o(1))\frac{(\log n)^2}{\log\log n}.
+\] The same conclusion holds for \(g_{\mathbb N}\), for integers of arbitrary signs, and with the maximum or cardinality of the union in place of the sum of cardinalities.
+
+\textbf{Background.} Erdős and Szemerédi asked whether this count on positive integers grows faster than every fixed power of \(n\). \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v157-n3-p07.pdf\#page=4}{Chang, Theorem~2 and Remark~2.1} established the scale \((\log n)^2/\log\log n\) for its logarithm. The displayed lower coefficients are \(1/8-\epsilon\) and, in Ruzsa's refinement, \(1/2-\epsilon\). The prime box of Erdős and Szemerédi gives upper coefficient \(1+\epsilon\) (\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v157-n3-p07.pdf\#page=16}{Chang, Proposition~15}). Over the complex numbers \href{https://doi.org/10.1016/j.jcta.2003.10.004}{Chang, On sums and products of distinct numbers, Theorem~1} proved superpolynomial growth. \href{https://math.colgate.edu/~integers/k49/k49.pdf\#page=3}{Chipeniuk, Theorem~2} gives a lower bound of the form \(n^{c\log\log n/\log\log\log n}\). Here the lower coefficient tends to one uniformly, including when the field degree is unbounded. The sizes of the subsets are unrestricted. Part II uses a different convention and restarts the section numbering.
+
+\textbf{Strategy.} Small subset counts imply \emph{both} low additive dimension and low multiplicative rank on the same large subset. Multiplicative rank controls the number of times one must split a Fourier polynomial. A smoothness estimate costs only order \(m\) in the squared \(L^{2m}\) norm per split. Additive dimension controls how many labels can be very close in height, by converting the product formula to separation by random real linear forms. We need just one absolute height scale, independent of \(m\). A determinant average lets us use only one place per dimension even if the field degree is arbitrarily large.
+
+\subsection*{1. Simultaneous extraction}
+
+For an indexed list of vectors \(v_i\) in a rational vector space, the number of distinct subset sums is at least the number of linearly independent index subsets, including the empty subset. Induct on the list length. A last vector zero changes neither count. Otherwise, writing \(S\) for the previous sumset and \(v\) for the last vector, \(S\cup(S+v)\) has at least \(|S|\) plus the number of images of \(S\) modulo \(\mathbb Qv\) elements. In each occupied coset a nonempty finite set gains at least one point by adjoining its translate by \(v\). Apply induction to both the previous list and its projection. Independent sets of the projection correspond exactly to independent sets containing the last index after adjoining it.
+
+In particular, on \(N\) labels, if no subspace of dimension \(<s\) contains at least \(N-b\) labels, then there are at least \(b^s/s!\) distinct subset sums. At each step of choosing \(s\) ordered independent indices there are at least \(b\) choices outside the span.
+
+Apply this to \(A_*=A\setminus\{0\}\), first as vectors over \(\mathbb Q\) in \(F\) and then as exponent vectors in the free quotient of the finitely generated multiplicative group \(\langle A_*\rangle\). Repetitions in the latter list are retained. Each projected subset sum is the image of a subset product. Hence if \[
+       \max(|\Sigma A|,|\Pi A|)< b^s/s!,
+\] a common subset \(B\subset A_*\) of size at least \(|A_*|-2b\) has additive dimension \(d=\dim_{\mathbb Q}\operatorname{span}(B)<s\) and multiplicative rank \(r=\operatorname{rank}\langle B\rangle<s\). Here and below multiplicative rank ignores torsion.
+
+\subsection*{2. A moment estimate with both ranks}
+
+\textbf{Theorem 2.} Let \(B\) be any nonempty finite set of nonzero labels in \(F\), with ranks \(d,r\) as above. For integer \(m\ge2\) and complex weights \(a_x\), \[
+ \left(\sum_z\left|\sum_{\substack{x_1,\ldots,x_m\in B\\x_1+\cdots+x_m=z}}
+                            a_{x_1}\cdots a_{x_m}\right|^2\right)^{1/m}
+       \le C^d(Cm\log(2m))^r \sum_{x\in B}|a_x|^2                 \tag{1}
+\] for an absolute \(C\). Repetitions are allowed in (1).
+
+\textbf{Specialization.} Replace coefficients by their absolute values. One may specialize the labels to a number field preserving distinctness, all rational linear relations and upper bounds on both ranks. Indeed write each label as a Laurent monomial in \(r\) generators and a root of unity of fixed order, by the structure theorem for finitely generated abelian groups. Impose these expressions on new variables, require the generators and labels nonzero and the labels pairwise distinct, and require the torsion generator raised to its original order to equal one. Choose a rational basis among the original labels and impose the rational expressions of every label in that basis. These preserve all original rational linear relations, including the required sum equalities. Clear denominators and use inverse variables for inequations. This finite system over \(\mathbb Q\) has a solution in \(F\), hence in \(\overline{\mathbb Q}\) by the weak Nullstellensatz. Additional equalities can only increase the nonnegative moment.
+
+Work now in a number field \(K\). Identify the additive subgroup generated by the specialized labels with \(\mathbb Z^d\), decreasing \(d\) if necessary. With normalized measure on its dual torus, let \(P=\sum_x a_x e_x\), where \(e_x\) is the character of frequency \(x\). The left side in (1) is \(\|P\|_{2m}^2\) by orthogonality.
+
+\subsubsection*{2.1. Cost of one place}
+
+For background on the smoothness inequality and valuation splittings see \href{https://arxiv.org/pdf/1405.0431\#page=2}{Ricard and Xu, Theorem~1} and \href{https://arxiv.org/pdf/2305.04038\#page=14}{Hanson, Rudnev, Shkredov and Zhelezov, §5}. We include the scalar argument to track the dependence on \(m\).
+
+For \(p=2m\) and trigonometric polynomials \(U,V\), the function \(G(t)=\|U+tV\|_p^2\) of real \(t\) satisfies \[
+ G(1)\le G(0)+G'(0)+(p-1)\|V\|_p^2 .                          \tag{2}
+\] Indeed if \(J=\int|U+tV|^p\) then \(J''\le p(p-1)\int |U+tV|^{p-2}|V|^2\). In differentiating \(J^{2/p}\) the term involving \((J')^2\) is nonpositive. Hölder gives \(G''\le 2(p-1)\|V\|_p^2\), proving (2) by integration. If \(J\) ever vanishes then \(U\) is a real multiple of \(V\) and the claim follows directly. For nonzero \(U\), \(G'(0)\) is a multiple of \(\operatorname{Re}\int |U|^{2m-2}\overline U V\). This vanishes if no frequency of \(V\) is a signed sum of \(2m-1\) frequencies of \(U\).
+
+At a finite place \(v\), group the frequencies by equal \(|x|_v\). Add these polynomials in increasing order of absolute value. The ultrametric inequality gives the vanishing condition for each addition, with \(U\) the running sum and \(V\) the next group. Thus the squared norm is at most \(2m-1\) times the sum of squared norms of the groups.
+
+At an infinite place use ordinary real or complex modulus. Put \(T=\log(2m)\) and group by the integer \(\lfloor\log|x|_v/T\rfloor\). First separate even and odd indices. Within one parity add groups in increasing order. Each new absolute value is greater than \(2m-1\) times the largest preceding one, again giving vanishing. Combine the two parities by the triangle inequality and Cauchy--Schwarz. The cost at an infinite place is at most \(2(2m-1)\). Each splitting can be repeated in every group, with the costs multiplying.
+
+\subsubsection*{2.2. Few points of small height in a rational vector space}
+
+Write \(n_v\) for the local degree divided by \([K:\mathbb Q]\), using the ordinary complex modulus with complex weight \(2/[K:\mathbb Q]\), and \(|p|_v=p^{-1}\) above a rational prime \(p\). For \(z\ne0\) put \[
+ h(z)=\sum_v n_v\log^+|z|_v=\tfrac12\sum_v n_v|\log|z|_v|,
+\] where the equality follows from the product formula. The infinite weights sum to one. Let \(D(x,y)=h(x/y)\).
+
+\textbf{Packing lemma.} Any finite set of nonzero labels in a \(d\)-dimensional rational subspace of \(K\) having \(D\)-diameter at most \(\tau=1/1000\) has at most \(C_0^d\) elements for an absolute \(C_0\).
+
+For a pair of distinct labels put \(\alpha=x/y\). Choose an embedding \(\sigma:K\hookrightarrow\mathbb C\) uniformly. The product formula at \(1-\alpha\ne0\) gives \[
+ \mathbb E\log|1-\sigma\alpha|\ge-h(\alpha),
+\] since at finite places \(|1-\alpha|_v\le\max(1,|\alpha|_v)\). The upper bound \(|1-\sigma\alpha|\le2\max(1,|\sigma\alpha|)\) can be improved by a factor of at least eight on the event \(|1-\sigma\alpha|\le1/4\). Hence that event has probability at most \((\log2+2\tau)/\log 8<0.34\). Also \(\mathbb E|\log|\sigma\alpha||\le2\tau\), so \(|\log|\sigma\alpha||>1/16\) has probability at most \(32\tau\). With probability greater than \(1/2\) we therefore have \(|1-\sigma\alpha|>1/4\) and \(\big||\sigma\alpha|-1\big|<1/8\). The two phases of \(\sigma x,\sigma y\) then have chord distance greater than \(1/8\) and angular distance greater than \(1/8\).
+
+Independently choose \(\theta\) uniformly in \([0,2\pi]\). The sign of \(\operatorname{Re}(e^{i\theta}\sigma x)\) differs from that for \(y\) with conditional probability the angular distance divided by \(\pi\). Thus the separation probability is at least \(1/60\) per independent test. If the set has size \(N\ge2\), then \(t=\lceil 200\log N\rceil\) tests suffice to give distinct sign vectors for all labels, by the union bound \(\binom N2 e^{-t/60}<1\). Almost surely there are no zero evaluations.
+
+In rational basis coordinates each test is a real linear form on \(\mathbb R^d\). The number of strict sign vectors is at most \(\sum_{i=0}^d\binom ti\) by hyperplane arrangement induction. Each new hyperplane splits at most the number of regions cut out on it by the preceding ones. If \(\log N\ge d\), this bound is at most \((et/d)^d\), by weighting the binomial expansion by powers of \(d/t\). Thus \(w=(\log N)/d\) satisfies \(e^w\le 202e w\) and is bounded by an absolute constant. The other case is immediate. This proves the packing lemma, even for torsion labels.
+
+\subsubsection*{2.3. A determinant average}
+
+Suppose a finite distribution of column vectors \(u\in\mathbb R^q\) has second moment \(\mathbb E uu^T=I_q\), where \(q\ge1\). There is a choice of exactly \(q\) vectors from its support such that \(M=\sum_i u_i u_i^T\) is positive definite and \[
+         \det(I_q+qM^{-1})\le (4e)^q.                         \tag{3}
+\] Indeed sample \(q\) times independently and put the transposed vectors in the rows of a square matrix \(U\). Each \(j\)-row, \(j\)-column minor has expected squared determinant \(j!\), by the permutation expansion and independence of rows. In particular \(\mathbb E\det M=q!\). Expanding in principal minors and applying Cauchy--Binet gives \[
+ \mathbb E\det(M+qI_q)=
+ \sum_{j=0}^q q^{q-j}\binom qj^2 j!\le4^q q^q\le (4e)^q q! .
+\] For some sample the left determinant is at most \((4e)^q\det M\). Its positive left side forces nonsingularity, proving (3).
+
+\subsubsection*{2.4. Coordinating the places}
+
+Choose free multiplicative generators \(g_1,\ldots,g_r\) of the specialized labels modulo torsion, reducing \(r\) if necessary. If \(t_x\) is the exponent vector for \(x\), put \(b_v=(\log|g_j|_v)_j\). Thus \(\log|x|_v=b_v\cdot t_x\) since roots of unity have modulus one at every place.
+
+Take a basis of the finite rows, of size \(f\), and perform the finite-place splitting at those places. Within a resulting part every \(t_x-t_y\) belongs to their common kernel \(W\) of dimension \(r-f\). All finite valuations there agree. Project the infinite rows orthogonally onto \(W\), writing \(b'_v\) for the projections. Let \(V\) be their span of dimension \(q\le r-f\). On \(V\) set \[
+ H=\sum_{v\mid\infty} n_v b'_v(b'_v)^T,\qquad
+ u_v=H^{-1/2}b'_v,\qquad z_x=H^{1/2}\operatorname{proj}_V(t_x).
+\] For \(q>0\) the operator \(H\) is positive definite on \(V\), and the \(u_v\) have second moment the identity under the weights \(n_v\). Within a part the infinite log differences are \(u_v\cdot(z_x-z_y)\). In particular \[
+ D(x,y)=\tfrac12\sum_{v\mid\infty}n_v|u_v\cdot(z_x-z_y)|
+       \le \tfrac12\|z_x-z_y\|_2 .
+\] For \(q=0\) the height distance is identically zero inside the part and no further split is needed.
+
+When \(q>0\), choose the \(q\) infinite places of (3) and perform their infinite-place splittings. Within a final part, fixing \(z_0\) from it, all \(z_x\) lie in the ellipsoid \[
+                   (z-z_0)^T M(z-z_0)\le qT^2 ,
+\] since the selected logs vary by at most \(T\) each. If the eigenvalues of \(M\) are \(\lambda_i\), the semiaxes are \(a_i=T\sqrt{q/\lambda_i}\).
+
+Take a maximal set of images in the part with pairwise Euclidean distances greater than \(\tau\). The open balls of radius \(\tau/2\) there are disjoint and contained in the concentric ellipsoid of semiaxes \(2(a_i+\tau/2)\), by the Euclidean triangle inequality after coordinatewise division by \(a_i+\tau/2\) in an eigenbasis. Volume comparison bounds the number of images selected by \[
+ \prod_{i=1}^q(2+4a_i/\tau)
+ \le (C_1T)^q\sqrt{\det(I_q+qM^{-1})}
+ \le (C_2T)^q
+\] with absolute constants, since \(T>1\). By maximality the balls of radius \(\tau\) cover the part. Each has height diameter at most \(\tau\) on the labels, hence contains at most \(C_0^d\) labels by §2.2. Thus each final part contains at most \(C_0^d(C_2T)^q\) labels, valid also for \(q=0\).
+
+The squared \(L^{2m}\) norm on each final part is bounded by its size times the sum of coefficient squares, by the triangle inequality and Cauchy--Schwarz. The preceding \(f+q\le r\) splits cost at most \((4m)^r\) by §2.1. This proves (1).
+
+\subsection*{3. The leading term}
+
+Write \(L=\log n\), \(l=\log L\), \(M=\max\{|\Sigma A|,|\Pi A|\}\) and \(Y=\log M\). We prove, for sufficiently large \(n\), \[
+             Y\ge\frac{L^2}{l+\log l+O(1)} .                 \tag{4}
+\] We may take \(Y\le2L^2/l\), as otherwise we are done. Set \[
+            b=\lfloor n/5\rfloor,\qquad
+            s=\lfloor Y/(L-3l)\rfloor+1 .
+\] Since \(s=O(L/l)\), we have \(\log b-\log s\ge L-3l\) for large \(n\), and thus \(\log(b^s/s!)\ge s(L-3l)>Y\). Section 1 supplies a common subset \(B\) of size \(N\ge n/2\) with \(d,r\le Y/(L-3l)\).
+
+Take \(m=\lceil L\rceil\). There are at least \((N/2)^m\) ordered lists of \(m\) \textbf{distinct} labels of \(B\), as \(m\le N/2\). Their sums lie in \(\Sigma A\). The collision count of these lists is bounded above by the unrestricted ordered moment in (1) with weights one. Cauchy--Schwarz therefore gives \[
+ |\Sigma A|\ge
+     \frac{(N/2)^{2m}}{\big(N C^d(Cm\log(2m))^r\big)^m}.
+\] In particular \[
+ \frac Ym\ \ge\ L-O(1)-\frac{Y}{L-3l}\big(l+\log l+O(1)\big).
+\] Rearranging gives (4), since \((L-3l)/m\le1\) and \(l^2/L=o(1)\). The only factor of leading size in the logarithmic loss is \(r\log m\).
+
+\subsection*{4. The matching upper bound}
+
+Use the classical prime box of Erdős and Szemerédi, with the side length chosen to cover every \(n\). Put \[
+             H=\lfloor L/l\rfloor,\qquad
+             j=\lceil L/\log H\rceil .
+\] Choose any \(n\) of the \(H^j\) integers \(\prod_{i=1}^j p_i^{a_i}\), \(0\le a_i<H\), where \(p_i\) is the \(i\)th prime. Unique factorization makes these distinct. The number of subset products is at most \((1+nH)^j\). Each subset sum is a nonnegative integer at most \(n p_j^{jH}\).
+
+The elementary bound \(p_j=O(j\log j)\) suffices. Indeed \(\binom{2t}t\ge4^t/(2t+1)\), while each prime power dividing the binomial coefficient to its exact prime exponent is at most \(2t\) by the factorial valuation formula (each power contributes at most one). Thus \(\pi(2t)\log(2t)\ge t\log4-\log(2t+1)\), which gives the bound by taking \(t=\lceil Cj\log j\rceil\) for large \(C\) and \(j\).
+
+We have \(\log H=l-\log l+o(1)\), \(j=O(L/l)\) and \(\log p_j\le l+O(1)\). Hence \[
+ \log M\le \max\{j(L+O(l)), L+jH(l+O(1))+O(1)\}
+          \le \frac{L^2}{l-\log l-O(1)} .                    \tag{5}
+\] The same integers embed in every field of characteristic zero. Combining (4) and (5) proves the leading constant. Replacing the maximum by the sum or the size of the union changes its logarithm by at most \(\log2\). This proves Theorem 1.
+
+\section*{II. Sums and products with repetition}
+
+For \(k\ge3\) let \(kA\) denote sums of \(k\) labels, \(A^{(k)}\) products of \(k\) labels and \[
+ M_k(A)=\max\{|kA|,|A^{(k)}|\},\qquad
+ \gamma_F(k)=\lim_{N\to\infty}\inf_{\substack{A\subset F\ \mathrm{finite}\\|A|\ge N}}
+           \frac{\log M_k(A)}{\log |A|}.
+\] Thus we first fix \(k\) and allow arbitrarily large sets. The limit exists by monotonicity and the bound \(M_k(A)\le |A|^k\).
+
+\href{https://arxiv.org/pdf/2605.28781\#page=3}{Bloom, Sawin, Schildkraut and Zhelezov, §1.1} disproved the proposed exponent \(k-o(1)\) for fixed \(k\) over the reals. Their Theorem~1.4 gives an upper bound of order \(\log k/\log\log k\) for \(\gamma_{\mathbb R}(k)\) and they suggest that order is optimal. We determine the leading coefficient. For integers a lower exponent of order \(\log k/\log\log k\) was obtained by \href{https://arxiv.org/pdf/2003.04648v2}{Zhelezov and Pálvölgyi, Theorem~1.4}. The fixed-degree number field estimate stated in \href{https://zenodo.org/records/25203678}{Jha, Theorem~1.3} permits constants depending on the field degree and \(k\).
+
+\textbf{Theorem 3.} As \(k\to\infty\), uniformly over all finite sets \(A\) of \(n\ge2\) elements in all characteristic-zero fields, \[
+   \log M_k(A)\ge
+        \left(1-O\left((\log\log k)^{-1/3}\right)\right)
+           \frac{\log k}{\log\log k}\log n .                   \tag{6}
+\] For \(F=\mathbb R\) or \(\mathbb C\) this implies, with the known real construction, \[
+               \lim_{k\to\infty}\frac{\gamma_F(k)\log\log k}{\log k}=1 .
+\] The lower bound is uniform with no \(k\)-dependent prefactor. No optimality claim is made for \(\gamma_{\mathbb Q}\).
+
+\textbf{Idea.} The principal loss in the moment estimate is \(r\log m\), with coefficient exactly one. A fixed large constant multiplying the rank in a small-doubling inverse theorem would therefore be costly. We bound the rank instead by the number of parity classes that the \emph{long} sumset can afford. We must measure these classes again inside the new lattice after every restriction.
+
+\subsection*{1. An inverse estimate for a long sumset}
+
+Let \(S\) be finite and nonempty in a torsion-free abelian group. Fix \(1\le j\le k/2\) and \(0<\delta<1\). Put \[
+     t=\lfloor\log_2(k/j)\rfloor,\quad
+     Y=\log |kS|,\quad
+     K=\frac{|2jS|}{|jS|}.
+\]
+
+\textbf{Lemma.} The set \(S\) is covered by at most \(K^{1+22/\delta}\) cosets of a single subgroup of rank at most \[
+                  \frac{Y}{(1-\delta)t\log 2}.               \tag{7}
+\] We only need the finitely generated group generated by \(S\). We use entropies in nats throughout, writing \[
+          d(X,Z)=H(X-Z)-\tfrac12(H(X)+H(Z))
+\] with independent inputs. This distance is nonnegative since the entropy of the difference is at least its entropy conditional on either variable.
+
+For nonempty \(P,Q\subseteq jS\) take independent \(X,Z\) uniform on them. Use the score \[
+       H(X)+H(Z)-\frac{22}{\delta}d(X,Z).                     \tag{8}
+\] Start with \(P=Q=jS\). Let \(\Gamma\) be generated by \((P-P)\cup(Q-Q)\), a free abelian group of rank \(D\). Translate the two sets separately into \(\Gamma\). The entropies and the score are unchanged. Write \(X_2,Z_2\) for the reductions to \(V=\Gamma/2\Gamma\).
+
+Each of these two variables has entropy at most \(Y/t\). For example, take one representative of each residue occurring in the translated \(P\). All binary sums \[
+                a_0+2a_1+\cdots+2^{t-1}a_{t-1}
+\] of these representatives are different for different digit lists. Reduction modulo \(2\Gamma\) recovers \(a_0\), after which we subtract and divide by two, iterating in the torsion-free group. The results lie in a translate of \(j(2^t-1)S\), whose size is at most \(|kS|\) by padding. The same proof works for the other variable.
+
+For \(U\le V\) write \(\pi_U\) for quotient by \(U\). Minimize \[
+ H(\pi_U X_2)+H(\pi_U Z_2)+2(1-\delta)\log|U|                 \tag{9}
+\] over subspaces. If \(V\) is a minimizer, comparison to \(0\) gives \(2(1-\delta)D\log 2\le2Y/t\). Stop. Otherwise choose a proper minimizer \(U\) and write \(R=\pi_U X_2\), \(T=\pi_U Z_2\). For every subspace \(W\le V/U\), comparison to its inverse image in \(V\) gives \[
+ H(R)+H(T)-H(\pi_W R)-H(\pi_W T)\le2(1-\delta)\log|W|.
+\]
+
+By \href{https://arxiv.org/pdf/2311.05762\#page=4}{Gowers, Green, Manners and Tao, Theorem 1.8}, for some such \(W\), with \(U_W\) uniform on \(W\), \[
+ d(R,U_W)+d(T,U_W)\le11d(R,T).
+\] This applies to arbitrary distributions on the binary vector space \(V/U\). The difference with an independent uniform element of \(W\) is uniform within each occupied coset. Thus, putting \(a=H(\pi_W R)+H(\pi_W T)\) and \(b=H(R)+H(T)-a\), the left side equals \[
+ \tfrac12 a+\log |W|-\tfrac12 b
+   \ge \tfrac12 a+\frac{\delta}{2(1-\delta)}b
+   \ge \tfrac{\delta}{2}\big(H(R)+H(T)\big).                 \tag{10}
+\] In particular the total quotient entropy is at most \((22/\delta)d(R,T)\).
+
+Restrict \(P,Q\) to fibers of \(R,T\) respectively. Average over the two independent fiber choices with probabilities given by their masses. The mean loss in the sum of entropies is exactly \(H(R)+H(T)\). The mean distance of the restricted variables is at most \(d(X,Z)-d(R,T)\), since \[
+ H(X-Z)\ge H(R-T)+H(X-Z\mid R,T).
+\] Indeed \(R-T\) is a function of the translated difference and conditioning on both labels gives at least as much information. The restricted inputs remain independent and uniform on their fibers. By (10) at least one pair of nonempty fibers preserves or increases (8). At least one support strictly shrinks since the within-set differences generate \(\Gamma\) and \(U\) is proper. Keep the corresponding original subsets of \(jS\). Recompute \(\Gamma\) and repeat. The process terminates by strict decrease of the sum of the two cardinalities.
+
+Initially \(d(X,Z)\le2\log K\). This follows from \(|jS-jS|\le K^2|jS|\) by the Ruzsa triangle inequality, or by fixing a pair for each difference and adding each element of \(jS\) to both entries of the pair. At termination one support \(P'\) has \[
+              |P'|\ge |jS| K^{-22/\delta}
+\] since the score cannot exceed the sum of the two entropies. This support is in a coset of the final \(\Gamma\), of rank at most (7). For representatives \(v\) of distinct cosets meeting \(jS\), the sets \(v+P'\) are disjoint in \(2jS\). Thus at most \(K^{1+22/\delta}\) cosets meet \(jS\), which contains a translate of \(S\). This proves the lemma.
+
+\subsection*{2. Proof of the lower bound}
+
+Put \(u=\log k\), \(v=\log u\), \(L=\log n\), \(Y=\log M_k(A)\). Assume \(k\) sufficiently large and \(Y\le Lu/v\). For \(L\le v\) the result follows from \(|kA|\ge k+1\) by using any two distinct elements. Suppose \(L>v\) and put \(\delta=v^{-1/3}\).
+
+We use the lemma for two sets \(S\). The first is \(A_*=A\setminus\{0\}\) in the additive group. The second is the projection of \(A_*\) to the free quotient of its multiplicative group, written additively. In both cases \(\log|kS|\le Y\). Let \(h=\lfloor\delta\log_2 k\rfloor\). For each \(S\) separately, telescoping from \(S\) to \(2^hS\) gives some \(j\in\{1,2,\ldots,2^{h-1}\}\) a power of two with \[
+       \log K\le Y/h=O(Y/(\delta u)).
+\] Since \(t\log2\ge(1-\delta)u-\log2\), the lemma covers each set by \(\exp(O(Y/(\delta^2u)))\) cosets of rank at most \((1+O(\delta))Y/u\). Here \(h\asymp\delta u\) and \(1/(\delta^2v)=\delta\), so the logarithm of each covering number is \(O(\delta L)\). The inverse image of the multiplicative subgroup under projection has the same rank, since the kernel is finite torsion. The cover applies to every label, even if the fibers are very uneven.
+
+Intersect the two covers on \(A_*\). Some part \(B\) has \[
+       \log|B|\ge L-\log2-O(Y/(\delta^2u))\ge (1-O(\delta))L .
+\] Fix \(b\in B\) and put \(B'=B/b\). This does not change additive collisions. It leaves the multiplicative rank at most \((1+O(\delta))Y/u\), with \textbf{no extra generator}. The rational linear span has dimension at most \(1+(1+O(\delta))Y/u\) since an affine translate costs at most one dimension and common scaling is rational-linear.
+
+Let \(m=\lceil u\rceil\). Apply Theorem 2 of Part I with unit coefficients to the rescaled part \(B'\) and use Cauchy--Schwarz on all \(|B|^m\) ordered lists. For any \(a_0\in A\) we have \(b(mB')+(k-m)a_0\subseteq kA\). We obtain \[
+ \begin{aligned}
+  Y/m&\ge \log|B|-d\log C-r\log(Cm\log(2m))\\
+     &\ge (1-O(\delta))L-O(1)
+              -(1+O(\delta))\frac Yu (v+\log v+O(1)).
+ \end{aligned}
+\] Here \(Y/m\le L/v\), \(1<L/v\) and \(\log v/v=O(\delta)\). Rearrangement gives (6).
+
+\subsection*{3. Optimality}
+
+For every fixed large \(k\), \href{https://arxiv.org/pdf/2605.28781\#page=10}{Bloom, Sawin, Schildkraut and Zhelezov, Lemma~4.2 and its proof}, applied along the \href{https://arxiv.org/pdf/2605.28781\#page=7}{Martinet tower of Theorem~3.2}, supply sets of real units in totally real number fields of unbounded degree \(D\) and uniformly bounded root discriminant. At parameter \(W=u/v\) their estimates give \[
+ \log|A|\ge(D-1)\log W-O(D),\qquad
+ \log M_k(A)\le D(\log k+W+O(1)).
+\] All constants are absolute. Indeed the discriminant factor \(\Delta_K^{3/2}\) in the denominator of their cardinality bound costs only \(O(D)\) in the logarithm. For sufficiently large fixed \(k\), the coefficient \(\log W-O(1)\) is positive, so the sets grow without bound along the tower. First send \(D\) to infinity. This gives \[
+       \gamma_{\mathbb R}(k)
+       \le \frac{u+u/v+O(1)}{v-\log v-O(1)}
+       =(1+o(1))\frac{u}{v}.
+\] The same upper bound holds over \(\mathbb C\). This proves the second assertion. The upper construction and the underlying class field towers are entirely prior work.
+
+\subsection*{4. Sources for the inverse argument}
+
+The lattice normalization and pair of fibers come from \href{https://arxiv.org/pdf/2306.13403\#page=29}{Green, Manners and Tao, §9}. The exact entropic input is \href{https://arxiv.org/pdf/2311.05762\#page=4}{Gowers, Green, Manners and Tao, Theorem 1.8}. A related optimization with a fixed coefficient for the binary quotient appears in \href{https://hexagonmath.org/pdf/2612.10444v1\#page=23}{van Dijk, (11.1) and Lemma 11.2}. For comparison \href{https://hexagonmath.org/pdf/2612.10516v1\#page=1}{Grenfell, Theorem 1} studies stronger covers by progressions, with different quantitative costs. We rely on neither recent manuscript. The feature needed here is the nearly full entropy threshold in (9) combined with the long digit expansion inside the generated lattice. A constant factor in (7) bounded away from one would not give the limit in Theorem 3.
+
+\end{document}

@@ -2,6 +2,10 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md) · [Proof ledger](LEDGER.md) · [Verification](docs/verification.md)
 
+## 31 December 2026 · Sumsets and iterated operations
+
+[Products of sumsets](preprints/products-of-sumsets/) treats Balog’s question and the three-factor conjecture of Balog and Roche-Newton. [Simple and iterated sums and products](preprints/many-sums-products/) gives leading constants for unrestricted subsets and for sums and products with repetitions.
+
 ## 30 December 2026 · Fourth powers over residue rings and the 2-adic integers
 
 [CP-002, version 3](results/matrix-fourth-powers/) relates the integral theorem to Katre and Garge’s Question 4 and adds historical references. Two new corollaries establish the same minimum of five over the 2-adic integers and modulo every positive multiple of eight. Both have Lean proofs. A [separate computation](results/matrix-fourth-powers/checks/check_mod8.py) enumerates the eight exceptions to four-term coverage modulo eight.

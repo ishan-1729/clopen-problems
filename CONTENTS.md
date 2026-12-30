@@ -76,6 +76,14 @@ For a matching of n disjoint edges there are 2n distinct positive integer labels
 
 [Guide](preprints/matching-sums-products/) · [PDF](preprints/matching-sums-products/matching-sums-products.pdf) · [LaTeX](preprints/matching-sums-products/paper/matching-sums-products.tex) · [Source ZIP](archives/matching-sums-products-source.zip)
 
+## PP-016
+
+**Products of sumsets with polynomially many multipliers** · Additive combinatorics · v2
+
+Let two complex sets A and B each have size n and let T consist of at least one and at most n^C nonzero complex multipliers. For every fixed C and ε positive, the size of T(A+B) is bounded below by a positive constant depending only on C and ε times n^(1−ε) times the size of T.
+
+[Guide](preprints/products-of-sumsets/) · [PDF](preprints/products-of-sumsets/products-of-sumsets.pdf) · [LaTeX](preprints/products-of-sumsets/paper/products-of-sumsets.tex) · [Source ZIP](archives/products-of-sumsets-source.zip)
+
 ## PP-004
 
 **Projective realization of compact Kähler orbifold groups** · Complex geometry · v3
@@ -97,6 +105,14 @@ Loeser’s 1996 question concerns a perverse sheaf on a torus over an algebraica
 [PDF](preprints/loeser-mellin/loeser-mellin.pdf) · [LaTeX](preprints/loeser-mellin/paper/loeser-mellin.tex) · [Source ZIP](archives/loeser-mellin-source.zip) · [Guide](preprints/loeser-mellin/) · [Ledger](LEDGER.md#pp-003)
 
 <a name="additive-number-theory"></a>
+
+## PP-021
+
+**Leading constants for simple and iterated sums and products** · Additive combinatorics · v2
+
+Over characteristic-zero fields the logarithm of the minimum combined count of subset sums and subset products is asymptotic to (log n)²/log log n. With repetition allowed, the large-fold exponent over the reals and complexes is asymptotic to log k/log log k.
+
+[Guide](preprints/many-sums-products/) · [PDF](preprints/many-sums-products/many-sums-products.pdf) · [LaTeX](preprints/many-sums-products/paper/many-sums-products.tex) · [Source ZIP](archives/many-sums-products-source.zip)
 
 ## PP-027
 

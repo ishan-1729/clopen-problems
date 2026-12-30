@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\paperTitle}{Products of sumsets with polynomially many multipliers}
+\newcommand{\shortTitle}{Products of sumsets}
+\newcommand{\plainTitle}{Products of sumsets with polynomially many multipliers}
+\newcommand{\paperVersion}{2}
+
+\colorlet{green}{ink}\colorlet{lake}{ink}\colorlet{navy}{ink}
+\newcommand{\sectiontitle}[1]{\subsection*{#1}}
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\displayfit}[1]{\par\noindent\makebox[\linewidth][c]{\fitmath{#1}}\par}
+\fancyhead[L]{\small\scshape \shortTitle}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={\plainTitle},pdfauthor={},
+  pdfsubject={Mathematics preprint, version \paperVersion}}
+
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v\paperVersion\par}
+\vspace{2mm}
+{\LARGE\bfseries\raggedright\color{ink} \paperTitle\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} Let \(A,B\) be complex sets of size \(n\), and let \(T\) be a set of at most \(n^C\) nonzero complex numbers. For every fixed \(C,\epsilon>0\) we prove \(|T(A+B)|\gg_{C,\epsilon} |T|n^{1-\epsilon}\). This gives near-quadratic growth for \(A(A+A)\) and near-cubic growth for \((A+A)(A+A)(A+A)\). The proof combines entropy compression with height estimates over all places and a planar equal-distance bound.
+
+For finite sets write \(A+B=\{a+b:a\in A,b\in B\}\) and \(TU=\{tu:t\in T,u\in U\}\). Choices in different factors are independent.
+
+\textbf{Theorem.} For every fixed \(C>0\), \(\epsilon>0\), if \(|A|=|B|=n\) are finite complex sets and \(T\subset\mathbb C^*\) has \(1\le |T|\le n^C\), then \[
+ |T(A+B)|\gg_{C,\epsilon} n^{1-\epsilon}|T|.
+\] Consequently for each fixed positive integer \(h\), products of \(h\) independent such sumsets have size \(\gg_{h,\epsilon}n^{h-\epsilon}\), by induction discarding zero. This includes \href{https://arxiv.org/pdf/1402.5775\#page=10}{Balog and Roche-Newton, Conjecture 2.7}.
+
+\textbf{Background.} Balog asked for the exponent \(2-\epsilon\) in the real case \(A(A+A)\), as recorded by \href{https://arxiv.org/pdf/1312.6438\#page=2}{Murphy, Roche-Newton and Shkredov, p.~2}. For instance, \href{https://arxiv.org/pdf/2501.09470\#page=5}{Bloom, Theorem~6} gives \(32/21-\epsilon\). \href{https://arxiv.org/pdf/2611.24034v1\#page=3}{Zhi, §4} gives \(32/21\) with a logarithmic loss in characteristic zero. The counterexample of \href{https://arxiv.org/pdf/2606.24583v2\#page=5}{Roche-Newton, Schildkraut and Warren, pp.~5--6} concerns \(AA+A\), where the multiplier acts on only one summand. For products of differences, \href{https://arxiv.org/pdf/1611.05251\#page=2}{Balog, Roche-Newton and Zhelezov, Theorems~1.1--1.2} give an exponent \(2+1/8\) up to logarithmic losses for three factors and \(3-\epsilon\) with a number of factors depending on \(\epsilon\).
+
+For number fields of bounded degree, \href{https://github.com/Dugongue/MathProofs/blob/d6b56562afb2decc9ce5bb7dd5680b9d02333c62/SumProductExpandersInBoundedDegreeNumberFields/Proof.md}{Dugongue, §2} derives the \(A(A+A)\) estimate conditionally from an announced mixed sum-product bound. See also the mixed estimate stated in \href{https://zenodo.org/records/25203678}{Jha, Theorem~1.2}. Neither a degree bound nor a mixed sum-product hypothesis enters the proof here. We give the deductions for the original questions in Applications.
+
+The argument uses only the first two steps of \href{https://hexagonmath.org/pdf/2612.10534v1}{Sheffer, Lemma 4.1} for entropy compression and a coarse form of the elementary algebraic sampling in its Lemma 6.1. The central extra device is to use all absolute values simultaneously. A low-dimensional span of local logarithms forces \emph{small absolute logarithmic height} for most ratios inside a multiplicative class. This works in arbitrarily large degree. We give the compression and sampling arguments in §§1 and 3 respectively.
+
+The use of all places and positivity builds on the \href{https://github.com/tadamcz/erdos126/tree/158bfe26a3c13309613fe997f6f622f4ef3a5c17}{argument for Erdős problem~126 in Adamczewski\textquotesingle s repository} and \href{https://arxiv.org/abs/2612.19107}{Lu, §§3--6}. Here we use \textbf{two different dimensions}. The number of all color representatives and generators bounds the cost of the largest logarithm, while only the number of generators enters the projection in §4.2. Section 2 turns the resulting average gain into uniform control on a large subgrid. After the height descent, we deform the marked ratios to the unit circle and use a planar distance bound.
+
+\subsection*{1. Multiplicative classes}
+
+It suffices to exclude \(|T(A+B)|\le |T|n^{1-\epsilon}\) for arbitrarily large \(n\) for each fixed \(0<\epsilon<1\). Bounded sizes are covered by adjusting the constant since \(|T|\le n^C\) and the output is nonempty. Suppose the bound fails with a fixed power saving along a sequence \(n\to\infty\). Shrinking both sides by at most a constant factor, arrange \(0\notin A+B\) by taking disjoint halves of \(A\) and \(-B\). Renaming, write \(U=A+B\), \(m=|T|\), \(D=|TU|\le m n^{1-2e}\) with \(0<e<1/4\) fixed. We may enlarge \(C\) by a constant. We claim that \(U\) can be partitioned into \(q\le n^{1-e}\) classes such that every within-class ratio is a monomial in \(r=(\log n)^{O(1)}\) common nonzero complex numbers with integral exponents \(n^{O(1)}\) in absolute value.
+
+Here are the details. For any nonempty remainder \(V\subset U\), form a disjoint union of tagged copies of \(T\) and \(V\) inside the direct product of \(\mathbb C^*\) and a free abelian group. Choose the copy counts so each side has cardinality between \(\max(m,|V|)\) and twice that, and use a distinct tag per copy. Denote the union by \(W\). Its size lies between a fixed power of \(n\) and \(n^{O(1)}\), since \(m\ge n^{2e}\) by \(D\ge n\). Use base-2 entropy.
+
+For independent uniform \(X,X'\) on \(W\), there is a partition \(J\) with \[
+ H(J(X),J(X')\mid XX')\le \delta\log_2 n
+\] and all ratios inside parts products of a common list of polylogarithmically many elements with integer exponents bounded by \(|W|\). We recall the short argument. Write \(N=\log_2 |W|\) and choose finite side information \(I\) within \(1/N\) of maximizing \[
+ H(X,X'\mid XX',I,I')-a H(X\mid I)
+\] for a small fixed \(a>0\), using independent copies. Call the attained value \(\Phi\). By comparison with constant information, \(I_{\rm mut}((X,X');(I,I')\mid XX')\le aN+1/N\). Put \(h_s=H(\prod_{i=1}^s X_i\mid I^s)\) for independent copies. The entropy of two such input vectors given the coordinatewise products and both information lists is \(s(\Phi+a h_1)\). Revealing their two total products costs at most \(2h_s-h_{2s}\) further bits as the product of the totals is already known. Expand the remaining entropy in coordinate pairs in order. For an upper bound at coordinate \(i\) keep only the corresponding product and the two independent copies of \(J_i=(I^s,\prod X_j,X_{<i})\). By near-optimality the term is at most \(\Phi+1/N+aH(X_i\mid J_i)\). The last entropies sum to \(s h_1-h_s\). Thus \[
+ h_{2s}/(2s)\le(1-a/2) h_s/s+1/(2N).
+\] After sufficiently many doublings, numbering \(O_a(\log N)\), \(h_s/s=o(1)\). Given the information list, draw two candidates independently per position and choose by independent fair bits. For each position form the partition of \(W\) into connected components joining labels whose quotient is a product with exponents \(0,\pm1\) of all candidates outside that position. If the two candidates there are in different components, the choice bit is determined by the total product and all candidates. The indices of those bits depend only on the candidates. Given the candidates and side information the selected bits are still independent and fair, so their joint entropy is bounded by that of the total product under this conditioning. Averaging gives an expected number of such bits at most \(h_s\). Fix a position and outside candidates with disagreement probability \(o(1)\) for the conditional pair there. Hence its component index \(J(X)\) satisfies \(H(J(X)\mid I)\le1+o(N)\) by prediction from a fresh conditional draw. By the chain rule, \[
+ H(J,J'\mid XX')\le I_{\rm mut}((X,X');(I,I')\mid XX')+2H(J\mid I).
+\] Since \(N=O_C(\log n)\), choosing \(a\) sufficiently small gives the desired bound on \(J\). Simple paths give the exponent bound.
+
+Condition further on the two ordered copy tags. The conditional entropy, averaged over the tag pairs, is still at most \(\delta\log_2 n\). The event that draws come from \(T\) then \(V\) has probability at least \(2/9\). With \(\delta=e/32\), some fixed pair of these copies yields indices \(i(t),j(v)\) with \[
+ H(i(t),j(v)\mid tv)\le(e/4)\log_2 n
+\] for independent uniform \(t,v\). For the conditional probabilities \(p_{ij}(s)\) of these two indices given \(tv=s\), retain \(v\) with \(\mathbb E_t[-\log_2 p_{i(t)j(v)}(tv)]\le(e/2)\log_2 n\), at least half. For each represented \(j\), Jensen applied to such a \(v\) gives \(\sum_{s,i}p_{ij}(s)\ge m n^{-e/2}\) because \(t\mapsto tv\) is injective. Thus at most \(D n^{e/2}/m\) such classes are used. Project the generators off their tags. Repeat on the remainder until empty in \(O(\log n)\) rounds, using \(O(n^{1-3e/2}\log n)\le n^{1-e}\) classes in total. Concatenate all generator lists to prove the claim.
+
+\subsection*{2. Closing a grid with ratios}
+
+Here and below write the sums as \(x_i-z_j\), so the two point sets are disjoint. We give a general fact about a square grid of size \(s\times s\) with \(s\asymp n\) and edges colored with \(q\le n^{1-e}\) colors. Suppose all but \(O(n^{2-b})\) edges are marked for some fixed \(b>0\). For marked edges of the same color prescribe the true ratio of their values. Then after dropping \(O(n^{1-b'})\) vertices on each side for some \(b'=b'(b,e)>0\), all ratios between \textbf{any} two differences on the remaining complete grid are rational expressions in the prescribed ratios, involving only a bounded number of field operations and constants \(0,1\). The bound depends only on \(b,e\).
+
+First, obtain linear expressions for almost all row labels from boundedly many free row and column labels. Discard columns with more than \(n^{1-c}\) missing edges and remove all marked incidences in any row-color class of current size below \(n^c\), iterating until stable, where \(0<c<\min(e,b)/4\). Class deletions cost at most \(s q n^c\), so the number of discarded columns is \(O((n^{2-b}+s q n^c)/n^{1-c})\). Every remaining column has at most \(n^{1-c}\) missing edges. Start with a set \(R\) of just one remaining column and record its value as a free label. For any one row, extend \(R\) by including every column linked to one of its members by marked edges of a common color on that row. If the extension increases the size by a factor greater than \(n^{c/2}\), perform it, adding this row as a free label. A new column value is \(x-r(x-z)\) using the known multiplier \(r\) in the row. This ends after \(O_c(1)\) steps. For all but \(O(n^{1-c})\) rows, at least half of \(R\) is incident to marked edges. On such a row two members of \(R\) must share a color, since otherwise extension increases the size to at least \(n^c|R|/2\). Their ratio is unequal to one, so the row label is determined linearly. In fact if \(r=(x-z_2)/(x-z_1)\) then \(x=(z_2-rz_1)/(1-r)\). These operations have bounded depth, since all columns reached in one extension use only previously reached columns. The transposed argument, starting afresh from the original marks, gives analogous column formulas, with another bounded list of free labels.
+
+Keep only rows and columns so expressed. Further discard vertices with more than \(n^{1-c}\) initially unmarked edges. This drops at most \(O(n^{1-b'})\) vertices overall with \(b'=c\). Impose all the marked ratio equations between remaining edges of equal color on the linear expressions. Treat the two lists of free labels as separate coordinates, even if a label occurs in both. The true values satisfy the system. Select a basis of its equation rows and a nonsingular pivot minor to express the pivot variables in terms of the rest. Both the size of the minor and the number of rows used are bounded. On the resulting space the forms for rows and columns are distinct as points of the dual space by evaluation at the original labels. Every marked difference vector of one color has a common direction. All points must be collinear. Indeed project generically into \(\mathbb C^2\), preserving distinctness and noncollinear triples. If \(L\) is maximum line occupancy, the \href{https://arxiv.org/pdf/1203.4600\#page=3}{complex Szemerédi--Trotter theorem, Zahl, Corollary 1.3} gives \(O(n^2/t^3+n/t)\) lines with occupancy at least \(t\ge2\). The lines with occupancy at most \(n^c\) in the \(q\) directions carry \(O(q n^{1+c})=o(n^2)\) pairs by parallelism. Summing dyadically above that threshold bounds the remaining pairs by \(O(n^{2-c}+n L)\). So some line has \(\gg n\) points of one side. Any point off that line of the other side gives \(\gg n\) marked directions, impossible. Then all points of the other side lie on the line, and the same argument puts every point there. Collinearity means the difference forms are proportional. Taking the ratio in any common nonzero coordinate of two difference forms gives the asserted expressions, with bounded complexity by the bounded number of free labels and of extension stages.
+
+\subsection*{3. Initial algebraic height}
+
+Apply §2 with all entries marked and the classes from §1. Work with the retained subgrid, of size \(n-o(n)\) on each side. Normalize by an overall scale and translation, setting a particular difference to one and a particular column label to zero. In these coordinates each row is a normalized difference to the chosen column. Each column is a row minus a normalized difference to that column. Thus every label is a bounded expression in within-class monomials. Hence the normalized labels are rational functions in polylogarithmically many variables of degree and coefficient bit lengths at most \(n^{O(1)}\). Require nonvanishing of all denominators and generators, disjointness, distinctness within sides and all pairwise within-class identities on the subgrid. These are polynomially many complex equalities or disequalities with integer coefficients after clearing denominators, of degrees and bit lengths \(n^{O(1)}\).
+
+They can be realized algebraically with absolute logarithmic heights at most \(\exp((\log n)^{O(1)})\). Here are details of the coarse sampling bound, following Sheffer, Lemma 6.1. Combine the inequations into one product and introduce one inverse variable. For the resulting integer equations \(F_i=0\) in \(p=(\log n)^{O(1)}\) complex variables, separate real and imaginary parts and let \(G\) be the sum of squares of the real equations. Write \(z\) for the \(2p\) real variables. For odd \(L>\deg G\) of size \(n^{O(1)}\), minimize \[
+ G(z)+t\sum_i z_i^{L+1}/(L+1)
+\] over real space for \(t>0\). Comparison with a feasible point bounds the minimizers uniformly as \(t\downarrow0\), and a subsequential limit solves the equations. At a minimizer \(z_i^L=-t^{-1}\partial_iG\). Multiplication by any coordinate on the list of \(L^{2p}\) monomials with exponents below \(L\) reduces by these equations to a matrix over \(\mathbb Z[t^{-1}]\). Each reduction decreases total degree so the coefficient norms are at most \((1+\max_i\|\partial_iG\|_1)^{2pL+1}\). The characteristic polynomial vanishes on that coordinate since the list includes 1. Its leading coefficient in \(t^{-1}\) is a nonzero integral polynomial in the coordinate vanishing at the limit, by dividing by the largest power before taking limits. Its logarithmic coefficient norm is \(\le \exp((\log n)^{O(1)})\) by determinant expansion. For a root of an integral polynomial the absolute logarithmic height is at most the logarithm of its coefficient \(\ell^1\) norm, by the Mahler measure bound. Recombining real and imaginary parts and using the original bounded formulas therefore gives the same order of height for all labels. Fix this realization in a number field. We may now discard the original multiplier set. The partition of the entire remaining grid still has \(q\) colors with all within-color ratios monomials in \(r\) generators.
+
+\subsection*{4. The local logarithm estimate}
+
+Take any square subgrid of size \(s\asymp n\). Denote its differences by \(u_{ij}=x_i-z_j\), its color projection (subtracting the mean separately on each color) by \(P\), and set \[
+ H=\max(1,\max_{ij,ab} h(u_{ij}/u_{ab})),
+\] where \(h\) is absolute logarithmic Weil height. Normalize all points by dividing by one chosen difference. Write \(\int\) for summation over places \(w\) with standard local-degree weights, usual real or complex modulus at infinity, \(|p|_w=p^{-1}\) above \(p\). The product formula gives, for \(k_w(i,j)=-\log|u_{ij}|_w\) after normalization, \[
+ \int k_w(i,j)=0,\qquad \int|k_w(i,j)|\le2H.
+\] As vectors of functions of \(w\), all the entries span dimension at most \(q+r\) since they use one base per color and \(r\) generator logs. A maximal-volume basis chosen from these functions expresses all of them with coefficients of modulus at most one. Also the span \(F\) of the matrices \(P k_w\) over all \(w\) has dimension at most \(r\). Write \[
+ \begin{gathered}\rho=e/20,\quad
+ m_w=s^{-2}\sum_{ij}|k_w(i,j)|+1_{w\mid\infty},\qquad
+ L_w=n^\rho m_w,\\
+ M_w=\max_{ij}|k_w(i,j)|+L_w+10(\log n)1_{w\mid\infty}.\end{gathered}
+\] Thus \(\int m_w\le3H\), and by the basis bound \[
+ R:=\int M_w\le2(q+r)H+3n^\rho H+10\log n\ll n^{1-10\rho}H.       \tag{1}
+\] Zero \(m_w\) terms can be omitted in any expression divided by \(m_w\).
+
+\subsubsection*{4.1 Positive kernels and signed energy}
+
+For a place and width \(J\ge0\) use the following kernel on the full \(2s\) points, at distance \(d\) in the given absolute value: \[
+ B_{w,J}(d)=\int_{-J}^{J} f_w(e^t d)\,dt,\qquad
+ f_w(u)=\begin{cases}1_{u\le1}&\text{finite},\\ e^{-u^2}&\text{infinite}.\end{cases}
+\] Each integrand is positive semidefinite by the ultrametric equivalence classes, respectively the Euclidean Gaussian kernel. In particular \(0\preceq B_{w,L_w}\preceq B_{w,M_w}\). Subtract the scalar \(B_{w,J}(1)\) entrywise to get the centered-at-distance-one kernel \(C_{w,J}\). This leaves quadratic forms on zero-total-mass vectors unchanged. On distinct points its value is a function \(g_{w,J}(k)\) of \(k=-\log d\), vanishing at zero. At finite places it is clipping to \([-J,J]\). At infinity its derivative is \[
+ e^{-e^{-2J-2k}}-e^{-e^{2J-2k}},
+\] between zero and one, bounded below by an absolute positive constant when \(J\ge1, |k|\le J\).
+
+For \(J=M_w\) all cross entries of \(C\) are \(k_w(i,j)\) up to \(O(n^{-10})1_{w\mid\infty}\). All same-side off-diagonal entries are at most the corresponding true \(-\log d\) plus this same error. Indeed every same-side distance is bounded by the maximum cross distance times 2 at infinity and by that maximum at finite places, by the triangle inequality via any opposite point. For the Gaussian the infinite integral of the difference from distance one gives exactly \(-\log d\). The omitted lower tail is bounded in modulus by \((1+d^2)e^{-2M_w}/2\). The upper tail is negligible in absolute value for cross entries since \(d e^{M_w}\ge n^{10}\) at infinity. On same-side entries that tail can only cause a nonnegligible error when \(d<1\), in which case it is nonnegative and omission decreases the kernel. This one-sided estimate needs \textbf{no lower bound on same-side distances}.
+
+For a vector \(v=(a,-b)\) with \(a,b\) nonnegative of equal mass, integrate its energy with \(B_{w,M_w}\). By centering at distance one, the product formula, the preceding bounds and the diagonal bound \(2M_w\), the result is \[
+ \int v^t B_{w,M_w} v \ll R\|v\|_2^2.
+\] The tiny uniform errors are absorbed by \(\|v\|_1^2\le2s\|v\|_2^2\). This extends to every zero-sum \(v\): for arbitrary signed \(a,b\) of the same total mass, write \((a,-b)\) as a difference of two such vectors. Start with the positive and negative parts of each. If the positive parts have unequal mass, add the discrepancy uniformly on the deficient side to both parts there. Their masses now match across sides, and their Euclidean norms are \(O(\|v\|_2)\) by Cauchy--Schwarz. Use positivity. Consequently for every zero-sum \(v\), \[
+ \int v^t B_{w,L_w}v\ll R\|v\|_2^2.                                 \tag{2}
+\]
+
+Let \(\ell_w\) be the cross block of \(C_{w,L_w}\) and let \(Z_w\) be \(\ell_w\) minus its grand mean. We claim \[
+ \|Z_w\|_*\ll sL_w,\qquad
+ \sup_{\|a\|=\|b\|=1}\int |a^t Z_w b|\ll n^{1-4\rho}H,            \tag{3}
+\] where \(\|\cdot\|_*\) is nuclear norm. Indeed the cross block of \(B_{w,L_w}\) has nuclear norm bounded by the trace of the full positive matrix, and removing its grand mean costs at most \(2sL_w\). For the second bound split \(a,b\) into constant and mean-zero parts. The constant-constant term vanishes. For both parts mean zero use positivity, (2) on their zero extensions, and Cauchy--Schwarz, getting \(O(R)\). For mixed terms the same proof uses the trace bound for the constant vector, giving \(O(\sqrt{R s\int L_w})\). Equation (1) gives (3).
+
+\subsubsection*{4.2 Low-dimensional variation}
+
+View real matrices as a Hilbert space with Frobenius inner product. We use the elementary estimate \[
+ \int |\langle f,D_w\rangle|^2/m_w\le Q\|f\|_2^2
+ \quad\text{if}\quad
+ \int_{w'} |\langle D_w,D_{w'}\rangle|\le Q m_w .
+\] Indeed the synthesis map with columns \(D_w/\sqrt{m_w}\) and the indicated place weights has squared norm equal to the norm of its Gram operator. The weighted Schur test with weights \(\sqrt{m_w}\) gives the bound, or apply \(2|xy|\le x^2+y^2\) after extracting those weights. Only finitely many places contribute.
+
+For \(D=k\) the criterion holds with \(Q=2s^2H\) by the entrywise integral bound. For \(D=Z\) it holds with \(Q\ll n^{2-3\rho}H\) by (3), expanding the fixed matrix in singular vectors. Write \(\Pi\) for projection onto \(F\). Summing the two estimates over an orthonormal basis of \(F\), using \(\Pi k_w=P k_w\) since \(F\subset\operatorname{im}P\), gives \[
+ \int \|P k_w\|_2^2/m_w\ll r n^2H,\qquad
+ \int \|\Pi Z_w\|_2^2/m_w\ll r n^{2-3\rho}H.
+\] In particular \[
+ 0\le\int \langle P k_w,\ell_w\rangle/m_w
+  =\int \langle P k_w,\Pi Z_w\rangle/m_w
+  \ll r n^{2-3\rho/2}H.                                           \tag{4}
+\] The sign holds by monotonicity. Indeed use ordered pairs of cells \(a,b\) of the same color, with weight \(1/|\mathrm{color}(a)|\) per pair, writing \(\sum^*\) for that sum. Then \(2\langle Pk,\ell\rangle=\sum^*(k_a-k_b)(\ell_a-\ell_b)\) and \(2\|Pk\|^2=\sum^*(k_a-k_b)^2\).
+
+At a given place the pairs where either \(|k_a|\) or \(|k_b|\) exceeds \(L_w\) have weight at most \(2s^2 n^{-\rho}\). By Cauchy--Schwarz over pairs and places, the integral of \(\sum^* |k_a-k_b|\) over these exceptional pairs is at most \[
+ O\left((r n^2 H)^{1/2}(s^2 n^{-\rho}\int m_w)^{1/2}\right).
+\] On the other pairs the individual summands for (4) dominate a constant times \((k_a-k_b)^2\), by the derivative or clipping bounds. Another Cauchy--Schwarz estimate gives an upper bound \(O((r n^{2-3\rho/2}H)^{1/2}(s^2\int m_w)^{1/2})\) there. Therefore \[
+ \sum\nolimits^* h(u_a/u_b)\ll \sqrt r\, n^{2-\rho/2}H.           \tag{5}
+\]
+
+\subsection*{5. Descent and the obstruction at height zero}
+
+In each color choose a reference cell minimizing the sum of heights of ratios to it. By (5), all except \(O(n^{2-\rho/4})\) cells have ratios to their references of height at most \(n^{-\rho/8}H\). Mark them. Every prescribed ratio in §2 now has height at most \(2 n^{-\rho/8}H\). That section gives a square subgrid losing at most \(O(n^{1-b'})\) labels per side, with every ratio of differences of height at most \[
+                      C_e(1+n^{-\rho/8}H).                         \tag{6}
+\] Here only boundedly many applications of \(h(xy)\le h(x)+h(y)\), \(h(x^{-1})=h(x)\), \(h(x+y)\le h(x)+h(y)+\log2\) were needed. These are the original algebraic labels restricted to a subgrid. All classes and the rank bound persist, including for unmarked entries. The constants are uniform for \(s\ge n/2\).
+
+We may balance the two sides after any deletion by trimming the larger one. By the initial bound in §3, a polylogarithmic number of repetitions of (6) yields \(H=O_e(1)\) while the size is still \(n-o(n)\). Indeed for large \(n\) the recurrence is at most \(C'_e+H/2\). Apply (5) and the marking again. On this grid all ratios between marked entries of the same color have height \(o(1)\), uniformly.
+
+At this last step we need a small refinement of §2, since adding small-height numbers may cost a fixed constant. We give the details. Each bounded expression produced there for a ratio of differences is a quotient of two sums of boundedly many signed monomials in the prescribed small-height ratios, with each monomial of bounded length allowing inverses. Normalize the retained grid by translation and scale as in §3. Then \textbf{all normalized labels} have such formulas. Keep a variable for every prescribed ratio used by these formulas, including ratios involving vertices removed during this last application of §2. Impose disjointness and distinctness, all denominators nonzero, and the labeled ratio identities for every remaining marked pair of equal color, clearing denominators. Write a zero label as \(1-1\), expand, and omit any identically zero summands. All nontrivial equalities are sums of at most some fixed \(k\) signed nonzero monomials, each of absolute logarithmic height \(o(1)\). All inequalities are polynomial nonvanishings.
+
+For clarity, the following elementary consequence of one-dimensional equidistribution is sufficient. For fixed \(k\), any vanishing sum of at most \(k\) nonzero algebraic numbers in which every term has sufficiently small absolute logarithmic height splits into vanishing subsums within each group of terms having a common complex modulus. Otherwise take a sequence of counterexamples with heights tending to zero and a fixed number of terms \(\alpha_i\). Pass to a subsequence on which each ratio \(\alpha_i/\alpha_j\) either is a fixed root of unity or has degree tending to infinity, by Northcott and Kronecker. Group by the first alternative and write the sum as \(\sum_g c_g \beta_g=0\) where \(\beta_g\) are representatives and \(c_g\) are fixed sums of roots of unity. Average over all conjugates in a common number field. Under a random embedding the moduli of all \(\beta_g\) tend to one in probability, since the expected absolute log modulus is bounded by twice the height. Thus the sum with \(\beta_g\) replaced by its phase, and with \(c_g\) conjugated, tends to zero in mean square by boundedness. The off-diagonal terms in that mean square tend to zero by \href{https://people.math.harvard.edu/~demarco/Math295/Bilu_equidistribution.pdf}{Bilu\textquotesingle s one-dimensional equidistribution theorem, Theorem 1.1} applied separately to each quotient of original terms from different groups. The degree condition gives strictness since every proper algebraic subgroup of the one-dimensional torus is finite. Uniform embeddings of the common field induce uniform embeddings on each subfield. Explicitly, expand \(\sigma(c_g)\overline{\sigma(c_{g'})}\) into pairs of roots of unity first. Each resulting integrand is the phase of \(\sigma(\alpha_i/\alpha_j)\), which is bounded and continuous on \(\mathbb C^*\) and has mean zero on the unit circle. The diagonal terms are the fixed averages of \(|\sigma c_g|^2\), so all \(c_g=0\), proving the assertion.
+
+Apply this assertion to the finitely many kinds of bounded-length equalities above. For any real \(t\) simultaneously replace each prescribed ratio \(r\) by \[
+                       r\,|r|^{it-1}.
+\] This multiplicative replacement preserves signs \(\pm1\) and preserves every equality because its monomial terms cancel within common-modulus groups. The denominators and all required inequalities persist for a generic real \(t\): each is the nonvanishing of an entire function of \(t\) after clearing denominators, nonzero at the complex argument \(t=-i\) which recovers the original point. Thus the new complex grid has distinct and disjoint sides, and each marked color has a single Euclidean distance since the new ratios have modulus one.
+
+This contradicts the \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v181-n1-p02-p.pdf\#page=6}{Guth--Katz bound on equal-distance quadruples, Proposition 2.2} for the union of the two sides, which has \(O(n^3\log n)\) ordered quadruples with equal nonzero distances. Indeed there are \(\gg n^2\) marked edges but at most \(q\le n^{1-e}\) distances, giving \(\gg n^{3+e}\) quadruples by Cauchy--Schwarz. Equivalently see \href{https://arxiv.org/pdf/1912.01883\#page=8}{Mathialagan, §§4--5} for the bipartite energy version. This proves the claim.
+
+\clearpage\section*{Applications}
+
+For a finite real set \(A\) of size \(n\ge2\), take \(B=A\) and \(T=A\setminus\{0\}\). The theorem gives \(|A(A+A)|\gg_\epsilon n^{2-\epsilon}\), as in the \href{https://arxiv.org/pdf/1312.6438\#page=2}{question of Balog}. A singleton, even \(\{0\}\), gives one output.
+
+\subsection*{Independent complex sumsets}
+
+For each fixed \(h\ge1\), \(\epsilon>0\) and \(|A_i|=|B_i|=n\ge2\) in \(\mathbb C\), write \(S_i=(A_i+B_i)\setminus\{0\}\). For \(\sigma_i\in\{1,-1\}\), let \(S_i^{-1}\) denote the set of reciprocals and \(S_i^1=S_i\). Then \[
+        \left|\prod_{i=1}^h S_i^{\sigma_i}\right|
+             \gg_{h,\epsilon} n^{h-\epsilon}.
+\]
+
+\textbf{Proof.} From any product \(T\) of the first \(j<h\) factors one has \(1\le |T|\le n^{2h}\). The multiplier theorem with \(C=2h\) and loss \(\epsilon/h\) gives \[
+ |T S_{j+1}|\ge \tfrac12 |T(A_{j+1}+B_{j+1})|
+   \gg_{h,\epsilon} |T| n^{1-\epsilon/h}.
+\] The factor \(1/2\) suffices because deleting zero removes at most one output and at least one nonzero output remains. For the inverse factor apply the same argument to \(T^{-1}\) and invert the resulting product. Iterate starting with \(T=\{1\}\). For unequal sizes one may take \(n\) to be the smallest size, restricting all sets first. The exponent for equal sizes cannot be increased uniformly, since for identical intervals of \(n\) positive integers the product has at most \((2n-1)^h\) values. The same proof works in characteristic zero by embedding the field generated by the finitely many entries into \(\mathbb C\) using a transcendence basis and then extending to the finite algebraic extension.
+
+\subsection*{The original conjectures}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://arxiv.org/pdf/1402.5775\#page=10}{Balog and Roche-Newton, 2014, Conjecture 2.7, p. 10}. For each finite real set \(A\) and every \(\epsilon>0\) the triple product \((A+A)(A+A)(A+A)\) has size \(\gg_\epsilon |A|^{3-\epsilon}\). Take \(h=3\) with every \(A_i=B_i=A\), and allow zero again. A singleton has one output.
+\item
+  \href{https://arxiv.org/pdf/1611.05251\#page=2}{Balog, Roche-Newton and Zhelezov, 2016, §1.1}. Their formulation uses \(A-A\). Take \(B_i=-A\) instead. The argument includes \(|(A-A)(A-A)/(A-A)|\) for \(|A|\ge2\).
+\end{itemize}
+
+For comparison, one can already deduce arbitrary polynomial growth with sufficiently many difference factors from \href{https://arxiv.org/pdf/2603.06483\#page=4}{Harrison, Mudgal and Schmidt, Corollary~1.4}. Fix distinct \(b,c\in A\). Apply their product alternative to \(A-b\) and copies of the nonmonomial \(x+b-c\). Both \(A-b\) and its image \(A-c\) lie in \(A-A\). Their number of factors depends on the target exponent. Here three factors suffice for every exponent below three.
+
+\end{document}

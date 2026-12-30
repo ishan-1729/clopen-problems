@@ -6,8 +6,10 @@ PP-010,Silverman’s elliptic Lehmer question,Arithmetic geometry,"An inverse-de
 PP-005,Simpson’s integrality conjecture with fixed boundary classes,Complex geometry,Integral lattices for isolated local systems with fixed torsion determinant,Not formalized,,,simpson-integrality
 PP-002,Campana’s arithmetic core conjecture IV-A,Diophantine geometry,Non-density of core images via truncated Vojta,Not formalized,,,campana-iv-a
 PP-015,Sums and products on a matching,Additive combinatorics,Distinct integer labels with both counts of order at most (n log n)^(6/7),Not formalized,,,matching-sums-products
+PP-016,Balog and Balog–Roche-Newton,Additive combinatorics,Near-quadratic growth for A(A+A) and near-cubic growth for three sumsets,Not formalized,,,products-of-sumsets
 PP-004,Compact Kähler orbifold groups,Complex geometry,Realization by a smooth projective surface,Not formalized,,,orbifold-realization
 PP-003,Loeser’s Mellin-transform freeness conjecture,Algebraic geometry,A global basis on the comparison locus,Not formalized,,,loeser-mellin
+PP-021,Many sums and products,Additive combinatorics,Sharp leading constant one for the subset and large-fold limits,Not formalized,,,many-sums-products
 PP-027,Alon’s flat-torus question,Discrete geometry,Superlinear size in all sufficiently large dimensions,Not formalized,,,euclidean-torus
 CP-002,Fourth Waring number of M₂(ℤ),Additive number theory,Exactly five fourth powers,Verified,2026-12-30,MatrixFourth.waring_number,matrix-fourth-powers
 CP-011,Erdős on consecutive products with equal prime support,Number theory,Two main terms of orders X^(1/3) and X^(1/4) with error O(X^(1/5)),Verified,2026-12-30,ConsecutiveProducts.erdos_1980,erdos-1980-consecutive-pairs

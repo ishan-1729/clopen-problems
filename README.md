@@ -7,7 +7,7 @@ Mathematical preprints, proofs and counterexamples. Select a problem for its sta
 ## Results
 
 <!-- results:start -->
-**19 papers** · ✅ 6 Lean replays · 🟡 3 saved axiom reports · ⬜ 10 written proofs
+**21 papers** · ✅ 6 Lean replays · 🟡 3 saved axiom reports · ⬜ 12 written proofs
 
 | Problem | Result | Lean | Paper |
 |---|---|:---:|:---:|
@@ -18,8 +18,10 @@ Mathematical preprints, proofs and counterexamples. Select a problem for its sta
 | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | Integral lattices for isolated local systems with fixed torsion determinant | [⬜](LEDGER.md#pp-005) | [PDF](preprints/simpson-integrality/simpson-integrality.pdf) |
 | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | Non-density of core images via truncated Vojta | [⬜](LEDGER.md#pp-002) | [PDF](preprints/campana-iv-a/campana-iv-a.pdf) |
 | [Sums and products on a matching](preprints/matching-sums-products/) | Distinct integer labels with both counts of order at most (n log n)^(6/7) | [⬜](LEDGER.md#pp-015) | [PDF](preprints/matching-sums-products/matching-sums-products.pdf) |
+| [Balog and Balog–Roche-Newton](preprints/products-of-sumsets/) | Near-quadratic growth for A(A+A) and near-cubic growth for three sumsets | [⬜](LEDGER.md#pp-016) | [PDF](preprints/products-of-sumsets/products-of-sumsets.pdf) |
 | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | Realization by a smooth projective surface | [⬜](LEDGER.md#pp-004) | [PDF](preprints/orbifold-realization/orbifold-realization.pdf) |
 | [Loeser’s Mellin-transform freeness conjecture](preprints/loeser-mellin/) | A global basis on the comparison locus | [⬜](LEDGER.md#pp-003) | [PDF](preprints/loeser-mellin/loeser-mellin.pdf) |
+| [Many sums and products](preprints/many-sums-products/) | Sharp leading constant one for the subset and large-fold limits | [⬜](LEDGER.md#pp-021) | [PDF](preprints/many-sums-products/many-sums-products.pdf) |
 | [Alon’s flat-torus question](preprints/euclidean-torus/) | Superlinear size in all sufficiently large dimensions | [⬜](LEDGER.md#pp-027) | [PDF](preprints/euclidean-torus/euclidean-torus.pdf) |
 | [Fourth Waring number of M₂(ℤ)](results/matrix-fourth-powers/) | Exactly five fourth powers | [✅](LEDGER.md#cp-002) | [PDF](results/matrix-fourth-powers/matrix-fourth-powers.pdf) |
 | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | Two main terms of orders X^(1/3) and X^(1/4) with error O(X^(1/5)) | [✅](LEDGER.md#cp-011) | [PDF](results/erdos-1980-consecutive-pairs/erdos-1980-consecutive-pairs.pdf) |
