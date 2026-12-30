@@ -16,7 +16,7 @@ Use `preprints/<slug>/` for a proposed written proof and `results/<slug>/` for a
 
 A Lean package supplies its toolchain, Lake configuration, pinned manifest, proof modules, replay script, source hashes and axiom reports. Compare the precise declaration with the manuscript, then check the replay in a clean environment. The [matrix paper](../results/matrix-fourth-powers/) and the [graph paper](../results/graph-complements/) illustrate the two layouts. A finite test or formalized sublemma alone does not establish the main claim.
 
-Edit [LEDGER.csv](../LEDGER.csv), [CONTENTS.md](../CONTENTS.md) and [HISTORY.md](../HISTORY.md). Record the last successful full replay separately from the public deposit. Use an unpublished designation until there is a public copy. Check public visibility before adding a GitHub project to [the source list](../scripts/public_sources.txt).
+Edit [LEDGER.csv](../LEDGER.csv), [CONTENTS.md](../CONTENTS.md) and [HISTORY.md](../HISTORY.md). Use short problem titles in the ledger. Separate multiple titles with ` • `. Put the mathematical statements in the catalogue and paper guide. Record only the last successful full Lean replay in the date column. Check public visibility before adding a GitHub project to [the source list](../scripts/public_sources.txt).
 
 ## Verify the edition
 

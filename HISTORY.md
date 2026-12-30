@@ -10,11 +10,11 @@ The [consecutive-products paper](CONTENTS.md#cp-011) credits [Jingzhi Chen](http
 
 ## 30 December 2026 · Five new papers
 
-The real and complex Grothendieck papers cover [real vectors](CONTENTS.md#pp-008) and [complex vectors](CONTENTS.md#pp-009) of any fixed dimension. Two further papers concern [sums and products on matchings](CONTENTS.md#pp-015) and [equilateral sets on Euclidean tori](CONTENTS.md#pp-027). The [two-term estimate for equal prime support](CONTENTS.md#cp-011) includes a complete Lean proof. The [public edition](https://github.com/ishan-1729/clopen-problems/tree/c1abd67abefcffa0cad123ade5acde8d6f07d0bc) contains 18 papers. The [ledger](LEDGER.md) records the five new deposits.
+The real and complex Grothendieck papers cover [real vectors](CONTENTS.md#pp-008) and [complex vectors](CONTENTS.md#pp-009) of any fixed dimension. Two further papers concern [sums and products on matchings](CONTENTS.md#pp-015) and [equilateral sets on Euclidean tori](CONTENTS.md#pp-027). The [two-term estimate for equal prime support](CONTENTS.md#cp-011) includes a complete Lean proof. The [public edition](https://github.com/ishan-1729/clopen-problems/tree/c1abd67abefcffa0cad123ade5acde8d6f07d0bc) contains 18 papers.
 
 ## 29 December 2026 · Public release
 
-The [first public collection](https://github.com/ishan-1729/clopen-problems/tree/d82fba71ae4301a31041831021a7676f18fbecf2) contains 13 papers. The deposit date records public availability of this edition on GitHub. The [ledger](LEDGER.md) records verification and priority separately.
+The [first public collection](https://github.com/ishan-1729/clopen-problems/tree/d82fba71ae4301a31041831021a7676f18fbecf2) contains 13 papers.
 
 ## 29 December 2026 · Expanded collection
 
@@ -24,4 +24,4 @@ Added seven papers with Lean proofs, [CP-003 through CP-009](LEDGER.md#cp-003), 
 
 ## 29 December 2026 · Initial collection
 
-The initial revision contained the bounded-height construction and [CP-002, the fourth Waring number of integral two-by-two matrices](results/matrix-fourth-powers/). Both Lean replays matched the recorded axiom reports. The dates here track changes to the collection. The ledger records public deposits separately.
+The initial revision contained the bounded-height construction and [CP-002, the fourth Waring number of integral two-by-two matrices](results/matrix-fourth-powers/). Both Lean replays matched the recorded axiom reports. The dates here track changes to the collection.

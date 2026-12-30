@@ -10,7 +10,7 @@ from audit_links import paths
 
 ROOT = Path(__file__).resolve().parents[1]
 START, END = "<!-- results:start -->", "<!-- results:end -->"
-FIELDS = "ID,Problem,Field,Outcome,Lean,Last replay,Public deposit,Priority,Declaration,Directory".split(",")
+FIELDS = "ID,Problem,Field,Outcome,Lean,Last replay,Declaration,Directory".split(",")
 REPORT = re.compile(r"^'([^']+)' depends on axioms: \[propext, Classical.choice, Quot.sound\]$")
 
 
@@ -104,9 +104,9 @@ def build(rows):
         "[Verification](docs/verification.md) · [History](HISTORY.md)", "",
         "A replay date records a complete local Lean run. A saved report records the expected "
         "axioms without a documented date for a full replay. Formal checks concern the linked "
-        "declarations. Priority and publication are separate fields.", "",
-        "| ID | Problem | Lean | Public deposit | Priority |",
-        "|---|---|---|---|---|",
+        "declarations.", "",
+        "| ID | Problem | Lean |",
+        "|---|---|---|",
     ]
     details = []
     for row in rows:
@@ -118,13 +118,8 @@ def build(rows):
         for file in (pdf, tex, folder / "README.md"):
             if not file.is_file():
                 raise ValueError(f"Missing {file}")
-        # A single paper can address several questions in the same Problem cell.
-        claims = [part.partition(" — ") for part in label.split(" • ")]
-        guide = "<br><br>".join(
-            f"[{name}]({folder}/)" + (f"<br>{statement}" if statement else "")
-            for name, _, statement in claims
-        )
-        heading = row["Field"] if len(claims) > 1 else f"**{claims[0][0]}** · {row['Field']}"
+        # Give each problem title its own line when a paper covers several questions.
+        guide = "<br>".join(f"[{name}]({folder}/)" for name in label.split(" • "))
         links = (f"[PDF]({pdf}) · [LaTeX]({tex}) · [Guide]({folder}/) · "
                  f"[Catalogue](CONTENTS.md#{anchor})")
         status = "Written proof"
@@ -135,14 +130,9 @@ def build(rows):
         symbol = symbols[row["Lean"]]
         cell = f"[{symbol}](LEDGER.md#{anchor})"
         index.append(f"| {guide} | {row['Outcome']} | {cell} | [PDF]({pdf}) |")
-        ledger.append(f"| [{key}](#{anchor}) | {guide} | {symbol} {status} | "
-                      f"{row['Public deposit']} | {row['Priority']} |")
-        details.extend([f"## {key}", "", heading, "",
-                        row["Outcome"] + ".", ""])
-        for name, _, statement in claims:
-            if statement:
-                details.extend([f"**{name}**", "", statement, ""])
-        details.extend([links, ""])
+        ledger.append(f"| [{key}](#{anchor}) | {guide} | {symbol} {status} |")
+        details.extend([f"## {key}", "", f"**{label}** · {row['Field']}", "",
+                        row["Outcome"] + ".", "", links, ""])
         if formal:
             details.extend([f"[`{row['Declaration']}`]({target}) · [Replay script]({replay}) · "
                             f"[Axiom report]({report})", ""])

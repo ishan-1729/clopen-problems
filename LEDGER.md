@@ -2,47 +2,35 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md) · [Search the CSV](LEDGER.csv) · [Verification](docs/verification.md) · [History](HISTORY.md)
 
-A replay date records a complete local Lean run. A saved report records the expected axioms without a documented date for a full replay. Formal checks concern the linked declarations. Priority and publication are separate fields.
+A replay date records a complete local Lean run. A saved report records the expected axioms without a documented date for a full replay. Formal checks concern the linked declarations.
 
-| ID | Problem | Lean | Public deposit | Priority |
-|---|---|---|---|---|
-| [PP-001](#pp-001) | [Esnault–Kerz, Conjecture 3.3 on strong arithmetic density](preprints/density-and-monodromy/)<br>Let X be a smooth geometrically connected variety over a finite field of characteristic p. Fix a continuous semisimple representation of its geometric étale fundamental group over a finite field of characteristic ℓ ≠ p. Among continuous semisimple $\overline{\mathbf Q}_\ell$-representations of this group with that semisimplified reduction, the arithmetic points (Frobenius-periodic classes) are Zariski dense in every closed subset invariant under a positive power of Frobenius that preserves the residual class.<br><br>[Kashiwara’s geometric conjectures in positive characteristic](preprints/density-and-monodromy/)<br>Consider separated schemes of finite type over a separably closed field of characteristic p > 0, with $\overline{\mathbf Q}_\ell$ coefficients for ℓ ≠ p. The proper direct image of any semisimple perverse sheaf splits as a direct sum of shifted semisimple perverse sheaves. For a projective morphism, relative hard Lefschetz holds for each relatively ample line bundle. Cup product with the a-th power of its first Chern class identifies perverse cohomology in degree −a with that in degree a twisted by (a), for every integer a ≥ 0. For a map to a smooth curve and a geometric closed point, the graded pieces of the centered monodromy filtration are semisimple after forgetting inertia. This holds for shifted nearby cycles of a semisimple perverse sheaf on the punctured family and shifted vanishing cycles of one on the total space.<br><br>[de Jong’s finite geometric image conjecture (2.3)](preprints/density-and-monodromy/)<br>For a normal integral separated scheme of finite type over a finite field of characteristic p, every continuous finite-dimensional representation of its arithmetic étale fundamental group over $k((t))$ has finite geometric image when k is a finite field of characteristic ℓ ≠ p. | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
-| [PP-005](#pp-005) | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
-| [PP-002](#pp-002) | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
-| [PP-004](#pp-004) | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
-| [PP-003](#pp-003) | [Loeser’s Mellin-transform freeness conjecture](preprints/loeser-mellin/) | ⬜ Written proof | GitHub 2026-12-29 | Unclaimed |
-| [CP-002](#cp-002) | [Fourth Waring number of M₂(ℤ)](results/matrix-fourth-powers/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
-| [CP-004](#cp-004) | [Hogben–Lin–Young on Hadwiger products](results/hadwiger-product/) | 🟡 Saved axiom report | GitHub 2026-12-29 | Unclaimed |
-| [CP-003](#cp-003) | [McCarty’s complement and edge questions](results/graph-complements/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
-| [CP-008](#cp-008) | [Li–Shao on matching polytopes](results/matching-polytopes/) | 🟡 Saved axiom report | GitHub 2026-12-29 | Unclaimed |
-| [CP-005](#cp-005) | [Mahler measures at all conductors](results/mahler-asymptotics/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
-| [CP-009](#cp-009) | [Andrews–El Bachraoui on two-color partitions](results/two-color-partitions/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
-| [CP-006](#cp-006) | [Gadre–Katre on two-by-two matrix cubes](results/matrix-three-cubes/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
-| [CP-007](#cp-007) | [Scalar periods at conductor 30](results/conductor-thirty/) | 🟡 Saved axiom report | GitHub 2026-12-29 | Unclaimed |
-| [PP-008](#pp-008) | [Real Grothendieck constants](preprints/grothendieck-orders/) | ⬜ Written proof | GitHub 2026-12-30 | Unclaimed |
-| [PP-009](#pp-009) | [Complex Grothendieck constants](preprints/complex-grothendieck/) | ⬜ Written proof | GitHub 2026-12-30 | Unclaimed |
-| [PP-015](#pp-015) | [Sums and products on a matching](preprints/matching-sums-products/) | ⬜ Written proof | GitHub 2026-12-30 | Unclaimed |
-| [PP-027](#pp-027) | [Alon’s flat-torus question](preprints/euclidean-torus/) | ⬜ Written proof | GitHub 2026-12-30 | Unclaimed |
-| [CP-011](#cp-011) | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | ✅ Replayed 2026-12-30 | GitHub 2026-12-30 | Unclaimed |
-| [PP-010](#pp-010) | [Silverman’s elliptic Lehmer question](preprints/relative-lehmer/) | ⬜ Written proof | GitHub 2026-12-30 | Unclaimed |
+| ID | Problem | Lean |
+|---|---|---|
+| [PP-001](#pp-001) | [Esnault–Kerz, Conjecture 3.3 on strong arithmetic density](preprints/density-and-monodromy/)<br>[Kashiwara’s geometric conjectures in positive characteristic](preprints/density-and-monodromy/)<br>[de Jong’s finite geometric image conjecture (2.3)](preprints/density-and-monodromy/) | ⬜ Written proof |
+| [PP-005](#pp-005) | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | ⬜ Written proof |
+| [PP-002](#pp-002) | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | ⬜ Written proof |
+| [PP-004](#pp-004) | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | ⬜ Written proof |
+| [PP-003](#pp-003) | [Loeser’s Mellin-transform freeness conjecture](preprints/loeser-mellin/) | ⬜ Written proof |
+| [CP-002](#cp-002) | [Fourth Waring number of M₂(ℤ)](results/matrix-fourth-powers/) | ✅ Replayed 2026-12-29 |
+| [CP-004](#cp-004) | [Hogben–Lin–Young on Hadwiger products](results/hadwiger-product/) | 🟡 Saved axiom report |
+| [CP-003](#cp-003) | [McCarty’s complement and edge questions](results/graph-complements/) | ✅ Replayed 2026-12-29 |
+| [CP-008](#cp-008) | [Li–Shao on matching polytopes](results/matching-polytopes/) | 🟡 Saved axiom report |
+| [CP-005](#cp-005) | [Mahler measures at all conductors](results/mahler-asymptotics/) | ✅ Replayed 2026-12-29 |
+| [CP-009](#cp-009) | [Andrews–El Bachraoui on two-color partitions](results/two-color-partitions/) | ✅ Replayed 2026-12-29 |
+| [CP-006](#cp-006) | [Gadre–Katre on two-by-two matrix cubes](results/matrix-three-cubes/) | ✅ Replayed 2026-12-29 |
+| [CP-007](#cp-007) | [Scalar periods at conductor 30](results/conductor-thirty/) | 🟡 Saved axiom report |
+| [PP-008](#pp-008) | [Real Grothendieck constants](preprints/grothendieck-orders/) | ⬜ Written proof |
+| [PP-009](#pp-009) | [Complex Grothendieck constants](preprints/complex-grothendieck/) | ⬜ Written proof |
+| [PP-015](#pp-015) | [Sums and products on a matching](preprints/matching-sums-products/) | ⬜ Written proof |
+| [PP-027](#pp-027) | [Alon’s flat-torus question](preprints/euclidean-torus/) | ⬜ Written proof |
+| [CP-011](#cp-011) | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | ✅ Replayed 2026-12-30 |
+| [PP-010](#pp-010) | [Silverman’s elliptic Lehmer question](preprints/relative-lehmer/) | ⬜ Written proof |
 
 ## PP-001
 
-Arithmetic geometry
+**Esnault–Kerz, Conjecture 3.3 on strong arithmetic density • Kashiwara’s geometric conjectures in positive characteristic • de Jong’s finite geometric image conjecture (2.3)** · Arithmetic geometry
 
 Proposed proofs in all ranks, including coefficient prime two when the base characteristic is odd.
-
-**Esnault–Kerz, Conjecture 3.3 on strong arithmetic density**
-
-Let X be a smooth geometrically connected variety over a finite field of characteristic p. Fix a continuous semisimple representation of its geometric étale fundamental group over a finite field of characteristic ℓ ≠ p. Among continuous semisimple $\overline{\mathbf Q}_\ell$-representations of this group with that semisimplified reduction, the arithmetic points (Frobenius-periodic classes) are Zariski dense in every closed subset invariant under a positive power of Frobenius that preserves the residual class.
-
-**Kashiwara’s geometric conjectures in positive characteristic**
-
-Consider separated schemes of finite type over a separably closed field of characteristic p > 0, with $\overline{\mathbf Q}_\ell$ coefficients for ℓ ≠ p. The proper direct image of any semisimple perverse sheaf splits as a direct sum of shifted semisimple perverse sheaves. For a projective morphism, relative hard Lefschetz holds for each relatively ample line bundle. Cup product with the a-th power of its first Chern class identifies perverse cohomology in degree −a with that in degree a twisted by (a), for every integer a ≥ 0. For a map to a smooth curve and a geometric closed point, the graded pieces of the centered monodromy filtration are semisimple after forgetting inertia. This holds for shifted nearby cycles of a semisimple perverse sheaf on the punctured family and shifted vanishing cycles of one on the total space.
-
-**de Jong’s finite geometric image conjecture (2.3)**
-
-For a normal integral separated scheme of finite type over a finite field of characteristic p, every continuous finite-dimensional representation of its arithmetic étale fundamental group over $k((t))$ has finite geometric image when k is a finite field of characteristic ℓ ≠ p.
 
 [PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) · [LaTeX](preprints/density-and-monodromy/paper/density-and-monodromy.tex) · [Guide](preprints/density-and-monodromy/) · [Catalogue](CONTENTS.md#pp-001)
 
