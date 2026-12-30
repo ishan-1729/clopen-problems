@@ -19,11 +19,11 @@ A replay date records a complete local Lean run. A saved report records the expe
 | [CP-009](#cp-009) | [Andrews–El Bachraoui on two-color partitions](results/two-color-partitions/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
 | [CP-006](#cp-006) | [Gadre–Katre on two-by-two matrix cubes](results/matrix-three-cubes/) | ✅ Replayed 2026-12-29 | GitHub 2026-12-29 | Unclaimed |
 | [CP-007](#cp-007) | [Scalar periods at conductor 30](results/conductor-thirty/) | 🟡 Saved axiom report | GitHub 2026-12-29 | Unclaimed |
-| [PP-008](#pp-008) | [Real Grothendieck constants](preprints/grothendieck-orders/) | ⬜ Written proof | Unpublished | Unclaimed |
-| [PP-009](#pp-009) | [Complex Grothendieck constants](preprints/complex-grothendieck/) | ⬜ Written proof | Unpublished | Unclaimed |
-| [PP-015](#pp-015) | [Sums and products on a matching](preprints/matching-sums-products/) | ⬜ Written proof | Unpublished | Unclaimed |
-| [PP-027](#pp-027) | [Alon’s flat-torus question](preprints/euclidean-torus/) | ⬜ Written proof | Unpublished | Unclaimed |
-| [CP-011](#cp-011) | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | ✅ Replayed 2026-12-30 | Unpublished | Unclaimed |
+| [PP-008](#pp-008) | [Real Grothendieck constants](preprints/grothendieck-orders/) | ⬜ Written proof | GitHub 2026-12-30 | Unclaimed |
+| [PP-009](#pp-009) | [Complex Grothendieck constants](preprints/complex-grothendieck/) | ⬜ Written proof | GitHub 2026-12-30 | Unclaimed |
+| [PP-015](#pp-015) | [Sums and products on a matching](preprints/matching-sums-products/) | ⬜ Written proof | GitHub 2026-12-30 | Unclaimed |
+| [PP-027](#pp-027) | [Alon’s flat-torus question](preprints/euclidean-torus/) | ⬜ Written proof | GitHub 2026-12-30 | Unclaimed |
+| [CP-011](#cp-011) | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | ✅ Replayed 2026-12-30 | GitHub 2026-12-30 | Unclaimed |
 
 ## PP-001
 

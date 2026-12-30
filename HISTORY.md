@@ -2,9 +2,9 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md) · [Proof ledger](LEDGER.md) · [Verification](docs/verification.md)
 
-## 30 December 2026 · Five manuscript editions
+## 30 December 2026 · Five new papers
 
-The real and complex Grothendieck papers cover [real vectors](CONTENTS.md#pp-008) and [complex vectors](CONTENTS.md#pp-009) of any fixed dimension. Two further papers concern [sums and products on matchings](CONTENTS.md#pp-015) and [equilateral sets on Euclidean tori](CONTENTS.md#pp-027). The [two-term estimate for equal prime support](CONTENTS.md#cp-011) includes a complete Lean proof. The ledger records public deposits separately.
+The real and complex Grothendieck papers cover [real vectors](CONTENTS.md#pp-008) and [complex vectors](CONTENTS.md#pp-009) of any fixed dimension. Two further papers concern [sums and products on matchings](CONTENTS.md#pp-015) and [equilateral sets on Euclidean tori](CONTENTS.md#pp-027). The [two-term estimate for equal prime support](CONTENTS.md#cp-011) includes a complete Lean proof. The [public edition](https://github.com/ishan-1729/clopen-problems/tree/c1abd67abefcffa0cad123ade5acde8d6f07d0bc) contains 18 papers. The [ledger](LEDGER.md) records the five new deposits.
 
 ## 29 December 2026 · Public release
 
