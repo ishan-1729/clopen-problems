@@ -1,0 +1,788 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\paperTitle}{Relative elliptic heights over geometric function fields}
+\newcommand{\shortTitle}{Relative elliptic heights}
+\newcommand{\plainTitle}{Relative elliptic heights over geometric function fields}
+\newcommand{\paperVersion}{2}
+
+\colorlet{green}{ink}\colorlet{lake}{ink}\colorlet{navy}{ink}
+\newcommand{\sectiontitle}[1]{\subsection*{#1}}
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\displayfit}[1]{\par\noindent\makebox[\linewidth][c]{\fitmath{#1}}\par}
+\fancyhead[L]{\small\scshape \shortTitle}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={\plainTitle},pdfauthor={},
+  pdfsubject={Mathematics preprint, version \paperVersion}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Cp}{\mathbb C_p}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\corank}{\operatorname{corank}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathcal P}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bB}{\mathcal B}
+\newcommand{\ha}{\widehat h}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\Av}{\operatorname{Av}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\ee}{\mathrm e}
+\newtheorem{thm}[lemma]{Theorem}
+\newtheorem{cor}[lemma]{Corollary}\newcommand{\sect}{\sectiontitle}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v\paperVersion\par}
+\vspace{2mm}
+{\LARGE\bfseries\raggedright\color{ink} \paperTitle\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.}
+Let $E$ be a nonisotrivial elliptic curve over a one-variable function field with algebraically closed constants. In characteristic zero we prove a uniform inverse-degree lower bound for the canonical height after adjoining \emph{all} torsion. In characteristic $p>0$ we prove the inverse-degree bound over the maximal separable part of the torsion field, including in characteristics two and three. Over the perfect torsion field we give a sharp correction in terms of translations of a finite orbit. The proof combines ramification at supersingular fibres, a differential on the point curve, specialization of divisors and a gonality argument on full modular curves.
+
+\sect{1. The relative bound}
+
+Let $k$ be algebraically closed, $F/k$ the function field of a smooth projective curve, $E/F$ an elliptic curve with $j_E\notin k$. Put
+\[
+ \mathcal T_F=F\big(E(\bar F)_{\tor}\big),\qquad
+ \mathcal B_F=\mathcal T_F\cap F^{\rm sep}.
+\]
+All field degrees include inseparability unless indicated otherwise. Heights are for $(O)$. Thus $\ha_{E/F}(P)$ is half the limit of $4^{-n}$ times the pole degree of $x([2^n]P)$, dividing pole degrees on a finite cover by the degree of the cover. Put
+\[
+             h(P)=\ha_{E/F}(P)/\deg_F j_E.
+\]
+This normalization is invariant under finite extension and isomorphism over the algebraic closure, since a fixed change of coordinates alters pole degrees by a bounded amount.
+
+\begin{theorem}
+For every $P\in E(\bar F)$ of infinite order,
+\[
+  [\mathcal B_F(P):\mathcal B_F]\,\ha_{E/F}(P)
+  \ \ge\ \begin{cases}
+   1/655360 &\operatorname{char}k=0,\\
+   1/(8192p)&\operatorname{char}k=p>0 .
+  \end{cases}
+\]
+If $P$ is separably defined over $F$, the bound holds over $\mathcal T_F$ as well.
+\end{theorem}
+
+In characteristic zero $\mathcal B_F=\mathcal T_F$. In positive characteristic passage to $\mathcal T_F$ can discard an arbitrarily large inseparable factor. Corollary~\ref{fullpositive} gives a more precise bound in that case. The exponent one is best possible by division of any fixed nontorsion point by integers prime to the characteristic. Division by $m$ lowers height by $m^2$ and costs degree at most $m^2$.
+
+The ordinary-degree consequence gives the exponent of Silverman's Conjecture~1 \cite{Sil}, with the factor two in the normalization of the $x$-height understood. Silverman treats ordinary degree over algebraically closed constants. In \cite[Proposition 3.2]{Pac}, the selection of points by the local lemma depends on the place. The passage to (3.3) would require one selection working simultaneously at all places. For \emph{finite} constant fields of positive characteristic, \cite[Theorem 1(1)]{Yap} obtains a relative inverse-degree bound. In positive characteristic the ordinary-degree estimate, and even its version over prime-to-$p$ torsion, follow by spreading out as explained below. The additional questions here concern the separable part of the $p$-primary tower and all torsion in characteristic zero.
+
+\textbf{Scope of the earlier bound.}
+Write $F^{(p')}=\bigcup_{(m,p)=1}F(E[m])$ and $D=[F^{(p')}(P):F^{(p')}]$. Fix $m$ prime to $p$ for which $F(E[m],P)$ has degree $D$ over $F(E[m])$. Such a level exists since the finitely many relations giving a multiplication table on a basis descend to a finite level. For this comparison only, assume the uniform bound of \cite[Theorem 1(1)]{Yap}, whose constant depends only on $p$.
+
+Spread the base curve, the two finite covers just chosen, the torsion sections and $P$ over a finitely generated algebra over $\mathbb F_p$. Include a further finite cover giving semistable reduction and the associated elliptic surface with its zero and point sections. After enlarging the algebra and shrinking its spectrum, the curves are smooth and geometrically integral, the maps are finite flat of the same degrees, and the degree of the nonconstant $j$-map is unchanged. One can preserve the marked multiplicative fibres, their component intersections and the components met by the sections: spread the finitely many components, nodes and section incidences, and use openness of smoothness on the remaining fibres. The degree of the intersection of the two sections is constant after shrinking by flatness. Thus the intersection formula of Section~2 preserves the normalized height, including the degree of the cover used to compute it. Its positivity preserves nontorsion.
+
+At a closed point of this parameter space the constants are finite. The specialized intermediate function field is still generated over the base by the coordinates of the marked $m$-torsion: express field generators as rational functions of these coordinates before spreading and retain the finitely many identities and nonzero denominators. The specialized point therefore has degree at most $D$ after adjoining all prime-to-$p$ torsion. The earlier uniform inequality gives the claimed consequence. This comparison is independent of the proof below.
+
+\textbf{Extension of constants.}
+The statement also holds over the function field of a smooth projective geometrically integral curve over arbitrary constants, with geometric heights. Indeed, after passing to an algebraic closure of the constants the geometric height is unchanged. The original $\mathcal B_F$ embeds in the new separable torsion field, since separability persists on base change. Thus the degree can only drop. The same argument works for the full torsion estimate on separably defined points.
+
+\textbf{Outline.}
+We use a universal elliptic curve to keep the constants independent of the original field. In positive characteristic we remove translations in the Galois orbit, then compare the different of the point curve with the degree of its Hodge bundle. This controls the diagonal in a sum of local heights. When inseparability is small we instead use the ramification of the torsion tower or a lift of Frobenius on the constant field.
+
+In characteristic zero we first omit torsion of one auxiliary prime order and its powers. On a modular curve of level prime to that prime, the height of a horizontal divisor is a sum of averages of explicit local functions. If the height is small, its reduction is supported on torsion. We lift this reduced divisor using torsion and compare the two divisors by evaluating at new torsion sections of increasing prime order. This forces the fibres of a moving rational function to consist entirely of torsion points. Their form is rigid, and a Fourier coefficient detects the resulting discrepancy at the cusps. Finally, on adding the missing torsion, we match level automorphisms with translations along lines in the torsion group. Gonality turns equality of centered cusp functions into equality of divisors. A cocycle computation then removes the last congruence layer. The argument ends with the transfer to the original point over the given function field in Section~9.
+
+\textbf{Full level.}
+For $M\ge3$ invertible in $k$, use the full modular curve $B=X(M)$ with a fixed primitive Weil pairing. Denote by $\mathcal E$ its universal elliptic curve on the smooth elliptic locus, and by $E_B$ the generic fibre. We use the proper smooth geometrically connected model away from $M$, the universal generalized elliptic curve, and the disjoint cuspidal sections with formal parameter $q^{1/M}$ \cite[Theorems 2.2--2.3]{CC}. The map to the $j$-line is finite flat \cite[between Theorems 2.2 and 2.3]{CC}. Its degree is $b=|\SL_2(\Z/M)|/2$ by the characteristic-zero count of symplectic bases modulo the generic automorphisms $\{\pm1\}$. The count of distinct geometric markings is the same in characteristic prime to $M$. With compatible primitive roots, passage to higher full level amounts on the elliptic locus to adjoining the extra torsion. In particular, at a new prime $r\nmid M$ invertible in $k$ the Galois group at level $Mr^a$ over $M$ is $\SL_2(\Z/r^a)$, by geometric connectedness and the basis action. At a cusp the parameter $q$ of the Tate curve has order $M$. More generally write $c_v=\ord_v q$ at each cusp and $c_v=0$ elsewhere. Thus $\sum c_v=b$.
+
+Given a basis of $E[M]$ over $F'=F(E[M])$, choose the corresponding pairing. Then $k(B)$ embeds in $F'$ with $E_B$ becoming $E$. Since the torsion action has determinant one,
+\begin{equation}\label{transfer}
+            [F':k(B)]\le 2\deg_F j_E .
+\end{equation}
+The factor two compares the order of the basis group with the degree of the $j$-map. That map is generically separable by the same count of distinct generic markings. We will also use these identifications with compatible markings at higher levels.
+
+\sect{2. Geometric fields in positive characteristic}
+
+We first prove an auxiliary estimate. Let $K=k(t)$ in characteristic $p>0$. We call the field obtained by adjoining torsion of all orders prime to $p$ the tame torsion field. For odd $p$ use the Legendre curve over the \emph{unsquared} parameter, and for $p=2$ a model with a point of order three:
+\[
+ E_0:\quad y^2=x(x-1)(x-t)\quad (p>2),\qquad
+ y^2+txy+y=x^3\quad (p=2).
+\]
+Write $b_0=\deg_t j(E_0)$, so $b_0=6$ or $12$, respectively. In the odd case the base change $t=z^2$ gives a semistable equation with multiplicative fibres of indices $4,2,2,4$ at $0,1,-1,\infty$. This follows from $\Delta=16z^4(1-z^2)^2$ and $c_4=16(1-z^2+z^4)$, scaling at infinity by $z^2,z^3$. In characteristic two $\Delta=t^3+1,c_4=t^4$; the three finite zeros and infinity have indices $1,1,1,9$, by the same scaling at infinity.
+
+\textbf{Contact inequality.}
+For distinct points $P_i$ defined on a common finite semistable cover of degree $b$ over $K$ and positive real weights $w_i$, put $W=\sum_i w_i$. At a good place $v$ let $i_u(P,Q)$ be zero at a place $u\mid v$ of the cover if the reductions differ, and otherwise the valuation of the formal parameter of $P-Q$, with $v$'s uniformizer of value one. For a finite set $\Sigma$ of such $v$ one has
+\begin{equation}\label{contact}
+ \sum_{v\in\Sigma}\sum_{u\mid v}\frac{e_u}b
+ \sum_{i\ne j}w_iw_j i_u(P_i,P_j)
+ -\frac{b_0}{12}\sum_i w_i^2
+ \ \le\ 2W\sum_i w_i\ha_{E_0/K}(P_i).
+\end{equation}
+Indeed insert $\sum_{i\ne j}w_iw_j\ha(P_i-P_j)$ between the two sides. The upper bound follows from the positive semidefinite quadratic pairing. The semistable surface formula \cite[Theorem 11.5, \S11.8 and Table 4]{SS} gives at a bad fibre $I_c$ the term $cB_2((j_i-j_j)/c)/2$ before division by $b$, in addition to nonnegative intersections with $O$. Here $j_i$ is the component index and
+\[
+ B_2(t)=\{t\}^2-\{t\}+1/6
+       =\sum_{n\ne0}\frac{\exp(2\pi\mathrm i n t)}{2\pi^2 n^2}.
+\]
+Indeed the half self-pairing distributes the Euler characteristic as $c/12$ at that fibre, with correction $-j(c-j)/(2c)$. The total of the $c$ is $b b_0$. Component indices add modulo $c$ by the component group law. Including the diagonal makes the weighted Bernoulli sum nonnegative by the Fourier expansion. Removing it gives the displayed cost. At good places the intersections give exactly the terms retained. This convention agrees with half the canonical $x$-height limit by applying the self-pairing to multiples: local minimal pole orders are twice the intersections with $O$ and the changes to a fixed global coordinate and the component corrections are bounded on a fixed cover. The pairing is positive definite modulo torsion since the curve has nonconstant $j$.
+
+\textbf{A common scalar at many fibres.}
+If $p>2$, write $n=(p-1)/2$ and
+\[
+ A(t)=\sum_{i=0}^n\binom ni^2t^i.
+\]
+This polynomial has $n$ distinct roots away from $0,1$. The values there are $1$ and $\binom{p-1}{n}\ne0$. The identity
+\[
+ t(1-t) A''+(1+(2n-1)t)A'-n^2 A=0
+\]
+follows from the coefficient ratio and excludes multiplicities $2,\ldots,n<p$ elsewhere by comparing the lowest term. Each root gives a supersingular fibre. Indeed the coefficient of $x^{p-1}$ in $(x(x-1)(x-t))^n$ is $(-1)^n A(t)$. For $q=p^h$ the corresponding coefficient at $x^{q-1}$ in the $(q-1)/2$ power is also zero by the base-$p$ digits: the least digit has to come from $x^{p-1}$ as $3n<2p-1$, and one iterates. For every $\FF_q$ containing the root, summing the quadratic character by power sums now gives $\#E_t(\FF_q)\equiv1\bmod p$. Thus there is no nonzero geometric $p$-torsion.
+
+On each such fibre $[p]$ is purely inseparable of degree $p^2$, hence is the second relative Frobenius followed by an isomorphism preserving $O$, by \cite[Tag 0CCZ]{Stacks}. The isomorphism takes the labeled two-torsion with coordinates $0,1,t^{p^2}$ to $0,1,t$. On the quotient by sign it fixes $0,1,\infty$, so $t^{p^2}=t$ and the isomorphism is $\pm1$. Therefore a set $\Sigma$ of at least $(p-1)/4$ such places has the \emph{same} $p^2$-power Frobenius $[m]$, $m=p$ or $-p$. For $p=2$ take $t=0$. The curve $y^2+y=x^3$ has three points over $\FF_2$ and the Frobenius equation gives $m=-2$. In both cases put $s=|\Sigma|$ and $Q=p^2$.
+
+\textbf{The formal coefficient.}
+At any of the supersingular places put $u=t-\lambda$, with $\lambda$ the corresponding parameter. The series for $[p]$ in $T=-x/y$ has only exponents divisible by $p$, by invariance of the differential. Its coefficient at $T^p$ has order one in $u$. In characteristic two this coefficient is $-a_1=-t$ from the quadratic part of the formal group. For odd $p$ we give the computation. Lift the Legendre equation to characteristic zero over a $p$-integral ring and write the invariant differential as $(\sum b_i T^i)dT$ with $b_0=1$. Comparing degree $p$ in the formal logarithm identity for $[p]$ shows the coefficient is $b_{p-1}$ modulo $p$. Indeed terms in degrees $2,\ldots,p-1$ of the logarithm on the left involve only coefficients of $[p]$ below degree $p$ and these are divisible by $p$. The degree-$p$ term there contributes $p^{p-1}b_{p-1}$. One may compute $b_{p-1}\bmod p$ in the parameter $z=x^{-1/2}$ with $z/T$ of constant term one. For a change $T=z+O(z^2)$ all terms $T^i dT$ for $i<p-1$ are exact integrally at $p$, and their degree-$p-1$ coefficient vanishes modulo $p$. In $z$ the differential is
+\[
+ ((1-z^2)(1-tz^2))^{-1/2}\,dz ,
+\]
+so the desired coefficient is $(-1)^n A(t)$ modulo $p$, with the simple zero already proved.
+
+Modulo $u$, the formal order is $p^2$ by supersingularity. Comparing the terms at degrees $p,p^2$ now gives valuation $1/(p^2-p)$ for a nonzero $p$-torsion parameter, since all intermediate coefficients are divisible by $u$ and all such points reduce to $O$. Each further inverse step divides the valuation by $p^2$: an input of valuation at least $1/(p^2-p)$ would have output of valuation at least $p^2/(p^2-p)$, and below the threshold the degree-$p^2$ term alone is minimal. Thus the field degree of a point of exact order $p^e$, $e\ge1$, is at least
+\[
+                       (p^2-p)p^{2(e-1)} .
+\]
+Over the generic field the formal order of $[p^e]$ is $p^e$. The kernel has length $p^{2e}$ and all its geometric local lengths are $p^e$ by translation. Thus there are $(p-1)p^{e-1}$ exact-order geometric points, and the inseparable degree of any is at most $p^e$ by the residue field quotient of the kernel algebra. Their product is the displayed lower bound. This proves both transitivity and the claimed inseparability.
+
+This argument works even over the full field of prime-to-$p$ torsion. All that torsion lies in the completion at each chosen place by good reduction and Hensel's lemma. The argument thus also applies over any prime-to-$p$ modular level by the marking of Section~1.
+
+\textbf{The constant field action.}
+Put $K^*=K(E_0[n]:(n,p)=1)$.
+Fix an automorphism $\tau$ of $\bar K$ extending $x\mapsto x^{p^2}$ on $k$ and fixing $t$, preserving some prolongation of some $v\in\Sigma$. For every prolongation of every such $v$ there is a lift $\delta$ of the same base automorphism preserving that prolongation, by conjugacy of valuations. It acts on all prime-to-$p$ torsion by $[m]$ since reduction is injective there. Thus $\tau$ and $\delta$ agree on $K^*$, even at different chosen places. They preserve heights, and $[m]\delta^{-1}$ preserves reduction at the chosen prolongation.
+
+For the formal depth $u(X)$ at $O$ put $u(O)=+\infty$. At our places the order of $[p]$ on the special fibre is $Q$, so
+\[
+                  u([p]X)\ge\min\{Q u(X),1+u(X)\}.
+\]
+This follows by inspecting the coefficients of degrees below $Q$.
+Two points of equal reduction with individual ramification indices at most $e$ differ by a point of depth at least $1/e$. Indeed subtract a common lift of their reduction in the completed base using smoothness and apply the integral formal law. This avoids using the ramification of a compositum.
+
+We will use this for a finite orbit $S$ over $K^*$ whose members have inseparable degree $I$ over $K$. At a chosen place each lift $\delta$ induces the same set $\delta^{-1}S=\tau^{-1}S$, since $\tau\delta^{-1}$ fixes $K^*$. Above a sufficiently large finite prime-to-$p$ level the orbit is unchanged. The local groups of conjugates at this level have sizes $l$ equal to the ramification indices on the maximal separable subfield of the point field, and full local indices $Il$. This follows from the algebraically closed residue field and the fibre lengths of finite maps of smooth curves. A group of size $l$ has a common reduction. So do its images under $[m]\delta^{-1}$ together with the original group, with individual indices at most $Il$.
+
+\textit{Attribution.}
+The use of a scalar Frobenius, amplification by powers of $p$ and the local polynomial comparison below adapt arguments of \cite[\S\S2, 4--7]{Yap}, available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Changes include the lift acting on algebraically closed constants, the common-sign set of fibres, the translation group of the full orbit and the differential estimate.
+
+\sect{3. Full geometric torsion and the size of a translation group}
+
+In this section $p=\operatorname{char}k>0$. The obstruction over full geometric torsion is measured by a translation group in a finite orbit.
+
+Choose a full tame level $N\ge3$ in Section~1, with generic curve $E_B$ on $B=X(N)$. Put
+\[
+ U=k(B)\big(E_B(\overline{k(B)})_{\tor}\big),\quad
+ S_U(P)=\operatorname{Aut}(\overline{k(B)}/U)P,
+\]
+\[
+ r_U(P)=\#\{Z\in E_B[p^\infty]:S_U(P)+Z=S_U(P)\}.
+\]
+All torsion groups here denote geometric points. The number $r_U(P)$ is a power of $p$ dividing $|S_U(P)|$. Passing to a higher tame level does not change $U$, under the universal identification. A change of the basis transports the entire construction by the corresponding identification of modular function fields.
+
+\begin{thm}\label{fullorbit}
+For every nontorsion point of the universal curve,
+\begin{equation}\label{packet}
+                |S_U(P)|\,r_U(P)\,h(P)\ \ge\ \frac1{4096p}.
+\end{equation}
+In particular the inverse-degree bound over full torsion holds whenever this orbit has no nontrivial $p$-power translation symmetry.
+\end{thm}
+
+Here is the consequence for the original field $F$. Use the chosen level on $E$ over $F(E[N])$ to read $r_U(P)$ on the universal curve. Put
+\[
+ \mathcal T_F=F(E(\bar F)_{\tor}),\quad
+ \mathcal B_F=\mathcal T_F\cap F^{\rm sep},
+\]
+\[
+ D_{\rm full}(P)=[\mathcal T_F(P):\mathcal T_F],\qquad
+ I_F^*(P)=\min_{Z\in E(\bar F)_{\tor}}[F(P-Z):F]_{\rm ins}.
+\]
+Write $i_F=[F:k(j_E)]_{\rm ins}$.
+
+\begin{cor}\label{fullpositive}
+For every nontorsion point,
+\begin{equation}\label{positiveconclusion}
+ D_{\rm full}(P)\,\frac{r_U(P)}{i_F}\,\ha_{E/F}(P)\ge\frac1{8192p},
+ \qquad \frac{r_U(P)}{i_F}\le I_F^*(P).
+\end{equation}
+Consequently $[\mathcal B_F(P):\mathcal B_F]\ha_{E/F}(P)\ge 1/(8192p)$, and for separably defined points the same holds with $\mathcal T_F$ in place of $\mathcal B_F$.
+\end{cor}
+
+The field $\mathcal B_F$ is the maximal separable subfield of the torsion field over $F$. It can be larger than the field generated by the torsion points themselves defined over $F^{\rm sep}$. We use the full separable tower and its exact ramification. Our strategy begins with an orbit modulo $p$-primary translations, an idea also used over number fields in \href{https://hexagonmath.org/pdf/2612.04115v2\#page=7}{Goel, \S4}. In the geometric setting the critical case is when inseparability overwhelms the ramification of the field of definition. Then a differential and the local different together give a strong upper bound on the diagonal contribution to the cusp energy.
+
+\textbf{The separable tower.}
+Use the model $E_0/K$ of Section~2. Write $A=K^*$ for the tame torsion field and $T=E_0[p^\infty]\simeq\Qp/\Zp$, since the generic curve is ordinary. Let $Z_n$ be a generator at level $p^n$. Put
+\[
+ B_n=A(\Frob^n Z_n),\qquad B_0=A,\qquad
+ B_\infty=\bigcup_{n\ge0} B_n ,
+\]
+where $\Frob^n$ denotes relative Frobenius. The image of $E_0[p^n]$ is the kernel of a separable Verschiebung of degree $p^n$. Thus $B_n/A$ is Galois with group a subgroup of $(\Z/p^n)^\times$, and passage to all geometric $p^n$-torsion thereafter is purely inseparable.
+
+Use the semistable rational base $K_1$ of Section~2, namely $k(z)$ with $z^2=t$ for odd $p$, and $K$ at $2$. We have $K_1\subset A$: halving $(0,0)$ in the Legendre family gives $x^2=t$ by duplication. On this base $\deg j=12$, there are four cusps, and precisely $p-1$ supersingular places. For odd $p$ these are the two lifts of each simple zero of $A(t)$ of Section~2. The calculation of the coefficient of degree $p$ in Section~2 shows ordinarity elsewhere. At $2$ the coefficient of degree two is $-a_1=-t$, by the term $-a_1XY$ of the Weierstrass formal group. In both cases these zeros are simple.
+
+At any such supersingular place let $v$ give the uniformizer of $K_1$ value one, and use the formal parameter $z_0=-x/y$. All tame torsion lies in the completion by good reduction. The comparison of terms of orders $p,p^2$ in Section~2 gives
+\[
+ v(z_0(Z_n))=\frac1{(p^2-p)p^{2(n-1)}},\qquad
+ v(\varpi_n)=\frac1{g_n},\qquad
+ \varpi_n=z_0(Z_n)^{p^n},\quad g_n=(p-1)p^{n-1}.
+\]
+Thus the extension at level $n\ge1$ is totally ramified of degree $g_n$, with uniformizer $\varpi_n$. The same calculation, using the geometric count as in Section~2, shows that an exact-order $p^n$ point has inseparable degree $p^n$ over $K$. In particular the character
+\[
+           \chi:\operatorname{Aut}(\bar K/A)\longrightarrow \Zp^\times
+\]
+on $T$ is surjective, as are the local actions at all these places.
+
+For an automorphism $\sigma$ with $j_0=\ord_p(\chi(\sigma)-1)<n$, formal subtraction gives
+\begin{equation}\label{depram}
+ v(\sigma\varpi_n-\varpi_n)=\frac{p^{2j_0}}{g_n}.
+\end{equation}
+Indeed $\sigma Z_n-Z_n$ has order $p^{n-j_0}$. The same lower bound holds for the difference of the images of any integral element of the completion, because the local ring is $k[[\varpi_n]]$. We always use local lifts when evaluating this formula.
+
+Let $A_0$ be a finite tame torsion level containing $K_1$, $a=[A_0:K_1]$, and $B_{n,0}=A_0(\Frob^n Z_n)$ for $n\ge1$, with $B_{0,0}=A_0$, $g_0=1$. For a smooth projective base $C$ write $\ell(C)=2g(C)-2+\#\{\text{cusps}\}$. We use its function field also as its label. Then
+\begin{equation}\label{iggenus}
+       \ell(B_{n,0})=a g_n L_n,\qquad
+       L_0=2,\quad L_n=p^n\quad(n>0).
+\end{equation}
+The tame torsion extension is unramified away from the cusps and tamely ramified there by the Tate description. Hence $\ell(A_0)=2a$. Above ordinary good places the kernel of Verschiebung is étale. Above a cusp the Tate parameter $q$ itself represents a generator in the curve with period $q^{p^n}$, so the separable tower splits locally. At each supersingular point the different exponent of $B_{n,0}/A_0$ for $n>0$ is
+\[
+  \sum_{\sigma\ne1}p^{2\ord_p(\chi(\sigma)-1)}
+  =(p-2)p^{n-1}+\sum_{j=1}^{n-1}(p-1)p^{n-j-1}p^{2j}
+  =p^{n-1}(p^n-2).
+\]
+This is the order of the derivative of the minimal polynomial of the uniformizer by \eqref{depram}. Indeed in a totally ramified complete extension with unchanged residue field the integral ring is generated by a uniformizer, by expansion and completeness. The relative differentials therefore have length the order of that derivative. Riemann--Hurwitz \href{https://stacks.math.columbia.edu/tag/0C1B}{(Stacks, Tag 0C1B)} and the $a(p-1)$ supersingular points prove \eqref{iggenus}.
+
+\textbf{The orbit and its torsion translates.}
+Put $G=\operatorname{Aut}(\bar K/A)$, $G_0=\ker\chi$. This kernel fixes the full torsion field, and fixing that field is equivalent to membership in $G_0$ inside $G$. For a nontorsion point $P$ put
+\[
+ S_0=G_0P,\qquad R=\{Z\in T:S_0+Z=S_0\},\qquad r=|R|,\qquad P_1=[r]P .
+\]
+If any two members of $S_0$ differ by $Z\in T$, then translation by $Z$ preserves $S_0$, by transitivity and the fact that $G_0$ fixes $T$ pointwise. Thus the orbit of $P_1$ has size $d=|S_0|/r$, and no two distinct members differ by an element of $T$. The latter follows since $[r]^{-1}T=T$ and $[r]R=0$.
+
+Let
+\[
+  H=\{g\in G:gP_1-P_1\in T\},\qquad J=\chi(H).
+\]
+These are open subgroups. The cocycle $gP_1-P_1$ on $H$ is zero on $H\cap G_0$ by the preceding noncollision property. It descends to a continuous cocycle $f:J\to T$. For odd $p$ take $e=1$, and at $2$ take $e=2$. There is a $Z\in T$ with
+\[
+             e\big(f(u)-(u-1)Z\big)=0\qquad(u\in J).
+\]
+If $J$ lies in $1+p\Zp$ for odd $p$, or in $1+4\Z_2$ at $2$, it is procyclic. Choose a topological generator $u_0$, solve $(u_0-1)Z=f(u_0)$ by divisibility, and use continuity. Otherwise take $u_0$ outside the indicated subgroup and solve the same equation. By commutativity the residual cocycle is killed by $u_0-1$, which is a unit for odd $p$ and twice a unit at $2$.
+
+Put
+\[
+ P_2=[e](P_1-Z),\qquad S=G_0P_2,\qquad I=[K(P_2):K]_{\rm ins}.
+\]
+For every $b\ge0$ the set $[p^b]S$ has size $d$ and stabilizer $\chi^{-1}J$ in $G$. Indeed $H$ fixes $P_2$ and normalizes $G_0$. Conversely any element giving an intersection between the new orbit and its translate has, up to multiplication by elements of $G_0$, taken $P_1$ to a translate by $T$. Define $\Gamma_0=\Zp^\times$, $\Gamma_n=1+p^n\Zp$ for $n\ge1$, and take $n$ least such that $\Gamma_n\subset J$. Thus $S$ is an orbit already over $B_n$. We may use a sufficiently large $A_0$ so that the same orbit occurs over $B_{n,0}$ by finite descent. Passing to its purely inseparable extension
+\[
+                         L=B_{n,0}^{1/I}
+\]
+makes the coordinates of $S$ separable over $L$, since their $I$th powers are separable over $K$. The orbit does not change. Notice that $I$ is measured \emph{after} the adjustment, and it may be arbitrarily large.
+
+\textbf{A differential and the cusp energy.}
+Use heights $h_1=\ha_{E_0/K_1}=12h$. Put $H_1=d h_1(P_2)$. Define $\mathcal E(S)$ as the sum of the local Bernoulli terms of Section~2 over all ordered pairs in $S$, \emph{including} the diagonal, normalized over $K_1$. More explicitly, on a common splitting cover $W$ of $K_1$ it is
+\[
+ \frac1{[W:K_1]}\sum_{w\ {\rm cusp}}\frac{c_w}{2}
+            \sum_{U,V\in S} B_2(s_w(U)-s_w(V)).
+\]
+Here $c_w$ is the actual order of the Tate parameter and $s_w$ is the Tate slope, i.e. the valuation of a representative divided by $c_w$ modulo one. By the Fourier expansion this expression is nonnegative, and the analogous cross term $\mathcal E(S,S')$ is bilinear in the two multisets. For $I>1$ we claim
+\begin{equation}\label{energysharp}
+             \mathcal E(S)\le 2dH_1 + d L_n/I .
+\end{equation}
+
+To prove this, take the smooth projective curves $C,D$ with fields $L,L(P_2)$ respectively, and write $\phi:D\to C$. This is a separable map of degree $d$. Put $A_1=[L:K_1]=a g_n I$. By \eqref{iggenus}, $\ell(C)=a g_n L_n$, since passage to $I$th roots only twists the curve over the perfect constant field. The Hodge line $\lambda$ of our semistable family on $C$ has degree $A_1$.
+
+There is a nonzero map of line bundles
+\[
+              \phi^*\lambda\longrightarrow
+                      \Omega^1_{D/k}(\text{reduced cusps}).
+\]
+Indeed the original family is defined over $K_1\subset L^p$. Evaluate its invariant differential on the point $P_2$ by differentiating the coordinates over $k$. This is well defined since the base coefficients have zero differential. It is nonzero since the coordinates cannot both be $p$th powers in $L(P_2)$. Otherwise their $(I/p)$th powers would be in $L(P_2)^I$, a separable extension of $B_{n,0}$, contrary to the exact inseparable degree $I$ over $K$. Indeed a one-variable function field $J$ with perfect constants has $[J:J^p]=p$. If both $(I/p)$th powers were separable, adjoining their roots of order $I/p$ over a common finite separable field would cost inseparable degree at most $I/p$. We used here that the kernel of $d$ on a one-variable function field over $k$ is its field of $p$th powers. On the smooth elliptic locus the map is regular by properness and smoothness, using pullbacks of integral frames from the original family. At a cusp we use the Tate frame. The period and the coefficients of the uniformization coming from the original completion are $p$th powers. Differentiation therefore gives $du/u$ for a Tate representative $u$ of $P_2$, with at most a logarithmic pole. This follows also by differentiating the convergent Tate series \cite[(2), (13)--(15)]{Tate}; the identity $u\,dx/du=2y+x$ follows termwise. Thus
+\[
+                 \ell(D)\ge d A_1 .
+\]
+
+We give details of how the resulting different enters the local heights, including wild branch points. For $z\in D$ put $m_z=e_z(\phi)$ and let $d_z$ be the different exponent. Group the $d$ conjugates locally by points $z$ above each point of $C$. For the $m_z$ local embeddings write $w_1,\dots,w_{m_z}$ for the images of a uniformizer at $z$ and give the uniformizer of $C$ value one. Then
+\[
+                 \sum_{\alpha\ne\beta}v(w_\alpha-w_\beta)=d_z.
+\]
+Indeed for each fixed $\alpha$ the sum is $d_z/m_z$ by the derivative of the minimal polynomial, as above. At a good place the intersection depth of the two sections is at least $v(w_\alpha-w_\beta)$: their formal coordinates about a common smooth residue lift are values of the same integral series. At a cusp take one local Tate representative $u(w)=w^\nu b(w)$ with $b$ a unit. All its conjugates have the same slope. Their quotient has
+\[
+ v(1-u(w_\alpha)/u(w_\beta))\ \ge\ v(w_\alpha-w_\beta)-1/m_z .
+\]
+This follows by dividing the two uniformizers first and then taking the integral power $\nu$. Thus the non-Bernoulli terms of the ordered off-diagonal height sum are at least
+\[
+ \frac1{A_1}
+  \left(\sum_z d_z-\sum_{z\ {\rm cusp}}(m_z-1)\right)
+       =\frac{\ell(D)-d\ell(C)}{A_1}\ge d-dL_n/I
+\]
+by Riemann--Hurwitz. Terms from different local groups are nonnegative here. Removing the diagonal from the Bernoulli sum costs exactly $d$. Since $\sum_{U,V\in S}h_1(U-V)\le 2dH_1$, this proves \eqref{energysharp}.
+
+For every $0\ne Z'\in E_0[p]$ the sets $S,S+Z'$ are disjoint. The sum of their cross heights is at most $2dH_1$ by invariance under torsion translation. At each of the $p-1$ supersingular places the $d$ pairs $U,U+Z'$ have depth $1/(p^2-p)$. Thus
+\[
+                  2dH_1\ge d/p+\mathcal E(S,S+Z').
+\]
+The sum of the cross terms over \emph{all} $Z'\in E_0[p]$, including zero, is nonnegative: at every cusp it retains only the Fourier frequencies trivial on the image of that group, with a positive multiplier. Summing the preceding inequalities and using \eqref{energysharp} once gives
+\begin{equation}\label{derivativeineq}
+                    2p H_1\ge (p-1)/p-L_n/I\qquad(I>1).
+\end{equation}
+It matters here that one pays the self term only once.
+
+\textbf{The remaining ramification range.}
+We prove
+\begin{equation}\label{orbitconstant}
+                     d h(P_2)\ge e^2/(4096p).
+\end{equation}
+If $I>1$ and $L_n/I<(p-1)/p$, this follows already from \eqref{derivativeineq}. For $n>0$ the positive difference is at least $1/3$ for odd $p$ and $1/4$ at $2$. For $n=0$ the same bounds follow by taking the powers $I=p^j$ in $L_0/I=2/I$.
+
+Suppose next that $n>0$ and the preceding case does not apply. Then $I\le p^n$ for odd $p$ and $I\le 2^{n+1}$ for $p=2$. Take $\sigma\in G$ with $\chi(\sigma)\in\Gamma_{n-1}\setminus J$. For every $b\ge0$, the two orbits $[p^b]S$ and $[p^b]\sigma S$ are disjoint by construction. At any prolongation of any supersingular place we may use a local lift with the same action on $B_n$, by total ramification. This does not change the sets because their stabilizers contain $\chi^{-1}\Gamma_n$.
+
+Fix $V\in\sigma S$. At this place choose the local coordinate $x$ of subtraction from a smooth lift of its reduction over the completed base. For the subset $S_v\subset S$ having that same reduction, the monic polynomial
+\[
+                    f(X)=\prod_{U\in S_v}(X-x(U))^{I}
+\]
+has integral coefficients in the completed field at level $n$. Indeed the $I$th powers of these coordinates are separable and the local Galois group over that level preserves the set and each reduction. The chosen lift of $\sigma$ fixes the residue field, so $(\sigma f)(x(V))=0$. By \eqref{depram} with $j_0=n-1$,
+\[
+               \sum_{U\in S} i_v(U,V)\ge\frac{p^n}{(p^2-p)I}.
+\]
+Here $i_v$ uses the valuation of $K_1$ extended to the chosen prolongation. This polynomial comparison is related to \cite[\S7]{Yap}. One multiplication by $p$ raises the sum to at least one. If no individual depth reaches one, each positive depth is multiplied by at least $Q=p^2$ by Section~2, and the points stay distinct. Indeed the initial sum is at least $1/(p^2-p)$ for odd $p$ and at least $1/4$ at $2$. In characteristic two a second multiplication at least doubles every positive depth since the series has only even exponents.
+
+Apply \eqref{contact} on $K_1$ to the union of the two amplified sets with both orientations of the cross terms. With $b=1$, $c=1$ for odd $p$, and $b=2$, $c=2$ at $2$, this gives
+\[
+                     4Q^b H_1\ge (p-1)c-1 .
+\]
+This implies \eqref{orbitconstant} in the stated range.
+
+Finally suppose $n=0$. The remaining values are $I=1$ for $p\ge5$, $I\le3$ at $3$, and $I\le4$ at $2$. The orbit is now defined over a tame level up to inseparability. Use the original base $K$ and the two global sets
+\[
+               [p^b]S,\qquad [p^b m]\tau^{-1}S
+\]
+of Section~2, where $b=0$ for $p\ge5$, $b=1$ for $p=3$ and $b=2$ for $p=2$. Both have size $d$ since there are no collisions under $p$-multiplication. Before applying $[p^b]$, the cross sum at each chosen place is at least $d/I$ by the local groups of Section~2. More precisely a group of size $l$ gives $l^2$ pairs of depth at least $1/(Il)$. Thus the amplified cross sum is at least $c d$, with $c=1$ for odd $p$ and $c=2$ for $p=2$, using the extra doubling in that case. The two sets have different positive heights. Applying \eqref{contact} gives
+\[
+       4Q^b(1+Q)b_0\,d h(P_2)\ge 2s c-b_0/6 .
+\]
+This gives $d h(P_2)\ge (p-3)/(48(1+p^2))$ for $p\ge5$, $1/2160$ for $p=3$ and $1/1920$ for $p=2$. This proves \eqref{orbitconstant} in all cases.
+
+Since $h(P_2)=e^2r^2 h(P)$, the conclusion on the auxiliary curve is
+\[
+             |S_0|\,r\,h(P)\ge 1/(4096p).
+\]
+To pass to $E_B$, identify it with $E_0$ over $K(E_0[N])$ by a full basis as in Section~1. The field $U$ embeds into the full geometric torsion field of $E_0$ under this identification. Thus $S_0\subset S_U(P)$, and any $Z$ giving $P+Z\in S_0$ preserves $S_U(P)$ since its Galois group fixes the torsion pointwise. Both factors can only increase. This proves Theorem~\ref{fullorbit}.
+
+\textbf{Transfer and sharpness.}
+The full torsion field $\mathcal T_F$ is perfect. Indeed quotient by the cyclic subgroup generated by an exact-order $p^n$ point has purely inseparable dual of degree $p^n$. Thus $j_E^{1/p^n}\in\mathcal T_F$ for all $n$. Write $j_E=u^{p^a}$ with $u\notin F^p$. Since $[F:F^p]=p$, adjoining these roots gives the perfect closure of $F$, as in \cite[pp.~12--13]{Yap}. In particular $|S_U(P)|=[U(P):U]$.
+
+Write $F'=F(E[N])$ and use the modular identification above. We have $\mathcal T_F=F'U$, and
+\[
+ [\mathcal T_F:U]\le [F':k(B)]_{\rm sep}
+            \le 2 [F:k(j_E)]_{\rm sep},
+ \qquad [F':k(B)]_{\rm ins}= i_F .
+\]
+Indeed $U$ is perfect, $F'/F$ is separable, and the full level cover is generically separable over the $j$-line by its generic basis count. The factor two is that of Section~1. This proves the first inequality of \eqref{positiveconclusion}.
+
+For the second, every conjugate of $P$ over $U$ has coordinates in $(k(B)^{\rm sep})^{1/I_0}$ with $I_0=[k(B)(P):k(B)]_{\rm ins}$. A point of order $p^b$ has inseparable degree $p^b$ on the universal family, since it already has this degree after transfer to $K(E_0[N])$ and its $p^b$th powers are separable. Taking differences therefore gives $r_U(P)\le I_0$. The extension $F'/k(B)$ gives $I_0\le i_F [F(P):F]_{\rm ins}$. Translation by torsion does not affect $r_U$ or the full torsion degree. Taking the minimum proves the claim. Finally $\mathcal T_F/\mathcal B_F$ is purely inseparable and perfect, while $\mathcal B_F/F$ is separable, so
+\[
+          [\mathcal B_F(P):\mathcal B_F]
+             =D_{\rm full}(P)[F(P):F]_{\rm ins}.
+\]
+This proves Corollary~\ref{fullpositive}.
+
+Neither exponent one on $r_U$ in \eqref{packet} nor exponent one on $I_F^*$ in the corresponding consequence of \eqref{positiveconclusion} can be lowered. For a fixed nontorsion $P_0$ take $[p^a]P_a=P_0$. The height drops by $p^{2a}$, the full torsion degree grows by at most $p^a$, the translation group has size at most that degree on the universal base, and the inseparable degree grows by at most $p^a$ by the Frobenius and separable Verschiebung factorization.
+
+The use of the \emph{universal} orbit in \eqref{positiveconclusion} is essential. Over a fixed finite extension $F_0$ of the universal base making $P_0$ rational, put $F_a=F_0(\Frob^a P_a)$. This is separable of degree at most $p^a$ over $F_0$. The point $P_a$ is purely inseparable over $F_a$, hence rational over its perfect full torsion field. The translation group computed on this latter orbit is trivial, yet $\ha_{E/F_a}(P_a)\le p^{-a}\ha_{E/F_0}(P_0)$. \hfill$\square$
+
+\textbf{Bound at finite level.}
+In particular for $B$ of any full level prime to $p$,
+\begin{equation}\label{poslev}
+ [k(B)(P):k(B)]h(P)\ge\kappa_p,\qquad \kappa_p=\frac1{4096p}.
+\end{equation}
+Indeed $|S_U(P)|$ is at most the separable degree and $r_U(P)$ at most the inseparable degree, so this follows from \eqref{packet} without any transfer loss.
+
+\sect{4. Local functions for horizontal divisors}
+
+We next fix an auxiliary prime $p\ge5$ and take $B=X(M)$ of level $M\ge3$ prime to $p$. We work in characteristic zero and on the special fibre in characteristic $p$. Our aim through Section~8 is the analogue of \eqref{poslev} in characteristic zero, with $\kappa_p/16$ in place of $\kappa_p$.
+
+\textbf{Binary forms.}
+Choose a nonzero rational invariant differential $\omega$ on $E_B$ and the short $x$-coordinate for which $\omega=dx/(2y)$. A nonzero homogeneous binary form $L(X,Z)$ of degree $d$ over $k(B)$ cuts out an effective divisor $\DD_L$ of degree $2d$ via $x:E_B\to\mathbf P^1$, including twice $O$ for each factor $Z$. Put
+\[
+ \HH(L)=\sum_{P\in\DD_L} h(P)
+\]
+counting multiplicities. At a place $v$ choose a local generating differential $\omega_v$ and write $\omega=u_v\omega_v$. Then $x=u_v^{-2}x_v$. At a cusp take the Tate differential, so $x_v=x_{\rm long}+1/12$. For $z\in\mathbb R/\Z$ write $\rho(z)=\min_{n\in\Z}|z-n|$. Use the coefficients $a_i$ of $X^iZ^{d-i}$ in $L(u_v^{-2}X,Z)$ at good places, and in $L(u_v^{-2}(X+Z/12),Z)$ at cusps. Define
+\[
+ \Phi_v(L,z)=\min_i(\ord_v a_i+i c_v\rho(z))+d c_v B_2(z),
+ \qquad \langle f\rangle=\int_0^1 f(z)\,dz.
+\]
+The dependence on $z$ is absent at good places. The minimum is a weighted Gauss valuation. It adds on products, by the first nonvanishing terms in the associated graded ring, and satisfies the minimum inequality on sums or differences of forms of the same degree. Scalar multiplication adds the order of the scalar.
+
+\begin{lemma}\label{prof}
+One has
+\begin{align}
+ \frac1b\sum_v\langle\Phi_v(L)\rangle&=-\HH(L),\label{mean}\\
+ \Phi_v(L,z)-\langle\Phi_v(L)\rangle
+ &=\frac{c_v}2\sum_{P\in\DD_L} B_2(z+s_v(P))\quad(c_v>0),\label{osc}
+\end{align}
+where $s_v(P)=\ord_v u(P)/c_v\bmod1$ is the Tate slope, with $s_v(O)=0$. Use any one prolongation to read the full divisor.
+\end{lemma}
+\begin{proof}
+Over a splitting field factor $L=a Z^{d-d_0}\prod_{i=1}^{d_0}(X-x(P_i)Z)$. Normalize extended valuations without rescaling. At a good place the Gauss value of a linear finite factor is $-2\ord_v u_v-2\lambda_v(P_i)$ with $\lambda_v(P)=\max(0,-\ord_v x_v(P))/2$. At a cusp, take a representative with $0\le\ord_v u<c_v$. The local height is
+\[
+ \lambda_v(P)=c_v B_2(s_v(P))/2+\ord_v(1-u).
+\]
+These are the semistable local terms used in \eqref{contact}: Tate uniformization identifies the component index, up to sign, with the valuation of $u$ modulo the discriminant order and the intersection with the zero section with $\ord_v(1-u)$. Equivalently these are the Néron functions of \cite[Ch.~VI, Theorem 4.2]{SilAdv} with the discriminant normalization. Their sums on a splitting cover divided by its degree give $\ha_{E_B/k(B)}$.
+
+For $0<s=s_v(P)<1$ the long coordinate has order $c_v\rho(s)$ except that it may rise at $s=1/2$, without affecting the minimum. For $s=0$ it has order $-2\ord_v(1-u)$. These follow from the two leading terms $u$ and $q/u$ in the first case and $u/(1-u)^2$ in the second \cite{Tate}. Thus the contribution of the factor, including its Bernoulli correction, is
+\[
+ -2\ord_v u_v-2\lambda_v(P)+\frac{c_v}6+
+ \frac{c_v}2\big(B_2(z+s)+B_2(z-s)\big).
+\]
+This is also obtained by expanding the two quadratics on either side of $\rho(z)=\rho(s)$. A factor $Z$ contributes $c_vB_2(z)$ only. The scalar term sums to zero, and $\sum_v\ord_v u_v=b/12$ since the discriminant is a section of the twelfth power of the Hodge bundle. The calculation on a splitting cover scales back by the degree, since $\Phi$ scales by the ramification index at every place. This proves both identities.
+\end{proof}
+
+\textbf{An evaluation inequality.}
+If $R$ has the same degree as $L$ and all roots of $R$ are torsion, and $T$ is a torsion point of odd prime order distinct from and coprime to every order in $\DD_R$, then in characteristic zero
+\begin{equation}\label{eval}
+ \ord_v\big((L/R)(T)\big)\ge\Phi_v(L,s_v(T))-\Phi_v(R,s_v(T))
+\end{equation}
+where the argument is arbitrary at good places. Here $T\ne O$ and we compute after passing to a level where it is rational. At a good place torsion specializes injectively since the residue field has characteristic zero. Thus $T$ is integral affine and the denominator realizes its Gauss minimum. At a cusp with nonzero slope the long coordinate of $T$ has order at least the test weight, and at slope zero it is a unit. For each denominator factor the minimum is attained: equal leading terms at equal distance from the origin would require equal or inverse Tate parameters for the two points. Indeed torsion parameters are roots of unity times rational powers of $q$. At slope $1/2$ the leading coefficient is $\zeta+\zeta^{-1}$, and at zero it is $\zeta/(1-\zeta)^2$; in both cases equality gives the same pair up to inversion. For the new points used below the order is an odd prime, so their slope is never $1/2$. Polynomial evaluation gives the requisite inequality for the numerator.
+
+\sect{5. Specialization and lifting torsion}
+
+We may work with a complete discrete valuation ring $\mathcal R$ of mixed characteristic $(0,p)$ with uniformizer $\pi$, algebraically closed residue field $k_s$, and enough constants in its fraction field for the fixed data. Indeed take a finitely generated subfield of the original constants over which the level, curve and form are defined. Lift a transcendence basis to Witt vectors of an algebraically closed residue field containing algebraically independent residues, then take a finite extension of the fraction field to realize the algebraic data. We take geometric points on the generic base after extending constants to an algebraic closure. Degrees of divisors, pole degrees and heights are preserved by that extension. All prime-to-$p$ roots of unity lift uniquely. Denote the special modular curve by $B_s$.
+
+Choose a rational Hodge frame regular and generating at the generic point of $B_s$ and use it on both fibres. Scale $L$ to have integral coefficients at that generic point with nonzero reduction $L_0$. For $y\in B_s$ write $v\leadsto y$ for specialization from a geometric point of the generic base. Only finitely many summands below are nonzero. Define the defect
+\[
+ \delta_y(L,z)=\Phi_y(L_0,z)-\sum_{v\leadsto y}\Phi_v(L,z).
+\]
+
+\begin{lemma}\label{defect}
+The defect is everywhere nonnegative and
+\[
+ \frac1b\sum_y\langle\delta_y(L)\rangle=\HH(L)-\HH(L_0).
+\]
+At a cusp $y$ exactly one term in the sum defining the defect can be nonconstant, the one at its lifting cusp.
+\end{lemma}
+\begin{proof}
+The last assertion follows from the disjoint cuspidal sections. The formula follows from \eqref{mean}. For positivity work in the completed local ring $\mathcal R[[w]]$ at $y$, choosing $w=q^{1/M}$ at a cusp. Use a generating differential there, the Tate differential at a cusp. At every noncuspidal point specializing to $y$ this is also a good frame, and the translation by $1/12$ in the cusp calculation is an integral change of coordinates of Gauss norm one there. These statements follow by evaluating the formal frame on $|w|<1$, where units and their inverses converge. At a noncuspidal $y$ no cusp specializes to it.
+
+The coefficients after the change of frame lie in the fraction field of $\mathcal R[[w]]$. Their minimum vertical order is zero since the frame change is invertible at the generic point of the special fibre. Factor out a common scalar so the remaining coefficients are integral with no common prime divisor in this regular local ring. The scalar has vertical order zero. Its order after reduction equals the sum of its orders at the geometric points of the open residue disc by Weierstrass preparation, applied to numerator and denominator. Thus it contributes zero to the defect. For the remaining coefficients the Gauss minimum at every noncusp in the disc is zero: a common zero there would give a common distinguished factor. At a cusp reduction can only raise each $w$-order, and the weight $c_y=c_v=M$ is unchanged. At a good special point the reduced Gauss minimum is nonnegative. This proves the claim.
+\end{proof}
+
+If $\HH(L)<\kappa_p$, \eqref{poslev} and the lemma imply that $\DD_{L_0}$ is supported on torsion. Indeed the divisor of a closed point includes all conjugates with inseparable multiplicity. We will need a torsion divisor upstairs with the same reduction, after allowing common auxiliary factors.
+
+\begin{lemma}\label{lift}
+If $\DD_{L_0}$ is supported on torsion, one can replace $L$ by $L^2$ times a form supported on torsion and find a form $R$ of the same new degree, supported on torsion, such that $L_0=R_0$ for the new forms. The replacement doubles $\HH(L)$ and creates no new nontorsion zeros.
+\end{lemma}
+\begin{proof}
+We give the orbit details including the residue field multiplicities. Over the special generic field $k_s(B_s)$, even after adjoining all prime-to-$p$ torsion, points of exact order $p^e$ form one geometric orbit, with inseparable degree $p^e$ for $e>0$.
+Indeed embed $k_s(B_s)$ in the field of the marked auxiliary curve as in Section~1. The transitivity and inseparable degrees follow from Section~2, since the full prime-to-$p$ torsion is in the completion used there.
+
+Each tame torsion orbit on $B_s$ lifts as an orbit at the same level in characteristic zero. Indeed on a common higher tame level the torsion sections are labeled by the basis, and the orbit is determined by changes of basis fixing level $M$, the same group on both fibres. For a point $Z$ of such an orbit, the divisor with tame part $Z$ and exact $p$-part $p^e$, including the forced multiplicity, is
+\[
+        [p^e]^*([p^e]Z)-p[p^{e-1}]^*([p^{e-1}]Z)
+        \qquad(e\ge1),
+\]
+where on the right a point denotes its degree-one divisor. For $e=0$ just use $Z$. Indeed subtraction removes precisely the smaller orders with their lengths. These expressions after summation over the tame orbit all lift as differences of effective torsion divisors: use the same pullbacks in characteristic zero. Specialization of pullbacks holds by finite flatness of multiplication on the smooth elliptic curve at the generic point of the special base.
+
+Write $\DD_{L_0}$ as the reduction of $A^+-A^-$ so obtained. Adding the negatives under the group inverse to both divisors gives a lift of $2\DD_{L_0}$ by symmetric divisors with even multiplicities at all two-torsion points including $O$. Hence both are pullbacks of effective divisors on the $x$-line and are represented by forms $R$ and $B'$ over the generic field. On the smooth model at the generic point of $B_s$, reduction of primitive binary forms gives precisely these specialized divisors, including any factors at infinity. Thus $L^2 B'$ and $R$ reduce to proportional forms. Lift the proportionality constant from the residue function field by a unit of the local ring there and rescale. Torsion has height zero, proving the height assertion.
+\end{proof}
+
+\sect{6. Evaluation at a new prime}
+
+Assume in characteristic zero that $\DD_L$ has a nontorsion point and $0<\HH(L)<\kappa_p/8$. Use Lemma~\ref{lift} and from now on denote the \emph{new} forms by $L,R$. Set
+\[
+ \epsilon=\HH(L)<\kappa_p/4,\qquad L_0=R_0,\qquad
+ \HH(R)=\HH(R_0)=0.
+\]
+The defect of $R$ vanishes everywhere by continuity and Lemma~\ref{defect}. In each residue disc the sum of $\Phi_v(L)-\Phi_v(R)$ is therefore $-\delta_y(L)$. In particular at its cusp this difference is a constant minus $\delta_y(L,z)$, since the contributions of the other places in that disc are constant.
+
+For a varying prime $r\nmid Mp$ take a nonzero $r$-torsion section $T$ on $X(Mr)$ and put
+\[
+ f=L/R,\qquad H_T=L-f(T)R .
+\]
+We use $x$ implicitly for the pullbacks to the elliptic curve. The even function $f$ is nonconstant because of the nontorsion zero. For large $r$ all evaluations are defined. The difference is nonzero. Write $b'$ for the degree of the new modular base over the $j$-line. On the new level the preceding formulas hold with the same $\epsilon$. Defects at a point above $y$ are multiplied by the local ramification index $e$ of the level change there. Indeed off the cusps the map is étale and at a cusp it is given on the formal parameters by $w=\xi(w')^r$ with $\xi$ a unit root of unity, so every generic point of the disc has total inverse-image multiplicity $e$ in the new disc.
+
+At a good place, \eqref{eval} and the minimum inequality give $\Phi_v(H_T)\ge\Phi_v(L)$. At a cusp on the new base over $y$ we have
+\begin{equation}\label{near}
+ \Phi_v(H_T,z)\ \ge\ \Phi_v(L,z)-e\,\delta_y(L,s_v(T)).
+\end{equation}
+Indeed $\Phi_v(L,z)-\Phi_v(R,z)$ is a constant minus $e\delta_y(L,z)$. Subtract its value at $s_v(T)$ and use nonnegativity of the defect. Inequality \eqref{eval} applies on this level since all orders occurring in $R$ are fixed in advance.
+
+Over each original cusp the slopes of $T$ are distributed as the second coordinate of a uniform nonzero vector in $(\Z/r)^2$, divided by $r$ and read up to sign. To see this, change the new basis by $\SL_2(\Z/r)$, which is transitive on nonzero vectors, and use the Tate basis of roots of unity and $q^{1/r}$. The deck transformations act transitively on the cusps above each old cusp, with equal stabilizer orders. All functions of the slopes used here are even. Hence the averages of the last terms of \eqref{near}, summed and divided by $b'$, converge to
+\[
+        \frac1b\sum_{y\ {\rm cusp}}\langle\delta_y(L)\rangle\le\epsilon
+\]
+by Riemann sums for a fixed finite list of continuous functions. Equations \eqref{mean} and \eqref{near} give
+\begin{equation}\label{HT}
+                     \HH(H_T)\le 2\epsilon+o(1).
+\end{equation}
+
+We specify the primitive reduction of the differences. Take $a$ in the generic base field to be the ratio of coefficients of $L$ and $R$ at any index where $R_0$ has a nonzero coefficient. Divide $L-aR$ by a power of $\pi$ to give a primitive form $G$. Its reduction $G_0$ cannot be proportional to $R_0$ since the chosen coefficient is zero. Put $g=G_0/R_0$, a nonconstant even function on the special generic elliptic curve. Then the same division of $H_T$ gives primitive reduction
+\[
+                        H_{T,0}=G_0-g(T)R_0 .
+\]
+Indeed $R_0(T)\ne0$ for all large $r$ on the special fibre, evaluation at this tame section commutes with reduction, and $G_0,R_0$ are independent. Division by a constant does not change any geometric height or local function in characteristic zero. By \eqref{HT}, Lemma~\ref{defect} and \eqref{poslev}, every point of $\DD_{H_{T,0}}$ is torsion for every sufficiently large $r$. In particular all points of $g^{-1}(g(T))$ are torsion.
+
+Here is a quantitative consequence of \eqref{near}. On the new special base put
+\[
+             J_{y'}(z)=\Phi_{y'}(H_{T,0},z)-\Phi_{y'}(R_0,z).
+\]
+With $y'$ over $y$ the same inequalities and nonnegative defect for $H_T$ give
+\[
+ J_{y'}(z)\ge -e\delta_y(L,z)
+     -{\bf1}_{y\ {\rm cusp}}e\delta_y(L,s_{v'}(T)),
+\]
+where $v'$ denotes the unique cusp lifting $y'$ if applicable. Since both reduced divisors have height zero, $\sum_{y'}\langle J_{y'}\rangle=0$. Thus
+\begin{equation}\label{small}
+ \frac1{b'}\sum_{y'}\int_0^1 |J_{y'}(z)|\,dz
+       \ \le\ 4\epsilon+o(1).
+\end{equation}
+Indeed, the normalized integral of the negative part is at most $\epsilon$ from the first defect term and $\epsilon+o(1)$ from the second, by the same slope average. The positive part has equal total integral. No bound on the number of cusps is required.
+
+\sect{7. Rigidity of the moving fibre}
+
+Work over the algebraic closure of the special generic field. Let
+\[
+ H=\{Z:g(U+Z)=g(U)\text{ identically in } U\}.
+\]
+This is a finite group, since translating a fixed point gives distinct points in one fibre.
+
+\begin{lemma}\label{rigid}
+For all sufficiently large primes $r$ as above the geometric points of $g^{-1}(g(T))$ are exactly the two disjoint cosets $T+H$ and $-T+H$, each point counted $p^i$ times where $p^i$ is the inseparable degree of $g$.
+\end{lemma}
+\begin{proof}
+Choose a point of the fibre and write it as $Q_r+Z$ with $Q_r$ of $r$-power order and $Z$ of order prime to $r$. Over the field of all prime-to-$r$ torsion the group on $E_B[r^a]$ is still $\SL_2(\Z/r^a)$ for $r\ge5$. For the torsion also prime to $p$ this follows by the full-level basis calculation and the Chinese remainder theorem. The geometric $p$-primary torsion is cyclic at each level, so contributes only abelian Galois quotients and purely inseparable extensions. The group $\SL_2(\Z/r^a)$ is perfect: the elementary unipotents generate by elimination over the local ring, and conjugation by $\operatorname{diag}(2,1/2)$ expresses them as commutators since $4-1$ is a unit. The assertion for the infinite compositum follows by finite descent.
+
+The stabilizer of $T$ acts on this fibre of bounded cardinality. If $Q_r$ had order $r^a$, $a>1$, the congruence kernel modulo $r$ would give at least $r$ different images by elementary unipotents congruent to the identity modulo $r^{a-1}$. At level $r$ the stabilizer of $T$ likewise gives an orbit of size $r$ off its span. Thus $Q_r=[k]T$. For this same $Z$, transitivity gives $g(U)=g([k]U+Z)$ at all $r^2-1$ nonzero $r$-torsion points.
+
+Choose integers $a\ne0,b_1$ with $b_1\equiv ak\bmod r$ and $|a|,|b_1|\le2\sqrt r$ by pigeonholing the first $\lceil\sqrt r\rceil+1$ multiples of $k$ in intervals of length $\lceil\sqrt r\rceil$. Then $g([a]U)$ and $g([b_1]U+Z)$ agree on those same $r^2-1$ points. If distinct, their equality locus has degree at most $(a^2+b_1^2)\deg g$ by pullback of the diagonal of $\mathbf P^1\times\mathbf P^1$, impossible for large $r$. Equality of degrees gives $b_1=\pm a$. Hence $k\equiv\pm1\bmod r$ and $Z\in H$ by surjectivity and evenness. Conversely all these points lie in the fibre. The cosets are disjoint for large $r$, and a fixed finite map has only finitely many values where its separable part branches. Excluding those gives the asserted lengths.
+\end{proof}
+
+\sect{8. The cusp discrepancy cannot vanish}
+
+Write $H=H'\oplus H_p$ with $H'$ of order prime to $p$ and $|H_p|=p^e$. We have $p^i\ge p^e$. Indeed take $Z$ of order $p^e$ in $H_p$ if $e>0$. The point $T+Z$ of the moving fibre over the tame level has inseparable degree $p^e$ by the local calculation of Lemma~\ref{lift}. The geometric multiplicity of this point in that fibre must be divisible by its inseparable degree. Moreover $H_p$ maps injectively to slopes at each cusp: in the Tate description the kernel on torsion consists of roots of unity and has no $p$-part.
+
+We may pass to any fixed higher tame level making $H'$ rational, with $r$ prime to this level, without changing the sum in \eqref{small}: local functions scale by the ramification index, and the normalization scales by the degree. At each cusp $y$ of this fixed level put $h_y=|s_y(H)|$. We claim
+\begin{equation}\label{av}
+       \frac1{\deg j}\sum_{y\ {\rm cusp}}c_y\,\frac{p^i |H|}{h_y^2}\ge 1 .
+\end{equation}
+It suffices to prove equality with $H'$ in place of $H$ and the factor $p^i$ removed. This is because $h_y=p^e|s_y(H')|$ and $i\ge e$.
+
+In full-level coordinates the slopes on tame torsion, over the cusps, are obtained by a uniform primitive row up to sign. Indeed the full basis action is transitive on the cusps and the Tate basis gives one such row. Equivalently one may average over all symplectic changes of the full basis. The weights $c_y$ are constant at this level. By elementary divisors write $H'$ in a suitable basis as generated by vectors $(1/a,0),(0,1/(ab_1))$ in $(\Q/\Z)^2$. A general invertible basis change also preserves the uniform primitive-row distribution. For a primitive row $(u,v)$ the image order is $a$ times the order of $v$ modulo $b_1$, since the image of the full $a$-torsion already has order $a$. The required expectation is
+\[
+             \mathbb E\left[\frac{\gcd(v,b_1)^2}{b_1}\right]=1 .
+\]
+In fact for $l^j\Vert b_1$ the probability that $l^k\mid v$ is $l^{1-k}/(l+1)$ for $1\le k\le j$. Thus the expectation of $l^{2\min(\ord_l v,j)}$ is
+\[
+           1+\sum_{k=1}^j(l^{2k}-l^{2k-2})\frac{l^{1-k}}{l+1}=l^j.
+\]
+Independence at distinct primes proves \eqref{av}.
+
+By construction the divisor difference for $J_{y'}$ is
+\[
+               \DD_{H_{T,0}}-\DD_{R_0}
+                       =g^*(g(T))-g^*(\infty).
+\]
+The pole divisor is fixed. By Lemma~\ref{rigid} and \eqref{osc}, the Fourier coefficient at frequency $h_y$ at a cusp $y'$ over the fixed cusp $y$, divided by $c_{y'}$, is
+\begin{equation}\label{coeff}
+    A_y+\frac{p^i|H|}{2\pi^2 h_y^2}
+               \cos(2\pi h_y s_{y'}(T)),
+\end{equation}
+with $A_y$ independent of $T$ and $r$. Indeed the phase is constant on each coset at that frequency, and the pole divisor is rational on the fixed base, so the full multiset of its slopes is unchanged by extending the place. Since the fixed level is independent of $r$, the new slopes still tend to uniform measure in the sense of Section~6. The mean absolute value of $A+B\cos(2\pi h z)$ on the circle for $B\ge0$ and positive integral $h$ is at least $2B/\pi$, by pairing $z$ and $z+1/(2h)$. The $L^1$ norm bounds each Fourier coefficient. Averaging \eqref{coeff} and applying \eqref{av} gives
+\[
+ \liminf_{r\to\infty}
+ \frac1{b'}\sum_{y'}\int_0^1|J_{y'}(z)|\,dz
+                  \ \ge\ \frac1{\pi^3}.
+\]
+This contradicts \eqref{small} since $4\epsilon<\kappa_p<1/\pi^3$.
+
+We have proved that every form with a nontorsion root in characteristic zero satisfies $\HH(L)\ge\kappa_p/8$. For an individual point take the homogeneous minimal equation of its $x$-coordinate. Its divisor has height $2[k(B)(x(P)):k(B)]h(P)$ since each lift has the same height. This gives \eqref{poslev} in characteristic zero with $\kappa_p/16$ in place of $\kappa_p$. This completes the proof at all levels prime to $p$. \hfill$\square$
+
+\sect{9. All torsion in characteristic zero}
+
+We resolve the remaining torsion level in characteristic zero. Throughout this section $k$ is algebraically closed of characteristic zero.
+
+\begin{thm}\label{fullzero}
+For every nonisotrivial elliptic curve over $F$ and every point $P$ of infinite order,
+\[
+ \big[F(E(\bar F)_{\tor},P):F(E(\bar F)_{\tor})\big]\,\ha_{E/F}(P)
+                          \ \ge\ \frac{1}{655360}.
+\]
+\end{thm}
+
+The new input in the proof is the simultaneous action of the last congruence layer and of translations by points of order five. At any cusp, each action has a line invisible to the local function, and the two lines determine one another. Gonality transfers this constraint to a small global divisor. The resulting linear maps on the last congruence layer are all removed by translation.
+
+\textbf{A gonality test.}
+For a nonzero form $L$ of Section~4, define its centered cusp functions to be
+\[
+                 \Psi_v(L,z)=\Phi_v(L,z)-\langle\Phi_v(L)\rangle .
+\]
+By \eqref{osc} these depend additively on the associated divisors.
+
+\begin{lemma}\label{goncompare}
+Over the characteristic-zero full level $X(M)$ with $M\ge3$, let $L,R$ be forms of equal degree. If at every cusp $\Psi_v(L)=\Psi_v(R)$ and
+\[
+                        \HH(L)+\HH(R)<7/800 ,
+\]
+then $\DD_L=\DD_R$.
+\end{lemma}
+
+\begin{proof}
+The gonality of $X(J)$ is at least $(7/800)b_J$ for every $J\ge3$, where $b_J=\deg j=|\SL_2(\Z/J)|/2$. This is \href{https://arxiv.org/pdf/alg-geom/9609012\#page=1}{Abramovich, Theorem 0.1}, with index in $\operatorname{PSL}_2(\Z)$, hence exactly $b_J$. The bound also holds over our field by defining any proposed map over a finitely generated field and embedding it into $\C$.
+
+For a new large prime $q\nmid M$ and any nonzero $q$-torsion point $T$, evaluate on $X(Mq)$. All values are defined and nonzero for sufficiently large $q$, since the divisors are fixed. Define
+\[
+ e_v(L,T)=\ord_v L(x(T),1)-\Phi_v(L,s_v(T))
+                       +(\deg L)c_v B_2(s_v(T))
+\]
+and likewise for $R$. At a good place take $s_v(T)=0$. Then $e_v(L,T)\ge0$: the evaluation argument of Section~4 for the numerator applies without any assumption on the roots of $L$. In particular the local affine coordinate of $T$ is integral at good places and its long Tate coordinate has order at least $c_v\rho(s_v(T))$ at cusps. No equality for a denominator is needed.
+
+By the product formula, \eqref{mean} and the slope distribution of Section~6,
+\[
+               b_{Mq}^{-1}\sum_v e_v(L,T)=\HH(L)+o(1).
+\]
+Indeed the integral of the correction $B_2$ is zero, and the average of the cusp values of $\Phi_v$ converges to the sum of the original means after normalization. The forms and old level are fixed. The identity holds uniformly in $T$, since the extra basis changes are transitive on nonzero vectors.
+
+Put $f=L/R$ on the elliptic curve. For any two such $T,T'$ the contributions of $\Phi_v(L)-\Phi_v(R)$ cancel in the order of $f(T)/f(T')$, since that difference is independent of the slope, also after the level change. Its positive order is bounded by $e_v(L,T)+e_v(R,T')$. Hence the degree of $f(T)/f(T')$ over the constant field, as a function on the modular base, is at most
+\[
+                    b_{Mq}(\HH(L)+\HH(R)+o(1)).
+\]
+Gonality makes this ratio constant. Thus the extra deck group $\SL_2(\FF_q)$ acts on any one $f(T)$ by a character with values in $k^\times$. The character is trivial by perfectness, as proved in Section~7. Transitivity gives the same value for all $q^2-1$ points. As $q$ can be arbitrarily large, $f$ is constant on the elliptic curve, proving the lemma.
+\end{proof}
+
+\textbf{The universal field and isogenies.}
+Fix $p=5$ and a full level $N\ge3$ prime to $p$, with the associated universal curve $E_B$ and the field $U$ of all its torsion defined by the same formula as in Section~3. Write $D=S_U(P)$ for a nontorsion orbit and $d=|D|$. Our goal is
+\begin{equation}\label{universalfull}
+                         d h(P)\ge c_*,
+           \qquad c_*=\frac{1}{65536p}
+                        =\frac1{327680}.
+\end{equation}
+Heights in this formula are normalized by the degree of the map to the $j$-line.
+
+We may assume that no nonzero element of $E_B[p]$ preserves $D$ by translation. To justify this reduction, suppose a cyclic subgroup $C$ of order $p$ preserves $D$, and take the quotient $\phi:E_B\to E'=E_B/C$. It is defined over $U$. Its target has all its torsion rational there, since the inverse images of torsion are torsion. Mark $E'$ by the images of the chosen $N$-basis, using the resulting primitive pairing. We obtain another universal field $U'\subset U$ by this marking.
+
+The two fields are equal. Over $U'$ the new marked curve has all torsion rational, in particular the kernel of the dual isogeny. Quotient by this kernel over $U'$. The quotient again has all torsion rational. The images of the marked basis, multiplied by the inverse of $p$ modulo $N$, mark this quotient so that after base change to $U$ it is the original marked elliptic curve. By the fine moduli identification, the original modular function field and all torsion coordinates therefore lie in $U'$. This also explains the equality independently of any choices of Weierstrass coordinates. Both moduli maps are nonconstant: an isogeny to a constant curve would make the original curve constant over the algebraic closure by the dual quotient.
+
+The heights satisfy $h_{E'}(\phi P)=p\,h_{E_B}(P)$. Indeed on a common finite base the ordinary canonical heights have this relation by pullback of the symmetric divisor $(O)$, of degree $p$ after pullback. Equivalently its pullback is the sum of the $p$ kernel points, linearly equivalent to $p(O)$, and one takes the canonical limit. The two $j$-degrees are equal. On a level containing the kernel and the full $p$-basis, the Tate period order changes by a factor $p$ if $C$ is in the slope kernel and $1/p$ otherwise, by quotienting the Tate curve by $\mu_p$ or by a point of nonzero slope of order $p$. At good places reduction stays good. The first alternative has weight $1/(p+1)$ by the uniform primitive rows on the cusps, so the average factor is one. This computation persists after any further finite cover.
+
+It follows that the new orbit has size $d/p$ because its fibres are exactly the $C$-cosets. The product of size and normalized height is unchanged. Repeating this finite procedure gives the asserted reduction.
+
+\textbf{The last congruence layer.}
+Put $A=k(B)(E_B[\ell]:(\ell,p)=1)$. The action of $\Gal(U/A)$ on the $p$-adic Tate module identifies it with $\SL_2(\Zp)$, by the full basis description of Section~1 and finite descent. Choose a basis of that module. Here $A$ includes every finite level of order prime to $p$, including composite orders. Let $K_j$ be the kernel modulo $p^j$ for $j\ge1$ and $K_0=\SL_2(\Zp)$. These groups act on full-torsion orbits as sets, independently of the lifts of their elements. Translation by torsion does not change $d$, $h(P)$ or the translation stabilizer. Among translates of $D$ by $p$-power torsion choose one for which
+\[
+                   n=\min\{j:K_j\text{ fixes }D\text{ as a set}\}
+\]
+is least, and denote the translated orbit and point again by $D$ and $P$. Such a level exists since the orbit is defined by finitely many coefficients in $U$.
+
+If $n=0$, then $[A(P):A]=d$, and Sections~4--8 give $d h(P)\ge1/(65536p)$ by taking a sufficiently high tame level. Here we use the full-level constant, before the factor two of transfer in Section~1.
+
+Suppose, towards a contradiction, that $n\ge1$ and $d h(P)<c_*$. Write $V=E_B[p]=\FF_p^2$ in our chosen basis. Take a multiple $M$ of $N$, prime to $p$, large enough that $D$ is defined over $k(X(Mp^n))$, possible since $U^{K_n}=A(E_B[p^n])$. The last layer $K_{n-1}/K_n$ acts at this level by deck transformations trivial on the tame part. For a line $l\subset V$ write
+\[
+           U_l=\{X\in\operatorname{End}(V): XV\subset l,\ Xl=0\}.
+\]
+This is a one-dimensional space of trace-zero matrices. For $X\in U_l$ let $g\in K_{n-1}$ have matrix $1+p^{n-1}X$ modulo $p^n$. For $n=1$ this denotes a transvection or the identity. Such lifts exist by surjectivity of reduction on determinant-one matrices.
+
+\textbf{Translation along a line.}
+We claim that for every such $g$ there exists $v_g\in l$ with
+\begin{equation}\label{transvection}
+                         \tau_{v_g}gD=D,
+\end{equation}
+where $\tau_v$ denotes translation by $v$. Choose $b\in V\setminus l$ and consider the signed divisor
+\[
+                 A_g=(1-\tau_b)\sum_{v\in l}\tau_v(D-gD).
+\]
+To compare its two sides by even forms without identifying different orbits under sign, choose a torsion point $Z$ of a new prime order, enlarging $M$ by this prime, so that
+\[
+                 2Z\ne -P'-P''\quad
+     (P',P''\in \textstyle\bigcup_{u\in V}\tau_u(D\cup gD)).
+\]
+There are only finitely many excluded values. The point $Z$ is fixed by $g$. Replace each summand $D'$ of $A_g$ by
+\[
+                       \Delta(D')=\tau_ZD'+[-1]_*\tau_ZD'.
+\]
+This replacement is injective on the space of divisors supported on the indicated finite union, since the translated set and its negative are disjoint. The two sides of the resulting relation are pullbacks of forms on the $x$-line: they are invariant under sign and supported on nontorsion points. Each side consists of $2p$ divisors of degree $2d$, each having height sum $2d h(P)$.
+
+At every cusp the centered functions of the two sides agree. To see this let $l'$ be the kernel on $V$ of the Tate slope at the cusp.
+\begin{itemize}
+\item If $l'\ne l$, the slopes of the elements of $l$ exhaust $\tfrac1p\Z/\Z$. Thus adding $b$ merely permutes these slopes. The sums of centered functions agree by \eqref{osc}, separately for the $D$ and $gD$ terms.
+\item If $l'=l$, the deck transformation $g$ fixes this cusp. In fact a cusp of a full level $J\ge3$ is specified by the primitive row of the slope map on the basis modulo $J$, up to sign. All primitive rows occur by changing the basis and their number up to sign is $|\SL_2(\Z/J)|/(2J)$, exactly the cusp count by the common width $J$. Here the reduction of the $p^n$-part of that row modulo $p$ kills $l$. Since $XV\subset l$, the matrix $1+p^{n-1}X$ fixes the row and the tame row is unchanged. Thus the centered functions are preserved under $g$, by the local valuation formula of Section~4 with the differential pulled back from the tame base. Moreover $gu-u\in l$ for every $u\in V$, so its slope is zero. Consequently the functions for $\Delta(\tau_uD)$ and $\Delta(\tau_ugD)$ agree: the former is carried to the function for $\Delta(\tau_{gu}gD)$, and the last change of translation has zero slope.
+\end{itemize}
+The sum of the two heights is $8p\,d h(P)<8p c_*<7/800$. Lemma~\ref{goncompare} proves equality of the two even divisors, and injectivity of the replacement gives $A_g=0$.
+
+Each $\tau_uD$ and $\tau_u gD$ is a full-torsion orbit. Such orbits are equal or disjoint. In the expression for $A_g$ the positive copy of $D$ has to cancel with a negative copy of this very orbit. None of the $\tau_{b+v}D$ with $v\in l$ can supply one since the $p$-translation stabilizer is trivial. Consequently it equals some $\tau_v gD$ with $v\in l$. This proves \eqref{transvection}.
+
+\textbf{Descent.}
+The indicated elements generate $K_{n-1}/K_n$. For $n=1$ this is the elementary generation of $\SL_2(\FF_p)$; for $n\ge2$ we have the additive identification
+\[
+ K_{n-1}/K_n=\mathfrak s:=\mathfrak{sl}_2(\FF_p),
+ \qquad 1+p^{n-1}X\longmapsto X\bmod p
+\]
+since $2(n-1)\ge n$. The $U_l$ span $\mathfrak s$ by using the two coordinate lines and the line through $(1,1)$. Thus there is a unique $f(g)\in V$ with $\tau_{f(g)}gD=D$ for every class in the last layer, by composition and triviality of the translation stabilizer. It satisfies $f(gh)=f(g)+g f(h)$.
+
+For $n=1$, comparing $f((-1)g)$ and $f(g(-1))$ using the central $-1$ gives $f(g)=(g-1)Z_0$ with $Z_0=-f(-1)/2\in E_B[p]$. For $n\ge2$ the action on $V$ is trivial, so $f$ becomes a linear map $\mathfrak s\to V$ carrying $U_l$ into $l$ for every $l$.
+
+In this case there is a single $v_0\in V$ with $f(X)=Xv_0$ for every $X$. Indeed subtract a map $X\mapsto Xv_0$ to make $f$ vanish on the two elementary off-diagonal matrices, using the conditions on the coordinate lines. For $u=1,-1$ the matrix
+\[
+                       \begin{pmatrix}-u&1\\-u^2&u\end{pmatrix}
+\]
+lies in $U_{\langle(1,u)\rangle}$. Its image under the remaining map is $-u$ times the image of $\operatorname{diag}(1,-1)$ and belongs to the indicated line. Since the two lines intersect trivially, that diagonal image also vanishes.
+
+For $n\ge2$ choose a point $Z_0$ of $E_B[p^n]$ with coordinate vector reducing to $v_0$ modulo $p$. Thus in both cases $gZ_0-Z_0=f(g)$ for $g\in K_{n-1}$, since for $n\ge2$ this difference is precisely $Xv_0$. Consequently $D+Z_0$ is fixed by $K_{n-1}$, contradicting the minimality of $n$. This proves \eqref{universalfull}.
+
+Finally put a full basis of level $N$ on the original curve over $F'=F(E[N])$. By \eqref{transfer}, $[F':k(B)]\le2\deg_F j_E$. Under the universal identification the full torsion field is $F'U$, so
+\[
+                   [U(P):U]\le 2(\deg_F j_E)[F'U(P):F'U].
+\]
+Together with \eqref{universalfull} and $h(P)=\ha_{E/F}(P)/\deg_F j_E$ this proves Theorem~\ref{fullzero}. \hfill$\square$
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{CC} B.~Cais and B.~Conrad, \emph{Modular curves and Ramanujan's continued fraction}, \href{https://math.stanford.edu/~conrad/papers/J5final.pdf\#page=4}{Theorems 2.2--2.3}.
+\bibitem{Pac} A.~Pacheco, \emph{Analogues of Lehmer's problem in positive characteristic}, \href{https://arxiv.org/pdf/math/0011102\#page=4}{arXiv:math/0011102}.
+\bibitem{SS} M.~Schütt and T.~Shioda, \emph{Elliptic surfaces}, \href{https://arxiv.org/pdf/0907.0298\#page=50}{arXiv:0907.0298}.
+\bibitem{Sil} J.~H.~Silverman, \emph{A Lehmer-type lower bound for the canonical height on elliptic curves over function fields}, \href{https://arxiv.org/pdf/2402.14771\#page=2}{arXiv:2402.14771}, Conjecture 1 and Definition 7. See also the \href{https://www.sciencedirect.com/science/article/pii/S0022314X25001969}{corrigendum}.
+\bibitem{SilAdv} J.~H.~Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves}, Graduate Texts in Mathematics 151, Springer, 1994.
+\bibitem{Stacks} The Stacks Project Authors, \emph{Algebraic Curves}, \href{https://stacks.math.columbia.edu/tag/0CCZ}{Tag 0CCZ}.
+\bibitem{Tate} J.~Tate, \emph{A review of non-Archimedean elliptic functions}, in Elliptic Curves, Modular Forms, \& Fermat's Last Theorem (1995), 162--184, Theorem 1 and (2), (13)--(14), (17).
+\bibitem{Yap} \emph{Elliptic Lehmer bounds over global fields}, \href{https://hexagonmath.org/pdf/2611.00887v1}{Hexagon 2611.00887v1} (2026). The \href{https://hexagonmath.org/abs/2611.00887v1}{record} lists Jit Wu Yap as contributor and credits an AI system with the proof, with no human authorship claimed.
+\end{thebibliography}
+
+\end{document}

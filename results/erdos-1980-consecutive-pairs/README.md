@@ -6,7 +6,7 @@
 
 [Manuscript (PDF)](erdos-1980-consecutive-pairs.pdf) · [LaTeX](paper/erdos-1980-consecutive-pairs.tex) · [Lean proofs and scope](lean/) · [Finite checks](checks/)
 
-[Zhang](https://ryzfsu.github.io/html/equal-radicals-consecutive-products/) obtained the cubic family and [an upper bound](https://rz.edu.pl/html/equal-radicals-power-saving-two-thirds/). This paper gives the two-term asymptotic.
+[Zhang](https://ryzfsu.github.io/html/equal-radicals-consecutive-products/) obtained the cubic family and [an upper bound](https://rz.edu.pl/html/equal-radicals-power-saving-two-thirds/). In [Theorem 1.1](https://doi.org/10.5281/zenodo.25436083), Jingzhi Chen obtained $F(X)=(4X)^{1/3}/3+O(X^{1/4})$ under the truncated Vojta inequality. This paper determines the coefficient of $X^{1/4}$ and reduces the error to $O(X^{1/5})$.
 
 **Lean coverage.** Lean proves the unconditional lower bound given by the two displayed main terms minus $34$ for every real $X\ge0$. It counts both rationally parametrized families with bounded error and proves an $O_C(X^{1/5})$ upper bound for pairs with a common divisor $R$ of the two products satisfying $mn\le (\lfloor CX^{1/500}\rfloor+1)R$, for each fixed $C\ge0$. The [geometric Lean proof](lean/full/) applies Vojta’s inequality and reduces the remaining count to a fixed finite collection of genus-zero parametrizations. The proof then bounds all remaining curves and classifies the two main families. The [final Lean theorem](lean/full/Final.lean) proves the two-sided asymptotic with no outstanding hypotheses.
 

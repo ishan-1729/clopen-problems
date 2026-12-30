@@ -2,6 +2,12 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md) · [Proof ledger](LEDGER.md) · [Verification](docs/verification.md)
 
+## Relative heights and consecutive products
+
+[Silverman’s elliptic Lehmer question](CONTENTS.md#pp-010) receives a proposed proof over geometric function fields. The paper treats the full torsion field in characteristic zero and explains the inseparability correction in positive characteristic.
+
+The [consecutive-products paper](CONTENTS.md#cp-011) credits [Jingzhi Chen](https://doi.org/10.5281/zenodo.25436083) for the leading asymptotic. The second term, error estimate and Lean proof are unchanged.
+
 ## 30 December 2026 · Five new papers
 
 The real and complex Grothendieck papers cover [real vectors](CONTENTS.md#pp-008) and [complex vectors](CONTENTS.md#pp-009) of any fixed dimension. Two further papers concern [sums and products on matchings](CONTENTS.md#pp-015) and [equilateral sets on Euclidean tori](CONTENTS.md#pp-027). The [two-term estimate for equal prime support](CONTENTS.md#cp-011) includes a complete Lean proof. The [public edition](https://github.com/ishan-1729/clopen-problems/tree/c1abd67abefcffa0cad123ade5acde8d6f07d0bc) contains 18 papers. The [ledger](LEDGER.md) records the five new deposits.

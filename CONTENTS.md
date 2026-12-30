@@ -166,6 +166,14 @@ On the flat Euclidean torus of dimension d, the maximum equilateral cardinality 
 
 **Consecutive products with the same prime factors** · Number theory · v1
 
-Count integer pairs 1 < m < n < X for which m(m + 1) and n(n + 1) have the same prime divisors. The proof counts two parametrized families and bounds the remaining pairs using a rational-point inequality and a classification of exceptional curves.
+Count integer pairs 1 < m < n < X for which m(m + 1) and n(n + 1) have the same prime divisors. In [Theorem 1.1](https://doi.org/10.5281/zenodo.25436083), Jingzhi Chen gives the leading term with an error of order $O(X^{1/4})$ under a truncated Vojta inequality. The paper isolates the second term and gives an $O(X^{1/5})$ remainder by classifying the exceptional curves.
 
 [Guide](results/erdos-1980-consecutive-pairs/) · [PDF](results/erdos-1980-consecutive-pairs/erdos-1980-consecutive-pairs.pdf) · [LaTeX](results/erdos-1980-consecutive-pairs/paper/erdos-1980-consecutive-pairs.tex) · [Source ZIP](archives/erdos-1980-consecutive-pairs-source.zip) · [Lean theorem](results/erdos-1980-consecutive-pairs/lean/full/Audit.lean#L46)
+
+## PP-010
+
+**Relative elliptic heights over geometric function fields** · Arithmetic geometry · v2
+
+For a nonisotrivial elliptic curve over a one-variable function field with algebraically closed constants, the proposed characteristic-zero bound is $\widehat h(P)\ge 1/(655360D)$, where $D$ is the degree of a nontorsion point over the full torsion field. In characteristic $p>0$ the bound is $1/(8192pD)$ over the maximal separable part of the torsion field. Passing to full torsion for arbitrary points requires an inseparability correction.
+
+[Guide](preprints/relative-lehmer/) · [PDF](preprints/relative-lehmer/relative-lehmer.pdf) · [LaTeX](preprints/relative-lehmer/paper/relative-lehmer.tex) · [Source ZIP](archives/relative-lehmer-source.zip)

@@ -17,3 +17,4 @@ PP-009,Complex Grothendieck constants,Functional analysis,A strict gap at each f
 PP-015,Sums and products on a matching,Additive combinatorics,Distinct integer labels with both counts of order at most (n log n)^(6/7),Not formalized,,GitHub 2026-12-30,Unclaimed,,matching-sums-products
 PP-027,Alon’s flat-torus question,Discrete geometry,Superlinear size in all sufficiently large dimensions,Not formalized,,GitHub 2026-12-30,Unclaimed,,euclidean-torus
 CP-011,Erdős on consecutive products with equal prime support,Number theory,Two main terms of orders X^(1/3) and X^(1/4) with error O(X^(1/5)),Verified,2026-12-30,GitHub 2026-12-30,Unclaimed,ConsecutiveProducts.erdos_1980,erdos-1980-consecutive-pairs
+PP-010,Silverman’s elliptic Lehmer question,Arithmetic geometry,"An inverse-degree bound relative to torsion, with an inseparability correction",Not formalized,,Unpublished,Unclaimed,,relative-lehmer

@@ -24,6 +24,7 @@ A replay date records a complete local Lean run. A saved report records the expe
 | [PP-015](#pp-015) | [Sums and products on a matching](preprints/matching-sums-products/) | ⬜ Written proof | GitHub 2026-12-30 | Unclaimed |
 | [PP-027](#pp-027) | [Alon’s flat-torus question](preprints/euclidean-torus/) | ⬜ Written proof | GitHub 2026-12-30 | Unclaimed |
 | [CP-011](#cp-011) | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | ✅ Replayed 2026-12-30 | GitHub 2026-12-30 | Unclaimed |
+| [PP-010](#pp-010) | [Silverman’s elliptic Lehmer question](preprints/relative-lehmer/) | ⬜ Written proof | Unpublished | Unclaimed |
 
 ## PP-001
 
@@ -204,3 +205,13 @@ Two main terms of orders X^(1/3) and X^(1/4) with error O(X^(1/5)).
 [PDF](results/erdos-1980-consecutive-pairs/erdos-1980-consecutive-pairs.pdf) · [LaTeX](results/erdos-1980-consecutive-pairs/paper/erdos-1980-consecutive-pairs.tex) · [Guide](results/erdos-1980-consecutive-pairs/) · [Catalogue](CONTENTS.md#cp-011)
 
 [`ConsecutiveProducts.erdos_1980`](results/erdos-1980-consecutive-pairs/lean/full/Audit.lean#L46) · [Replay script](results/erdos-1980-consecutive-pairs/lean/full/replay.sh) · [Axiom report](results/erdos-1980-consecutive-pairs/lean/full/axioms.txt)
+
+## PP-010
+
+**Silverman’s elliptic Lehmer question** · Arithmetic geometry
+
+An inverse-degree bound relative to torsion, with an inseparability correction.
+
+[PDF](preprints/relative-lehmer/relative-lehmer.pdf) · [LaTeX](preprints/relative-lehmer/paper/relative-lehmer.tex) · [Guide](preprints/relative-lehmer/) · [Catalogue](CONTENTS.md#pp-010)
+
+Proposed written proof.

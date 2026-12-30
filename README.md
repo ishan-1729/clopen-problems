@@ -7,7 +7,7 @@ Mathematical preprints, proofs and counterexamples. Select a problem for its sta
 ## Results
 
 <!-- results:start -->
-**18 papers** · ✅ 6 Lean replays · 🟡 3 saved axiom reports · ⬜ 9 written proofs
+**19 papers** · ✅ 6 Lean replays · 🟡 3 saved axiom reports · ⬜ 10 written proofs
 
 | Problem | Result | Lean | Paper |
 |---|---|:---:|:---:|
@@ -29,6 +29,7 @@ Mathematical preprints, proofs and counterexamples. Select a problem for its sta
 | [Sums and products on a matching](preprints/matching-sums-products/) | Distinct integer labels with both counts of order at most (n log n)^(6/7) | [⬜](LEDGER.md#pp-015) | [PDF](preprints/matching-sums-products/matching-sums-products.pdf) |
 | [Alon’s flat-torus question](preprints/euclidean-torus/) | Superlinear size in all sufficiently large dimensions | [⬜](LEDGER.md#pp-027) | [PDF](preprints/euclidean-torus/euclidean-torus.pdf) |
 | [Erdős on consecutive products with equal prime support](results/erdos-1980-consecutive-pairs/) | Two main terms of orders X^(1/3) and X^(1/4) with error O(X^(1/5)) | [✅](LEDGER.md#cp-011) | [PDF](results/erdos-1980-consecutive-pairs/erdos-1980-consecutive-pairs.pdf) |
+| [Silverman’s elliptic Lehmer question](preprints/relative-lehmer/) | An inverse-degree bound relative to torsion, with an inseparability correction | [⬜](LEDGER.md#pp-010) | [PDF](preprints/relative-lehmer/relative-lehmer.pdf) |
 <!-- results:end -->
 
 ## Reproduce the results
