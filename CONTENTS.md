@@ -22,6 +22,14 @@ The assertions of Chapter III concern the geometric setting over a separably clo
 
 [PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) · [LaTeX](preprints/density-and-monodromy/paper/density-and-monodromy.tex) · [Source ZIP](archives/density-and-monodromy-source.zip) · [Guide](preprints/density-and-monodromy/) · [Ledger](LEDGER.md#pp-001)
 
+## PP-035
+
+**Rational models of connected monodromy groups and the parity of multiplicity** · Arithmetic geometry · v1
+
+A rank-16 compatible system over the eighth cyclotomic field has connected algebraic monodromy groups with one common rational form. Their embeddings on m copies admit a common rational model up to conjugation over every finite completion exactly when m is even. This holds after every finite extension of the base number field.
+
+[Guide](preprints/rational-monodromy/) · [PDF](preprints/rational-monodromy/rational-monodromy.pdf) · [LaTeX](preprints/rational-monodromy/paper/rational-monodromy.tex) · [Source ZIP](archives/rational-monodromy-source.zip)
+
 ## PP-008
 
 **No finite real order attains the Grothendieck constant** · Functional analysis · v1
@@ -56,6 +64,14 @@ The proposed conclusion is a lattice over the ring of integers of a number field
 
 [PDF](preprints/simpson-integrality/simpson-integrality.pdf) · [LaTeX](preprints/simpson-integrality/paper/simpson-integrality.tex) · [Source ZIP](archives/simpson-integrality-source.zip) · [Guide](preprints/simpson-integrality/) · [Ledger](LEDGER.md#pp-005)
 
+## PP-023
+
+**Asymptotic Ramanujan on the split special orthogonal group in five variables** · Automorphic forms · v2
+
+For split SO₅ over the function field of a smooth projective geometrically connected curve over a finite field of odd order, the nontempered share of the everywhere spherical cuspidal dimension tends to zero as the genus grows, globally and on each spinor class.
+
+[Guide](preprints/spherical-ramanujan/) · [PDF](preprints/spherical-ramanujan/spherical-ramanujan.pdf) · [LaTeX](preprints/spherical-ramanujan/paper/spherical-ramanujan.tex) · [Source ZIP](archives/spherical-ramanujan-source.zip)
+
 ## PP-002
 
 **Arithmetic non-density on the core** · Diophantine geometry · v2
@@ -67,6 +83,22 @@ The paper deduces this from the [bounded-degree truncated Vojta inequality, Theo
 [Campana, Remark 12.22(2)](https://arxiv.org/pdf/0705.0737v8#page=146) already relates orbifold Bombieri–Lang to finiteness of core images on an open set. The argument here modifies the base to control contact at contracted divisors and uses bounded-degree specialization and interpolation to pass to finitely generated fields.
 
 [PDF](preprints/campana-iv-a/campana-iv-a.pdf) · [LaTeX](preprints/campana-iv-a/paper/campana-iv-a.tex) · [Source ZIP](archives/campana-iv-a-source.zip) · [Guide](preprints/campana-iv-a/) · [Ledger](LEDGER.md#pp-002)
+
+## PP-024
+
+**Word invariants for the complex group of type G2** · Invariant theory · v2
+
+For simultaneous conjugation on n copies of complex G₂ with n at least two, regular class functions evaluated on words fail to generate the invariant ring. The words may include inverses.
+
+[Guide](preprints/word-invariants/) · [PDF](preprints/word-invariants/word-invariants.pdf) · [LaTeX](preprints/word-invariants/paper/word-invariants.tex) · [Source ZIP](archives/word-invariants-source.zip)
+
+## PP-022
+
+**Finitely many formal singularity types on Betti schemes** · Algebraic geometry · v2
+
+Fix a connected smooth complex quasi-projective variety and a positive rank r. At semisimple representations, only finitely many pairs of completed local algebra types occur on the framed GLᵣ scheme and its character quotient, retaining the scheme structures.
+
+[Guide](preprints/betti-singularities/) · [PDF](preprints/betti-singularities/betti-singularities.pdf) · [LaTeX](preprints/betti-singularities/paper/betti-singularities.tex) · [Source ZIP](archives/betti-singularities-source.zip)
 
 ## PP-015
 

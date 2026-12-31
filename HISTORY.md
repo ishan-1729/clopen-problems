@@ -2,6 +2,12 @@
 
 [Home](README.md) · [Catalogue](CONTENTS.md) · [Proof ledger](LEDGER.md) · [Verification](docs/verification.md)
 
+## 31 December 2026 · Monodromy, automorphic forms and character varieties
+
+[Connected monodromy groups](preprints/rational-monodromy/) gives a rank-16 example for Hui and Yu’s rationality question. [Asymptotic Ramanujan](preprints/spherical-ramanujan/) estimates the nontempered share of spherical cuspidal dimension for split SO₅ on each spinor class as the genus grows.
+
+[Word invariants](preprints/word-invariants/) treats two questions about simultaneous conjugation for G₂. [Betti schemes](preprints/betti-singularities/) studies finiteness of pairs of completed local rings at semisimple representations.
+
 ## 31 December 2026 · Sumsets and iterated operations
 
 [Products of sumsets](preprints/products-of-sumsets/) treats Balog’s question and the three-factor conjecture of Balog and Roche-Newton. [Simple and iterated sums and products](preprints/many-sums-products/) gives leading constants for unrestricted subsets and for sums and products with repetitions.

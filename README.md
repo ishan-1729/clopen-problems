@@ -7,16 +7,20 @@ Mathematical preprints, proofs and counterexamples. Select a problem for its sta
 ## Results
 
 <!-- results:start -->
-**21 papers** · ✅ 6 Lean replays · 🟡 3 saved axiom reports · ⬜ 12 written proofs
+**25 papers** · ✅ 6 Lean replays · 🟡 3 saved axiom reports · ⬜ 16 written proofs
 
 | Problem | Result | Lean | Paper |
 |---|---|:---:|:---:|
 | [Esnault–Kerz, Conjecture 3.3 on strong arithmetic density](preprints/density-and-monodromy/)<br>[Kashiwara’s geometric conjectures in positive characteristic](preprints/density-and-monodromy/)<br>[de Jong’s finite geometric image conjecture (2.3)](preprints/density-and-monodromy/) | Proposed proofs in all ranks, including coefficient prime two when the base characteristic is odd | [⬜](LEDGER.md#pp-001) | [PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) |
+| [Hui–Yu Question 3(ii) on rational monodromy](preprints/rational-monodromy/) | Connected rank-16 example with rational embedded models exactly on even multiplicities | [⬜](LEDGER.md#pp-035) | [PDF](preprints/rational-monodromy/rational-monodromy.pdf) |
 | [Real Grothendieck constants](preprints/grothendieck-orders/) | A strict gap at each fixed vector dimension over the reals | [⬜](LEDGER.md#pp-008) | [PDF](preprints/grothendieck-orders/grothendieck-orders.pdf) |
 | [Complex Grothendieck constants](preprints/complex-grothendieck/) | A strict gap at each fixed complex vector dimension | [⬜](LEDGER.md#pp-009) | [PDF](preprints/complex-grothendieck/complex-grothendieck.pdf) |
 | [Silverman’s elliptic Lehmer question](preprints/relative-lehmer/) | An inverse-degree bound relative to torsion, with an inseparability correction | [⬜](LEDGER.md#pp-010) | [PDF](preprints/relative-lehmer/relative-lehmer.pdf) |
 | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | Integral lattices for isolated local systems with fixed torsion determinant | [⬜](LEDGER.md#pp-005) | [PDF](preprints/simpson-integrality/simpson-integrality.pdf) |
+| [Ramanujan density on split SO₅](preprints/spherical-ramanujan/) | Growing-genus density by spherical cuspidal dimension on every spinor class in odd characteristic | [⬜](LEDGER.md#pp-023) | [PDF](preprints/spherical-ramanujan/spherical-ramanujan.pdf) |
 | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | Non-density of core images via truncated Vojta | [⬜](LEDGER.md#pp-002) | [PDF](preprints/campana-iv-a/campana-iv-a.pdf) |
+| [Jun Yu 4.1 and Lawton–Sikora 11](preprints/word-invariants/) | Failure of generation for simultaneous conjugation on two or more copies | [⬜](LEDGER.md#pp-024) | [PDF](preprints/word-invariants/word-invariants.pdf) |
+| [Finiteness of Betti singularity types](preprints/betti-singularities/) | Joint finiteness at semisimple points on framed and character schemes | [⬜](LEDGER.md#pp-022) | [PDF](preprints/betti-singularities/betti-singularities.pdf) |
 | [Sums and products on a matching](preprints/matching-sums-products/) | Distinct integer labels with both counts of order at most (n log n)^(6/7) | [⬜](LEDGER.md#pp-015) | [PDF](preprints/matching-sums-products/matching-sums-products.pdf) |
 | [Balog and Balog–Roche-Newton](preprints/products-of-sumsets/) | Near-quadratic growth for A(A+A) and near-cubic growth for three sumsets | [⬜](LEDGER.md#pp-016) | [PDF](preprints/products-of-sumsets/products-of-sumsets.pdf) |
 | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | Realization by a smooth projective surface | [⬜](LEDGER.md#pp-004) | [PDF](preprints/orbifold-realization/orbifold-realization.pdf) |

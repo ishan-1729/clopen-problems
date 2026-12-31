@@ -7,11 +7,15 @@ A replay date records a complete local Lean run. A saved report records the expe
 | ID | Problem | Lean |
 |---|---|---|
 | [PP-001](#pp-001) | [Esnault–Kerz, Conjecture 3.3 on strong arithmetic density](preprints/density-and-monodromy/)<br>[Kashiwara’s geometric conjectures in positive characteristic](preprints/density-and-monodromy/)<br>[de Jong’s finite geometric image conjecture (2.3)](preprints/density-and-monodromy/) | ⬜ Written proof |
+| [PP-035](#pp-035) | [Hui–Yu Question 3(ii) on rational monodromy](preprints/rational-monodromy/) | ⬜ Written proof |
 | [PP-008](#pp-008) | [Real Grothendieck constants](preprints/grothendieck-orders/) | ⬜ Written proof |
 | [PP-009](#pp-009) | [Complex Grothendieck constants](preprints/complex-grothendieck/) | ⬜ Written proof |
 | [PP-010](#pp-010) | [Silverman’s elliptic Lehmer question](preprints/relative-lehmer/) | ⬜ Written proof |
 | [PP-005](#pp-005) | [Simpson’s integrality conjecture with fixed boundary classes](preprints/simpson-integrality/) | ⬜ Written proof |
+| [PP-023](#pp-023) | [Ramanujan density on split SO₅](preprints/spherical-ramanujan/) | ⬜ Written proof |
 | [PP-002](#pp-002) | [Campana’s arithmetic core conjecture IV-A](preprints/campana-iv-a/) | ⬜ Written proof |
+| [PP-024](#pp-024) | [Jun Yu 4.1 and Lawton–Sikora 11](preprints/word-invariants/) | ⬜ Written proof |
+| [PP-022](#pp-022) | [Finiteness of Betti singularity types](preprints/betti-singularities/) | ⬜ Written proof |
 | [PP-015](#pp-015) | [Sums and products on a matching](preprints/matching-sums-products/) | ⬜ Written proof |
 | [PP-016](#pp-016) | [Balog and Balog–Roche-Newton](preprints/products-of-sumsets/) | ⬜ Written proof |
 | [PP-004](#pp-004) | [Compact Kähler orbifold groups](preprints/orbifold-realization/) | ⬜ Written proof |
@@ -35,6 +39,16 @@ A replay date records a complete local Lean run. A saved report records the expe
 Proposed proofs in all ranks, including coefficient prime two when the base characteristic is odd.
 
 [PDF](preprints/density-and-monodromy/density-and-monodromy.pdf) · [LaTeX](preprints/density-and-monodromy/paper/density-and-monodromy.tex) · [Guide](preprints/density-and-monodromy/) · [Catalogue](CONTENTS.md#pp-001)
+
+Proposed written proof.
+
+## PP-035
+
+**Hui–Yu Question 3(ii) on rational monodromy** · Arithmetic geometry
+
+Connected rank-16 example with rational embedded models exactly on even multiplicities.
+
+[PDF](preprints/rational-monodromy/rational-monodromy.pdf) · [LaTeX](preprints/rational-monodromy/paper/rational-monodromy.tex) · [Guide](preprints/rational-monodromy/) · [Catalogue](CONTENTS.md#pp-035)
 
 Proposed written proof.
 
@@ -78,6 +92,16 @@ Integral lattices for isolated local systems with fixed torsion determinant.
 
 Proposed written proof.
 
+## PP-023
+
+**Ramanujan density on split SO₅** · Automorphic forms
+
+Growing-genus density by spherical cuspidal dimension on every spinor class in odd characteristic.
+
+[PDF](preprints/spherical-ramanujan/spherical-ramanujan.pdf) · [LaTeX](preprints/spherical-ramanujan/paper/spherical-ramanujan.tex) · [Guide](preprints/spherical-ramanujan/) · [Catalogue](CONTENTS.md#pp-023)
+
+Proposed written proof.
+
 ## PP-002
 
 **Campana’s arithmetic core conjecture IV-A** · Diophantine geometry
@@ -85,6 +109,26 @@ Proposed written proof.
 Non-density of core images via truncated Vojta.
 
 [PDF](preprints/campana-iv-a/campana-iv-a.pdf) · [LaTeX](preprints/campana-iv-a/paper/campana-iv-a.tex) · [Guide](preprints/campana-iv-a/) · [Catalogue](CONTENTS.md#pp-002)
+
+Proposed written proof.
+
+## PP-024
+
+**Jun Yu 4.1 and Lawton–Sikora 11** · Invariant theory
+
+Failure of generation for simultaneous conjugation on two or more copies.
+
+[PDF](preprints/word-invariants/word-invariants.pdf) · [LaTeX](preprints/word-invariants/paper/word-invariants.tex) · [Guide](preprints/word-invariants/) · [Catalogue](CONTENTS.md#pp-024)
+
+Proposed written proof.
+
+## PP-022
+
+**Finiteness of Betti singularity types** · Algebraic geometry
+
+Joint finiteness at semisimple points on framed and character schemes.
+
+[PDF](preprints/betti-singularities/betti-singularities.pdf) · [LaTeX](preprints/betti-singularities/paper/betti-singularities.tex) · [Guide](preprints/betti-singularities/) · [Catalogue](CONTENTS.md#pp-022)
 
 Proposed written proof.
 

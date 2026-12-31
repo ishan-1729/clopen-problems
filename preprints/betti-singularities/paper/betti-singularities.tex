@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\paperTitle}{Finitely many formal singularity types on Betti schemes}
+\newcommand{\shortTitle}{Betti singularity types}
+\newcommand{\plainTitle}{Finitely many formal singularity types on Betti schemes}
+\newcommand{\paperVersion}{2}
+
+\colorlet{green}{ink}\colorlet{lake}{ink}\colorlet{navy}{ink}
+\newcommand{\sectiontitle}[1]{\subsection*{#1}}
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\displayfit}[1]{\par\noindent\makebox[\linewidth][c]{\fitmath{#1}}\par}
+\fancyhead[L]{\small\scshape \shortTitle}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={\plainTitle},pdfauthor={},
+  pdfsubject={Mathematics preprint, version \paperVersion}}
+
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v\paperVersion\par}
+\vspace{2mm}
+{\LARGE\bfseries\raggedright\color{ink} \paperTitle\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} Fix a connected smooth complex quasi-projective variety and a rank. We prove that only finitely many pairs of completed local algebras occur, up to isomorphism, at semisimple representations on the framed scheme and their images on the character scheme. We retain nilpotents. A uniform jet criterion makes the relation constructible, and periodic points of products of deformation spaces reduce the number of types in one local ball to a countable set. A Baire argument then gives finiteness.
+
+\subsection*{1. Statement}
+
+Fix a smooth connected complex quasi-projective variety \(X\) and \(r\ge1\). Write \(\Gamma=\pi_1^{\rm top}(X)\), \(R_r=\operatorname{Hom}(\Gamma,\mathrm{GL}_r)\) for the affine framed scheme and \(M_r=R_r/\!/\mathrm{GL}_r\) for its affine character scheme. Keep the scheme structures. A formal type means the isomorphism class of the completed local algebra over the algebraically closed coefficient field.
+
+\textbf{Theorem.} The points of \(M_r(\mathbf C)\) have only \textbf{finitely many formal types}. The same assertion holds for \(R_r\) at its semisimple representations. In fact the ordered pair of types, framed and unframed, takes only finitely many values. Every value occurs at an algebraic point and each class is constructible over \(\overline{\mathbf Q}\). A single finite jet order distinguishes the types.
+
+
+The argument uses an auxiliary coefficient prime \(\ell>2r\). It concerns the entire local rings, with no additional marked ideals. We make no assertion for the framed germs at arbitrary nonsplit extensions.
+
+The motivation in \href{https://arxiv.org/pdf/1604.03252v3\#page=37}{Langer--Simpson, p. 37} concerns isolation after stratifying by singularities or cohomology. The result here gives a finite partition by formal type. It implies neither integrality at a prescribed prime nor geometric origin on its own.
+
+\subsection*{2. Constructibility of the equivalence relation}
+
+For a fixed finite-type scheme over \(\overline{\mathbf Q}\), possibly nonreduced, isomorphism of the full completed local rings of two geometric points is a constructible relation. We recall the argument because uniformity for pairs matters here. Use \href{https://arxiv.org/pdf/2107.12961v1\#page=5}{Chiu--Hauser Theorem 1.7 and Corollary 1.8}. Work first over \(\mathbf C\). Take finitely many affine charts, pad with zero coordinates to common ambient dimension, translate the points to zero, and denote the two lists of equations by \(f,g\). Their lengths and degrees are uniformly bounded.
+
+An isomorphism of \(n\)-th jets, meaning the quotients by maximal ideal power \(n+1\) with \(n\ge1\), lifts to an invertible ambient substitution modulo that power. Lift coordinate images and correct their linear parts by elements of the target ideal so that the linear relation spaces map isomorphically. This is possible since the induced map of quotient cotangent spaces is already invertible. The substitution therefore has invertible linear part and matches ambient ideals in the truncated polynomial rings. With \(y\) the substituted coordinates, there are matrix polynomials \(P,Q\) such that \[
+                   f(y)=P g(x),\qquad g(x)=Q f(y)
+                                      \pmod{(x)^{n+1}} .
+\] The degrees in \(x\) and in the unknowns \(y,P,Q\) of this system are bounded independently of the points. Universal strong Artin approximation at precision two gives one finite \(n\) sufficient for an exact formal solution retaining the constant and linear terms. This gives a formal isomorphism by the inverse function theorem for power series. The converse follows by truncation. For fixed \(n\) the finite polynomial equations and invertibility condition on coefficients define a constructible test by projection, over \(\overline{\mathbf Q}\).
+
+The same test works after identifying \(\mathbf C\) with \(\Omega=\overline{\mathbf Q}_\ell\) by a field isomorphism extending a specified embedding of \(\overline{\mathbf Q}\). Both algebraically closed fields have characteristic zero and the same uncountable transcendence degree. We use this solely for algebraic statements. Topologies are used only in the chosen local fields.
+
+The semisimple locus is constructible by taking the finite union of images of conjugated direct sums of irreducible representations. The framed type is constant on each closed orbit. Hence on every ordered list of ranks \(r_1+\cdots+r_s=r\) the type of the direct sum, including its character type, defines a constructible equivalence relation on tuples of irreducible representations. This follows by pulling back the pair tests by the direct sum and quotient maps. The tests descend to constructible relations on the tuple of irreducible character spaces by Chevalley and conjugation invariance. Repetitions are allowed.
+
+\subsection*{3. Each residual tuple sees only countably many classes}
+
+Use \(\ell>2r\), a good reduction in a different characteristic \(p\), and a tuple of absolutely irreducible residual representations of prime-to-\(p\) image as in Appendix A, §3. Take a common Frobenius power fixing the residual classes.
+
+Fix any point of this tuple space. By §2, the locus of tuples of its type pulls back to a constructible set in the deformation spectrum. The reference point may have transcendental coordinates over \(\overline{\mathbf Q}\). This causes no problem since the spectrum uses \(\Omega\)-coefficients. By Appendix B, Frobenius preserves both the framed and character types of the direct sum, also when constituents repeat. The comparison is \(\Omega\)-linear. In particular the reference coefficients are not acted upon. The set is invariant in both directions and nonempty.
+
+By product density each such class contains a periodic tuple, and there are only countably many periodic tuples in this fixed spectrum. Therefore only countably many types occur there. We use countability of \textbf{characters} here. Framed Frobenius conjugations alone could introduce uncountably many matrices.
+
+\subsection*{4. From countable to finite}
+
+Suppose infinitely many classes occur on one of the finitely many ordered rank lists. Work with the constructible domain of \textbf{framed tuples of irreducible constituents} over \(\overline{\mathbf Q}\). This makes it possible to choose actual matrices throughout. We can find a smooth irreducible locally closed subvariety \(V\) over \(\overline{\mathbf Q}\) in this domain such that no class is dense in \(V_\mathbf C\).
+
+Indeed, among irreducible locally closed subvarieties defined over \(\overline{\mathbf Q}\) meeting infinitely many classes choose one of minimal dimension, using finite stratification of constructible sets. If one class were dense it would contain a nonempty open by constructibility. This open has an algebraic point by Zariski density of algebraic points. The class is then itself defined over \(\overline{\mathbf Q}\) by §2. Its complement is constructible of smaller dimension over \(\overline{\mathbf Q}\) and still meets infinitely many classes, a contradiction. The smooth locus still meets infinitely many classes for the same reason. Replace by this locus. In particular \(\dim V>0\).
+
+Choose an algebraic point \(v\) of \(V\). Take a prime \(\ell>2r\) and a place of a finite field of definition away from denominators of the generators and their inverses. For each constituent exclude also the primes of a nonzero determinant of a matrix word basis witnessing irreducibility. Thus each residual representation is absolutely irreducible. In the completion \(K\) of the field of definition take a sufficiently small closed analytic ball \(D\) around \(v\) in smooth local coordinates of \(V\). Matrices on this ball are integral with fixed reductions. Choose a single sufficiently good \(p\ne\ell\) avoiding the orders of these finite residual groups. Such reductions exist by spreading the smooth pairs and curve simultaneously and choosing a closed point over a sufficiently large prime.
+
+Each tuple on \(D\) has compact closure in the product of the integral general linear groups. The congruence kernels are pro-\(\ell\), and the residual images have order prime to \(p\). Hence the tuple extends continuously to the prime-to-\(p\) completion and belongs to the single residual tuple space of §3. Only countably many classes can meet \(D\).
+
+This is impossible. Each class has proper Zariski closure in \(V_\Omega\) by construction. Its intersection with \(D\) is contained in a closed nowhere dense subset of \(D\). Indeed the equations of the closure are defined over a finite extension of \(K\). A nonzero regular equation on a neighborhood cannot vanish on an open subball of smooth \(K\)-points. Its analytic expansion would have zero Taylor series there, contradicting injectivity into the completed local ring at that point and irreducibility. The ball is a complete metric space, so the Baire theorem rules out a countable cover by those closed subsets. This proves finiteness.
+
+Finally every individual class is defined over \(\overline{\mathbf Q}\) and contains an algebraic point. One can first find a dense class on an irreducible stratum over \(\overline{\mathbf Q}\), which exists by finiteness. As above this class contains an algebraic point and is defined over \(\overline{\mathbf Q}\). Remove it and iterate on the constructible remainder. Pass to the character space by the surjective parametrization by semisimple tuples and Chevalley. This proves the statement. \(\square\)
+
+\section*{Appendix A. Density on products}
+
+We prove a local algebra lemma to handle invariant closed subsets of products, even when the closed subsets are singular. The proof uses one projection for all iterates.
+
+\subsection*{1. A local algebra lemma}
+
+Let \(O\) be a complete DVR of mixed characteristic with finite residue field \(k\), uniformizer \(\pi\) and fraction field \(L\). Let \((R,\mathfrak m)\) be a complete local Noetherian \(O\)-domain with residue field \(k\) and \(\pi\ne0\) in \(R\). Let \(\sigma\) be a local \(O\)-automorphism. For \(n\ge1\) write \(J_n=(\sigma^n x-x:x\in R)\). Assume \(R/J_n\) is finite over \(O\) and \((R/J_n)[1/\pi]\) is reduced for all \(n\).
+
+\textbf{Claim.} If \(f\in R\) vanishes at the geometric generic points of all these finite \(O\)-algebras, then \(f=0\). Here these are points over \(\overline L\) after inverting \(\pi\).
+
+Put \(d=\dim R-1\). For \(d=0\), \(R\) is finite over \(O\) by lifting generators modulo \(\pi\) and using completeness. A power acts identically on its finite fraction field extension, so the result follows. Suppose \(d>0\). Put \(S_n=J_n:\pi^\infty\). The assumption gives \(f\in S_n\) for every \(n\). We will find a common nonzero divisor \(g\) after a faithfully flat local scalar extension such that \[
+                              g S_n\subseteq J_n                     \tag{1}
+\] for all \(n\), writing the same ideals after extension.
+
+Choose topological \(O\)-generators \(x_i\in\mathfrak m\), \(1\le i\le e\), and parameters \(u_1,\ldots,u_d\) modulo \(\pi\). The map \(O[[u]]\to R\) is finite by complete parameter expansion, injective by dimension. Put \[
+ O'=\widehat{O[t_{ji}]_{(\pi)}},\quad
+ R'=R\otimes_{O[[u]]}O'[[u]],\quad y_j=\sum_i t_{ji}x_i\quad(1\le j\le d).
+\] The \(t_{ji}\) are independent. The power series base change is faithfully flat by the local flatness criterion, reducing by the regular parameters \(\pi,u_i\) on the two power series rings. The finite extension \(R'\) is complete local with maximal ideal \(\mathfrak mR'\) and residue field \(k(t_{ji})\), as seen modulo \((\pi,u)\). Equivalently it is the completion of \(O'\otimes_O R\) in this ideal, by finite presentation over the parameter ring and reduction modulo each power. Thus \(\sigma\) extends fixing \(O'\) even though it may move the parameters \(u\). The difference ideals extend because the old algebra and the new constants generate densely and ideals are closed.
+
+Both \((\pi,y)\) and \((\pi,I_n)\) are primary to the maximal ideal, where \[
+                       I_n=(\sigma^n y_j-y_j)_{j=1}^d.
+\] Indeed modulo \(\pi\) each old list \((x_i)\) or \((\sigma^n x_i-x_i)\) generates a primary ideal \(H\) of the \(d\)-dimensional local special fibre, with radical the maximal ideal \(\mathfrak n\). Its graded algebra \(\bigoplus H^j/\mathfrak n H^j\) has dimension at most \(d\), by the bound on its graded dimensions by \(\operatorname{length}(H^j/H^{j+1})\) and Hilbert--Samuel. Over an infinite field a generic \(d\)-tuple of degree-one forms gives a quotient vanishing in high degrees by homogeneous prime avoidance. Vanishing in one sufficiently high degree is an open rank condition and implies vanishing in all larger degrees. Flat base change with field fibre extends this graded algebra by scalars. The same independent transcendentals meet the required open for \textbf{each} \(n\). Nakayama now gives \(H^{j+1}=(\text{chosen combinations})H^j\) after extension for large \(j\).
+
+Consequently \(A=O'[[y]]\to R'\) is finite and injective. The generic algebra over \(\operatorname{Frac} A\) is finite étale. Indeed \(R'\) embeds in a finite product of fields by first localizing over \(O'[[u]]\), using torsion-freeness over \(O[[u]]\), flatness and separability in characteristic zero. Thus it is reduced. Localization over the other parameter ring is still reduced. In particular the generic finite algebra is separable. No assertion of étaleness at \((\pi)\) is used.
+
+Over \(\operatorname{Frac} A\) use the separability idempotent of this algebra. Clear denominators, including those for the identities on finitely many module generators. We obtain \(E=\sum p_i\otimes q_i\in R'\otimes_A R'\) killed by all \(x\otimes1-1\otimes x\), with multiplication \(\mu(E)=h\in A\setminus0\). Set \(e_n=\sum p_i\sigma^n q_i\). The two maps to \(R'/I_n\) agree on \(A\), so \[
+                e_n J_n\subseteq I_n,\qquad e_n-h\in J_n.
+\]
+
+By the same clearing of denominators on a generic free presentation there are maps \(R'\to A^s\to R'\) with composite multiplication by some nonzero \(c\in A\). Thus \(c\) kills \(H^i_{\mathfrak mR'}(R')\) for \(i<d+1\), since the Čech complex can be taken on the parameters of \(A\). Apply that Čech complex to the Koszul complex on the displayed \(d\) generators of \(I_n\) in degrees \(-d,\ldots,0\). Taking local cohomology first, all terms in total degree zero are killed by \(c\), so \(c^{d+1}\) kills the total group in degree zero. Taking Koszul cohomology first, only local cohomology degrees zero and one can occur because \(R'/I_n\) is finite over \(O'\). There are no further differentials. In particular \(H^0_{\mathfrak mR'}(R'/I_n)\) is a subquotient and is killed by \(c^{d+1}\). It is exactly the \(\pi\)-power torsion because \((\pi,I_n)\) is primary. For \(z\in S_n\), \(e_n z\) represents such torsion. Replacing \(e_n\) by \(h\) modulo \(J_n\) proves (1) with \(g=c^{d+1}h\).
+
+For clarity \(g\) is a nonzero divisor. Every minimal component of \(R'\) has dimension \(d+1\) since \(R'\) is finite torsion-free over \(O'[[u]]\) and reduced. Each therefore dominates the new parameter ring \(A\) as well. For every \(b\) some iterate of \(\sigma\) acts trivially on the \textbf{original finite ring} \(R/\mathfrak m^b\). Thus \(g f\) lies in \((\mathfrak mR')^b\) for every \(b\). Separatedness, cancellation and faithful flatness give \(f=0\). \(\square\)
+
+\subsection*{2. Products of irreducible residual classes}
+
+Let \(C_0\) be a smooth geometrically connected affine curve over a finite field of characteristic \(p\). Write \(G_C\) for its geometric étale fundamental group. Choose a prime \(\ell\ne p\) with \(\ell>2r\) and a finite list of absolutely irreducible residual representations \(\bar\rho_j\) of ranks at most \(r\) over a common finite field \(k\) of characteristic \(\ell\), stabilized up to isomorphism by a common power of Frobenius. Choose coefficient integers \(O\) with residue \(k\) and write \(P\) for the completed tensor product over \(O\) of the unrestricted geometric deformation rings. Put \(\Omega=\overline{\mathbf Q}_\ell\). Use the algebraic maximal spectrum of \(P\otimes_O\Omega\), with Frobenius \(\sigma\) induced by that power.
+
+\textbf{Product assertion.} The periodic points form a countable set. Every nonempty \(\sigma\)-invariant constructible subset contains one. In fact periodic points are Zariski dense in every invariant closed subset.
+
+We use the two fixed-point properties in \href{https://arxiv.org/pdf/2005.12819v4\#page=15}{Esnault--Kerz, Propositions 8.4--8.5}. Here the fixed-point ring is the quotient by all differences. Each factor has finite fixed-point ring over \(O\) for every positive iterate, with reduced generic fibre. We recall the argument for an affine curve.
+
+\begin{itemize}
+\tightlist
+\item
+  A positive-dimensional special fixed fibre would give a nonconstant map along an arc over \(k'[[t]]\) by quotienting to dimension one and normalizing. The represented system is absolutely irreducible over \(k'((t))\) because a full matrix basis of residual words remains a basis. Equality of the deformation classes under this iterate gives an intertwiner over \(k'[[t]]\) (or after finite extension). One can also choose conjugators at each finite level and pass by compactness. Mapping the Frobenius generator to this matrix gives a continuous arithmetic extension by profinite powers. The odd-coefficient case of de Jong's conjecture used in \href{https://arxiv.org/pdf/2005.12819v4\#page=15}{Esnault--Kerz, proof of Proposition 8.4} forces finite geometric image. Every characteristic coefficient is then algebraic over the finite field and constant in \(k'[[t]]\), contradicting topological generation by these coefficients. This proves special finiteness. Completeness gives finiteness over \(O\). Flatness is unnecessary.
+\item
+  At a generic fixed point the tangent is inside the invariants of \(H^1(C,\operatorname{End}\rho)\) as in Proposition 8.5. Irreducibility follows as above. Its arithmetic extension after constant extension is pure up to a constant twist by the function-field correspondence, so the endomorphism system is pure of weight zero. For an open smooth curve the weights on ordinary first cohomology are \textbf{at least one}, which suffices. Thus the tangent vanishes and the finite generic fixed algebra is étale. These arguments require no smoothness of a chosen invariant closed subscheme.
+\end{itemize}
+
+The fixed-point ring of the completed tensor product is the tensor product of these finite fixed-point rings. The differences on the factors generate the full ideal by continuity, and the finite tensor product is already complete. In particular the union of the geometric fixed sets is countable. The ambient generic ring is Noetherian Jacobson by \href{https://arxiv.org/pdf/1908.08291v4}{Esnault--Kerz, §4}. The residue fields at maximal ideals are \(\Omega\), and the corresponding specializations are defined over finite extensions of the coefficient field. Indeed the generic ring is integral over \(P[1/\pi]\). For a maximal ideal there, quotient \(P\) by its contraction. This local domain has dimension one. Otherwise a nonzero element of its maximal ideal avoiding the finitely many height-one primes above \(\pi\) gives a height-one prime away from \(\pi\), contradicting maximality after inversion. Thus the quotient is finite over \(O\) by completeness.
+
+For an invariant closed set take a component, stabilized by some iterate. Descend its finitely generated prime to a finite coefficient extension. Primality and stability descend by faithful flatness. Contract to the integral ring and take the domain quotient \(R\), flat over the enlarged coefficient DVR. Its fixed rings are quotients of the corresponding finite fixed rings of the ambient product after scalar extension. Generic reducedness is preserved since finite étale algebras over a field are products of fields. Apply §1. To see geometric density, any function cutting out a proper closed subset descends after enlarging coefficients again. Repeat the argument with that extension, whose integral ring is still a domain after contracting the geometric prime. For a constructible set take a nonempty open of its closure inside it. This proves the assertion.
+
+\subsection*{3. Use on a smooth complex variety}
+
+Let \(X\) be smooth connected complex quasi-projective, \(\Gamma=\pi_1^{\rm top}(X)\) and \(G=\widehat\Gamma^{(p')}\) its prime-to-\(p\) completion. Choose a smooth connected affine curve \(C\to X\) surjecting on topological fundamental groups. In positive dimension take a smooth dense affine open (loops avoid the closed complement by general position) and successive general affine hyperplane sections by \href{https://www.numdam.org/article/BSMF_1985__113__123_0.pdf\#page=5}{Hamm--Lê, Theorem 1.1.3(ii)}. In dimension one the affine open suffices. For a point the character assertions are immediate. Spread this map, smooth compactifications with normal crossings boundary, and the data of the boundary strata over a common finite-type base. Take a sufficiently good closed reduction in characteristic \(p\).
+
+Prime-to-\(p\) specialization for good pairs identifies \(G\) with the corresponding prime-to-\(p\) geometric group of the reduction, compatibly with the map from \(C\) up to paths. See \href{https://arxiv.org/pdf/1711.06436v3}{Esnault--Groechenig, §3} and \href{https://arxiv.org/pdf/2211.03857v2}{de Jong--Esnault, §2}. One may resolve the graph of the map for the compactifications before spreading. Thus the geometric étale group of the reduced curve surjects onto \(G\) compatibly with outer Frobenius. Choose representatives using paths. Inner ambiguities disappear on classes. Finite prime-to-\(p\) residual representations have finite Frobenius orbit by topological finite generation.
+
+Consider tuples of irreducible geometric \(\Omega\)-representations of \(G\) with fixed absolutely irreducible residual classes of prime-to-\(p\) image as in §2. They cut out a \textbf{closed} subset of that product for the curve. Indeed, for every element \(w\) in the kernel impose \[
+                        \operatorname{tr}(wv)=\operatorname{tr}(v)
+                         \qquad(v\in G_C)
+\] on each factor. The universal traces are elements of the ring. The matrix span of an absolutely irreducible lift is full, so these equations force the kernel to act trivially. They are stable under the chosen Frobenius power. Evaluation on topological words gives a map to the product of irreducible Betti character varieties over \(\Omega\) pulling back constructible subsets to constructible subsets. This follows from the trace coordinates in characteristic zero, taking arbitrary lifts of the words in the curve group. Relations hold on the reduced ring by Jacobsonness. Irreducibility on the dense subgroup is equivalent to that on \(G\).
+
+Consequently the countability and invariant-constructible-set assertion hold on this fixed tuple space. This argument uses only the fixed-point rings at the chosen auxiliary prime for absolutely irreducible residual representations on a curve.
+
+\section*{Appendix B. Preservation of the local algebra}
+
+Take \(\Gamma,G,p,\ell,\Omega\) as in Appendix A, §3. Work with a continuous representation \(\rho:G\to\mathrm{GL}_r(\Omega)\) defined over a finite extension of \(\mathbf Q_\ell\) with compact image and with \(\ell\ne p\). We use the same symbol on \(\Gamma\). Let \(\theta\) be a continuous automorphism of \(G\), in particular a lift of a suitable Frobenius power. Put \(\rho'=\rho\circ\theta\). We do not assume an automorphism of the abstract group \(\Gamma\).
+
+\subsection*{1. All infinitesimal lifts are continuous on the same completion}
+
+For every finite-dimensional local Artin \(\Omega\)-algebra \(A\) with residue \(\Omega\), every lift \(\rho_A:\Gamma\to\mathrm{GL}_r(A)\) of \(\rho\) extends uniquely and continuously to \(G\). Give \(A\) the finite-dimensional vector space topology.
+
+Choose a basis \(1,e_1,\ldots,e_b\) with the \(e_i\) in the radical. The finitely many structure constants, the matrices of a finite generating set and their inverses and the residual system descend to a single finite extension \(L\) of \(\mathbf Q_\ell\). Write \(A_L\) for the descended algebra with radical \(N\). Choose a basis in which \(\rho\) preserves the lattice \(O_L^r\). In \(N\) choose an \(O_L\)-lattice containing the radical entries of generators and inverses. Adjoin its products of lengths less than the nilpotence degree of \(N\), taking the sum of their spans. This is still a lattice \(P\) and is closed under products. Thus the lifted group preserves the order \(O_L+P\) in the sense that it and its inverses have entries in the order. Its closure is compact. The kernel of reduction to the residual \(L\)-matrices is pro-\(\ell\) since it lies in \(1+M_r(P)\), filtered by powers of \(P\) with successive additive pro-\(\ell\) groups. The residual closure is a quotient of \(G\), hence pro-prime-to-\(p\). The whole closure is therefore pro-prime-to-\(p\). This proves existence by the universal property, and uniqueness by density. Changing the finite field of definition or lattice gives the same extension.
+
+Precomposition with \(\theta\) now identifies the functors of all framed Artin deformations of \(\rho,\rho'\). The inverse uses \(\theta^{-1}\). Uniqueness ensures naturality, including for conjugations over \(A\). These are identifications of complete local \(\Omega\)-algebras of the framed Betti schemes, including nilpotents. The coefficient field has the identity action throughout.
+
+\subsection*{2. The quotient at a closed orbit}
+
+Let \(Z=\operatorname{Spec} S\) be the framed affine representation scheme. Let \(L_0=\mathrm{GL}_r\) act by conjugation. Suppose \(\rho\) is semisimple. Its orbit \(O_\rho\) is closed by the closed-orbit criterion, with reductive stabilizer \(H\). Put \(I=I(O_\rho)\), \(B=S^{L_0}\) and \(\mathfrak n=I\cap B\). We show that \(\widehat B_{\mathfrak n}\) is recovered from the Artin deformation groupoid at \(\rho\). Objects are lifts with this reduction and arrows are given by \textbf{all} conjugating matrices reducing into \(H\).
+
+First \[
+        \widehat B_{\mathfrak n}=\varprojlim_j(S/I^j)^{L_0}.
+\] Indeed invariants are exact in characteristic zero and \(I^j\cap B\) and \(\mathfrak n^j\) are cofinal. In the Rees algebra of \(I\) the invariant subalgebra is finitely generated by reductive finite generation. Choose homogeneous generators. Every positive-degree generator has coefficient in \(\mathfrak n\) and generator degrees are bounded, proving the less immediate containment.
+
+Here is a direct formal slice argument. Embed \(Z\) equivariantly in a smooth matrix space, using generators and their inverses. Choose an \(H\)-stable complement to the orbit tangent there and intersect its affine translate at \(\rho\) with \(Z\) to obtain \(S_0\). The action map \[
+                        L_0\times^H S_0\longrightarrow Z
+\] is étale along the zero orbit. Before intersection this follows from the differential isomorphism between smooth spaces. Pulling back the defining subscheme gives exactly the indicated intersection by invariance, so it follows by base change even for nonreduced \(Z\). The map is the identity on the chosen orbit. Formal étaleness therefore identifies the completions along those copies of the orbit. This construction uses the associated bundle over \(L_0/H\), equivalently descent along the smooth \(H\)-torsor \(L_0\to O_\rho\).
+
+Consequently the preceding inverse limit is \(\widehat{\mathcal O}_{S_0,\rho}^{\,H}\), meaning invariants of the completed slice ring. Indeed a left-invariant function on each associated infinitesimal bundle is precisely an \(H\)-invariant function on the corresponding thickened fibre. Equally, every Artin deformation is conjugate to a slice lift by a matrix reducing to the identity, by lifting a section of the smooth torsor. Two slice lifts are conjugated only by elements of \(H(A)\) among the allowed arrows. In the formal bundle the equality \([g,s]=[1,s']\) forces \(g\in H(A)\) and \(s'=gs\). Thus this ring is intrinsically the ring of scalar functions on the deformation groupoid, natural under local Artin maps and invariant under arrows. This last description follows also by evaluating a natural function on all the tautological Artin quotients of the slice. Invariance under \(H(\Omega)\) on jets is equivalent to algebraic invariance by density and hence gives invariance under \(H(A)\).
+
+The identification in §1 respects the arrows. The centralizers of \(\rho\) and \(\rho'\) agree because their compact images agree after closure. Hence the completed \textbf{character} rings are isomorphic. \(\square\)
+
+\end{document}

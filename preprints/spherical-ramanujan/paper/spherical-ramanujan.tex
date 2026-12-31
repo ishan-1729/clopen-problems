@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\paperTitle}{Asymptotic Ramanujan on the split special orthogonal group in five variables}
+\newcommand{\shortTitle}{Spherical Ramanujan density}
+\newcommand{\plainTitle}{Asymptotic Ramanujan on the split special orthogonal group in five variables}
+\newcommand{\paperVersion}{2}
+
+\colorlet{green}{ink}\colorlet{lake}{ink}\colorlet{navy}{ink}
+\newcommand{\sectiontitle}[1]{\subsection*{#1}}
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\displayfit}[1]{\par\noindent\makebox[\linewidth][c]{\fitmath{#1}}\par}
+\fancyhead[L]{\small\scshape \shortTitle}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={\plainTitle},pdfauthor={},
+  pdfsubject={Mathematics preprint, version \paperVersion}}
+
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v\paperVersion\par}
+\vspace{2mm}
+{\LARGE\bfseries\raggedright\color{ink} \paperTitle\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} For split \(\mathrm{SO}_5\) over a function field of odd characteristic, we bound the nontempered fraction of the everywhere spherical cuspidal dimension as the genus grows. The bound is uniform over the curves, constant fields and individual spinor classes. A positive spherical operator tests many places simultaneously. We compute its diagonal on bundles without short rational isometries and bound the dimension lost on the remaining cuspidal support.
+
+\textbf{Theorem.} Let \(X/\mathbf F_q\) be any smooth projective geometrically connected curve of genus \(g\), \(q\) odd. For split \(\mathrm{SO}_5\) over \(\mathbf F_q(X)\) count everywhere spherical cuspidal eigenforms \textbf{with multiplicity}, on the whole quotient or on any one spinor class. If \(C\) is the dimension and \(N\) the nontempered dimension in the chosen space, then for absolute positive constants \(c,c'\), \[
+ \frac{N}{C}\ll \exp\!\left(-\frac{c g}{1+\log_q(2g)}\right),\qquad
+ C=\frac{m_5}{h_*}\left(1+O(q^{-c'g})\right)
+ \tag{1}
+\] as \(g\to\infty\), uniformly in \(X,q\) and the class. Here \(m_5=2q^{10(g-1)}\zeta_X(2)\zeta_X(4)\) and \(h_*=1\) globally, \(h_*=|\operatorname{Pic}(X)/2|\) on one class. In particular the first bound is \(O(\exp(-c''g/\log(2g)))\) for some absolute \(c''>0\).
+
+\textbf{Scope and prior work.} \href{https://arxiv.org/pdf/2612.29494v1\#page=130}{Gaitsgory, Lafforgue and Raskin, Appendix D.3.3} ask how often an unramified cuspidal eigenfunction is tempered for large genus and large \(q\), with \(\mathrm{SO}_5\) as an example. We weight all lines of a simultaneous eigenbasis equally. On a spinor class we use only Hecke operators preserving that class, as explained in Appendix C. We allow \(q\) to remain fixed. The estimate gives no conclusion at fixed genus or for a count of distinct Hecke characters.
+
+The draft \href{https://github.com/arhancanli/langlands-research/blob/e9a4922cd516641bbdeffd71ac933eba2437c802/claims/exchange.tex}{\emph{How often are unramified cusp forms tempered?}} (arhancanli, 2026) proposes a sharper global bound for split semisimple groups under a full unramified comparison, including a spectral support input. Its proof replaces Arthur factors by rank-two local systems. Here we work directly on the automorphic quotient for the split group in five variables. We obtain both the dimension asymptotic and the exceptional fraction separately in each spinor class without using the full comparison or assuming a spectral gap.
+
+\subsection*{1. Why test many places?}
+
+Normalize Satake parameters as in \href{https://arxiv.org/abs/1803.03791v1}{Vincent Lafforgue, Theorem 8.4}. In the cuspidal space each joint spherical eigencharacter comes from a continuous parameter on the complete curve with values in \(\mathrm{Sp}_4\) over \(\overline{\mathbf Q}_\ell\), \(\ell\nmid q\), using a coefficient identification with \(\mathbf C\). Indeed take a nonzero excursion component projecting to the given Hecke character. We need only existence, including compatibility at every place.
+
+In the defining four-dimensional representation take the irreducible constituents. Each has finite-order determinant after twisting by a constant-field character. By unramified class field theory the determinant is finite on the degree-zero part, and one may take the required root of its value on a degree-one class. This is an \(\ell\)-adic unit, so the constant character is continuous. By \href{https://doi.org/10.1007/s002220100174}{Laurent Lafforgue, Corollaire VII.8} the twisted constituent is pure of weight zero. Thus on each original constituent \textbf{every} Frobenius root at \(v\) has absolute value \(b^{\deg v}\) for one positive real \(b\) independent of \(v\). See also the constant twists in \href{https://arxiv.org/abs/2204.06053v3}{Ciubotaru--Harris, (3.6)}.
+
+The standard representation detects compact torus parameters. Hence a nontempered spherical cusp character is nontempered at \textbf{every} place. This is why a product of small local tests can give an exponentially small upper bound. It is unnecessary to bound \(|b-1|\) away from zero.
+
+Write \(A=\operatorname{Pic}(X)/2\). Multiplication by the characters of \(A\) preserves cuspidality and changes the Satake class at \(v\) by a central sign. It preserves the nontempered subspace. By character orthogonality both spaces therefore decompose by support on spinor classes. On one class use the spinor-degree-zero Hecke algebra, as in Appendix C. Our test at each place separately has this degree. The local test inequalities distinguish the two types even on restriction, as is also seen from the invariant functions used below.
+
+\subsection*{2. A fixed polynomial with small spherical mean}
+
+For the dual torus use eigenvalues \(x,x^{-1},y,y^{-1}\). Put \[
+ a=x+x^{-1},\qquad b=y+y^{-1},\qquad s=a+b,\qquad p=ab,
+\] where \(b\) here is a torus coordinate, and set \[
+ r_0=s^2-4p,\qquad r_-=4-2s+p,\qquad r_+=4+2s+p .
+\] On a unitary spherical representation \(s,p\) are real. In fact they are real Weyl-invariant Laurent polynomials and inversion is in the Weyl group, so the corresponding spherical operators are self-adjoint. Temperedness is equivalent to \[
+                 r_0,r_-,r_+\ge0,\qquad |s|\le4 .
+ \tag{2}
+\] Indeed \(r_0\ge0\) makes \(a,b\) real. The two products \((2\mp a)(2\mp b)\) together with the sum bound force both roots into \([-2,2]\), including equality cases. This in turn means \(|x|=|y|=1\). Simultaneous sign change of \(x,y\) sends \(s\) to \(-s\) and preserves \(p\). Thus (2) depends only on \(s^2,p\), both spinor neutral.
+
+Use the real polynomial \(f(t)=2t^3-t\) and define the Satake transform of our local operator by \[
+ H=\frac{s^2}{16}+\sum_{j\in\{0,-,+\}} f(1-r_j/8)^2 .
+ \tag{3}
+\] This is a sum of squares of self-adjoint spherical operators, so positive on the whole automorphic Hilbert space. If (2) fails then \(H\ge1\), since \(f(t)\ge1\) for \(t\ge1\). It is invariant under simultaneous sign change. With the standard torus \(\operatorname{diag}(u,v,1,v^{-1},u^{-1})\) of \(G\), the cocharacter \((i,j)\) has spinor parity \(i+j\bmod 2\) by the coroot lattice. Equivalently this parity is the valuation of the multiplier modulo two on a similitude lift. Thus (3) is supported in even parity. Its monomials have absolute exponents at most 12 in each variable. By Satake triangularity only Cartan double cosets with dominant cocharacter \(12\ge i\ge j\ge0\) occur, since moving down in dominance cannot increase \(i\). The pole order of their matrices in the standard lattice is at most 12.
+
+Normalize Haar measure by giving the hyperspecial subgroup volume one. We prove that the coefficient of the identity double coset in (3) is at most \(1/2\) for residue size \(Q\ge100\). With Haar probability \(dt\) on \(|x|=|y|=1\), the functional taking the identity coefficient is integration against the probability measure proportional to \[
+ \frac{D(t)}{D_Q(t)}\,dt,\qquad
+ D(t)=\prod_{\alpha>0}|1-t^\alpha|^2,\qquad
+ D_Q(t)=\prod_{\alpha>0}|1-Q^{-1}t^\alpha|^2
+ \tag{4}
+\] for the four positive \textbf{dual} roots \(2e_1,2e_2,e_1-e_2,e_1+e_2\).
+
+For clarity, this follows directly from the Hall--Littlewood form of Satake over a nonarchimedean local field, e.g. \href{https://arxiv.org/abs/2502.06143v1}{Shen, §§2.2--2.3, Theorem 2.15}. For the coset of dominant \(\lambda\) the transform is a nonzero constant times the Weyl sum of \[
+ t^\lambda \prod_{\alpha>0}\frac{1-Q^{-1}t^{-\alpha}}{1-t^{-\alpha}} .
+\] By invariance its integral in (4) is proportional to the constant term of \(t^\lambda\prod_{\alpha>0}(1-t^\alpha)/(1-Q^{-1}t^\alpha)\). This vanishes for \(\lambda\ne0\) because the series uses only positive-root combinations and \(\lambda\) is dominant. The identity coset has transform one. The same formula gives triangularity and parity, since monomials differ from \(\lambda\) by roots. Compare the normalization in \href{https://arxiv.org/abs/1208.1945v3}{Shin--Templier, Proposition 3.3}, stated there in mixed characteristic.
+
+On this torus, \[
+ D(t)=(a-b)^2(4-a^2)(4-b^2),\qquad \int D(t)\,dt=8 .
+\] For the probability \(D(t)dt/8\) the means of the summands in (3) are \[
+ \frac{1}{16},\qquad \frac{4943}{65536},\qquad
+ \frac{4345}{32768},\qquad \frac{4345}{32768}.
+\] One way to reproduce them is to take independent semicircle variables \(a,b\) on \([-2,2]\), multiply the integrand by \((a-b)^2/2\) and use moments \(0\) in odd degree and \(\binom{2i}{i}/(i+1)\) in degree \(2i\). These moments follow by expanding the constant term of \((4-a^2)a^{2i}/2\). Expanding the polynomial and applying these moments gives the four fractions. As (3) is nonnegative here, its mean under (4) is at most \[
+ \left(\frac{Q+1}{Q-1}\right)^8
+ \frac{26419}{65536}<\frac12\qquad (Q\ge100).
+ \tag{5}
+\]
+
+\subsection*{3. Trace on a coordinate subspace}
+
+Use \(B=\lfloor g/5000\rfloor\) and the good points from Appendix A. In the chosen space let \(S\) be the set of these points, \(L_S\) the coordinate space with this support. We have \[
+ |S|=(1+O(q^{-g/4}))m_5/h_*,
+ \qquad \#\{\text{other points in cusp support}\}\ll q^{-g/4}m_5/h_* .
+ \tag{6}
+\] For the lower bound on \(C\), all isotropic subbundle degrees on \(S\) are nonpositive, which suffices for both the series and its opposite expansion in Appendix B. Thus the number of independent linear conditions for cuspidality on \(L_S\) is \(O(g^2 J^2 q^{3g-2})\), with \(J=|\operatorname{Jac}_X(\mathbf F_q)|\). These are restrictions of equations on the full quotient, so the same bound holds for one class. This error fits in (6) by the Weil bound for \(J\) and \(h_*\le2\cdot4^g\). The upper bound on \(C\) is immediate by restriction to the support. This proves the second estimate of (1).
+
+Take \[
+ d=\lceil4\log_q(2g+1)\rceil,\qquad
+ k=\left\lfloor B/(48d)\right\rfloor .
+\] There are at least \(k\) distinct places of degree \(d\) for all sufficiently large \(g\), uniformly in \(q\). Indeed for \(Q=q^d\ge(2g+1)^4\), Weil gives at least \(Q+1-2g\sqrt Q\) rational points over the degree-\(d\) field. The contribution of proper subfields over \(\mathbf F_q\) is at most \(d(\sqrt Q+1+2g Q^{1/4})=o(Q)\) since \(d=O(\log(2g))\). Divide the remainder by \(d\).
+
+Let \(T\) be the product of (3) at these \(k\) places. The factors are commuting positive operators, so \(T\) is positive. Its eigenvalue is at least one on the entire nontempered subspace by §1. Its support allows poles of total degree at most \(12kd\le B/4\). At a point of \(S\), a return of a double coset gives, in the rational trivialization, a rational special isometry with these same lattice pole bounds. By the fixed-vector lemma it is the identity. Thus on every normalized point mass of \(S\) the diagonal entry is precisely the product of the identity coefficients, at most \(2^{-k}\).
+
+Let \(E\) be the nontempered subspace. Restriction to the other points costs at most the second error of (6), so \(\dim(E\cap L_S)\ge N-O(q^{-g/4}m_5/h_*)\). Extend an orthonormal basis of this intersection to one of \(L_S\). Taking the trace of the compression gives \[
+ N-O(q^{-g/4}m_5/h_*)\ \le\ \dim(E\cap L_S)
+ \ \le\ \operatorname{tr}_{L_S}(\operatorname{pr}_{L_S}T|_{L_S})
+ \ \le\ 2^{-k}|S|.
+\] No Hecke stability of the set of good points is required. Dividing proves (1) since \(k\gg g/(1+\log_q(2g))\) as \(g\to\infty\). In particular the constants do not depend on the distribution of curves in any moduli space.
+
+\section*{Appendix A. Small rational subbundles and short returns}
+
+Let \(X/\mathbf F_q\) be a smooth projective geometrically connected curve, \(q\) odd, \(g\) its genus, \(F=\mathbf F_q(X)\). Use oriented quadratic bundles \(W\) of rank five, with perfect symmetric form and split generic space, in the adelic quotient of \(G=\mathrm{SO}_5\). We fix the determinant isometry in the word ``oriented''. Use geometric slope semistability of the underlying vector bundle. All markings and all isomorphism classes counted below are rational over \(\mathbf F_q\). Write \(Z=\zeta_X(2)\), \(J=|\operatorname{Jac}_X(\mathbf F_q)|\), and as in Appendix C \[
+ m_5=2q^{10(g-1)}Z\zeta_X(4),\qquad
+ m_3=2q^{3(g-1)}Z,\qquad
+ h=|\operatorname{Pic}(X)/2|\le 2\cdot 4^g .
+\] Mass weights are inverse orders of automorphism groups. Right invariance of measure gives mass \(m_5/h\) on each spinor class.
+
+Put \(B=\lfloor g/5000\rfloor\). Call a bundle \textbf{good} if it is semistable and has no saturated subbundle of rank one or two and degree at least \(-B\). For some absolute \(c>0\), as \(g\) grows uniformly for odd \(q\), the following hold.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At a good point the only rational special isometry with pole divisor at most an effective \(D\) of degree \(\le B/4\) in the rank-five bundle is the identity. In particular a good point has mass one.
+\item
+  On each spinor class the number of good points is \((1+O(q^{-cg}))m_5/h\).
+\item
+  Even over \textbf{all} classes together, the number of other points where some everywhere spherical cusp form can be nonzero is \(O(q^{-cg}m_5/h)\).
+\end{enumerate}
+
+The distinction in (3) matters. Small total mass does not by itself control the rank of a restriction map.
+
+\subsection*{1. A fixed vector forces a small subbundle}
+
+Let \(\gamma\ne 1\) be such an isometry. Its eigenvalues pair by inversion, and the multiplicity of \(-1\) is even since its determinant is one. Thus \(\gamma-1:W\to W(D)\) has generic rank \(j\) between one and four, also for a nonsemisimple isometry. Its kernel \(K\) is saturated and \[
+ \deg K=-\deg\operatorname{im}(\gamma-1)\ge -j\deg D
+\] by semistability. The orthogonal complement is saturated of degree \(\deg K\) by the surjection \(W\to K^\vee\). One of these two bundles has rank one or two. This contradicts goodness. In particular this argument needs no classification of rational conjugacy classes.
+
+\subsection*{2. Two mass computations}
+
+The mass of all rank-two bundles of fixed degree \(a\) is \[
+ M_2(a)=\frac{J}{q-1}\,q^{3(g-1)} Z .
+ \tag{1}
+\] Indeed for a given determinant line with a chosen identification, the adelic determinant fibre is a translate of \(\mathrm{SL}_2(\mathbb A)\) modulo \(\mathrm{SL}_2(F)\) on the left and a conjugate of \(\mathrm{SL}_2(\mathcal O)\) on the right. Use local bases respecting the determinant and a rational determinant basis. The conjugation is by a lift of an idele representing the line and has modulus one on \(\mathrm{SL}_2\) (its determinant on the Lie algebra is one). The split mass formula with Tamagawa number one gives \(q^{3(g-1)}Z\). Forgetting the identification divides the mass by \(q-1\). There are \(J\) determinant choices. See Appendix B §1 for the volume normalization.
+
+For a \textbf{fixed} rational quadratic space \(V\) of dimension \(k=3,4\) let \(M(V,\Delta)\) be the mass of integral lattices on \(X\) with that generic space and prescribed determinant divisor \(\Delta\ge0\) of degree \(b\). A lattice here is a vector bundle with regular symmetric pairing, generically nonsingular. Isomorphisms preserve this pairing. Set \(l=k(k-1)/2\). We use \[
+ M(V,\Delta)\ \le\ 2q^{l(g-1)+16b} Z^{k-2}.
+ \tag{2}
+\] We give the details for arbitrary discriminant and inner form.
+
+\begin{itemize}
+\tightlist
+\item
+  The Tamagawa number of \(H=\mathrm{SO}(V)\) is at most two by \href{https://arxiv.org/abs/1806.10723v3}{Rosengarten, Theorem 1.1 and (1.5)}. Indeed \(\operatorname{Ext}^1(H,\mathbf G_m)\) embeds in \(\operatorname{Pic}(H)\), which injects into the Picard group after separable closure by Hilbert 90 since the only units there are constants. The split geometric Picard group has order two by the simply connected covering \(\mathrm{Spin}_k\to\mathrm{SO}_k\) with kernel \(\mu_2\) (the cover has trivial Picard group and only constant units). This also treats \(k=4\), with two simple factors on the cover.
+\item
+  For each system of local orbits the special orthogonal mass is \(\tau(H)q^{l(g-1)}/\prod_v\operatorname{vol}(K_v)\) with \(K_v\) the lattice stabilizers. Indeed glue local lattices in \(V\) and decompose the adelic quotient into double cosets. We may start with a reference lattice in this collection when the collection occurs. Using special isometries gives an upper bound for mass under all isometries. Use the volume form defined by the trace pairing on the Lie algebra, i.e. in any basis use product measure with integral box of volume one times the square root of the absolute value of the Gram determinant. Relative to a single rational basis the global adjustment is one by the product formula. The remaining \(q^{l(g-1)}\) is the usual function-field factor for semisimple groups.
+\item
+  Locally diagonalize the integral pairing as \(A=\operatorname{diag}(a_i)\) with exponents \(e_i\ge0\), \(\sum e_i=d=\operatorname{ord}_v\Delta\). For \(d=0\) there is just one orbit if any, by the classification of nonsingular forms over a finite field and smooth lifting. Reflections in diagonal basis vectors allow determinant adjustment. With \(Q=q_v\) the local volume is \(|\mathrm{SO}(A\bmod v)(\mathbf F_Q)|/Q^l\) since the trace determinant is a unit. This is \(1-Q^{-2}\) for \(k=3\) and \((1-Q^{-2})(1\pm Q^{-2})\) for \(k=4\).
+\item
+  If \(d>0\) there are at most \(2^k(d+1)^k\le Q^{2kd}\) local orbits, since there are two unit square classes and the same reflections work. For each lattice let \(\mathfrak m\) be the integral span of \(a_j E_{ij}-a_i E_{ji}\) for \(i<j\). The trace determinant has valuation \((k-1)d\) since the basis is orthogonal with entries \(-2a_i a_j\). On \(\varpi\mathfrak m\) the Cayley map \(T\mapsto (1-T)(1+T)^{-1}\) is injective into \(K_v\). Its derivative in left coordinates is \[
+                 U\longmapsto -2(1-T)^{-1}U(1+T)^{-1}.
+  \] Writing \(U=Y A\) for skew \(Y\), the induced map on \(Y\) is congruence by \((1-T)^{-1}\) times \(-2\), an integral automorphism. The volume is therefore at least \(Q^{-l-(k-1)d/2}\). Combining the orbit count and the inverse volume costs at most \(Q^{16d}\).
+\end{itemize}
+
+Multiplying these bounds proves (2). There is no sum over rational isometry types in that formula.
+
+\subsection*{3. Degenerate restrictions and unstable mass}
+
+The rational Harder--Narasimhan filtration is self-dual. For an unstable \(W\) its positive part is totally isotropic of rank one or two and positive degree. This follows from the absence of maps from strictly positive slopes to strictly negative slopes. The filtration descends by uniqueness over the finite field. For semistable \(W\) let \(U\subset W\) be a saturated subbundle of rank one or two, degree \(a\ge -B\), whose restricted form is generically degenerate. The radical \(R\) is saturated in \(W\). The induced generically nonsingular pairing on \(U/R\) gives \(\deg(U/R)\le0\), hence \(\deg R\ge a\). Thus all these exceptions have a rational isotropic marking of degree \(u\ge -B\).
+
+For a line and a plane respectively, the marked masses in degree \(u\) are \[
+ \frac{J}{q-1}\, m_3 q^{3(g-1)-3u},
+ \qquad
+ M_2(u)q^{3(g-1)-2u}.
+ \tag{3}
+\] The line formula is Appendix B §1. For a plane \(A\) the unipotent radical has vector quotient \(A\) and central subbundle \(\wedge^2 A\). In the block decomposition \(A,\mathcal O,A^\vee\) the maps from the middle to \(A\) give the quotient, the skew part of the remaining corner gives the centre, and the symmetric part is determined by orthogonality. For fixed Levi the mass is the product of \(q^{-\chi}\) on the two pieces. To see this, take the groupoid fibre over a fixed quotient torsor with its identification. The obstruction lies in \(H^2\) of the central vector bundle and vanishes on a curve. The isomorphism classes of lifts are a torsor under \(H^1\) with automorphisms \(H^0\). Integrate first over this fibre, then over the quotient torsors, then over Levi data. The middle rank-one oriented form is fixed. The generic fibre splits because these unipotent torsors are trivial over \(F\).
+
+The sum of (3) for \(u\ge-B\) bounds the discarded mass by \(O(J Z q^{6(g-1)+3B})\). To turn the \textbf{semistable} part of the mass into a count we may pay \(q^{25}\). Indeed evaluation at a geometric point is injective on endomorphisms of a semistable bundle since the target twisted down by the point has smaller slope. Thus the space of endomorphisms has dimension at most the square of the rank. This proves finiteness as well.
+
+\subsection*{4. Generically nonsingular restrictions}
+
+For a semistable \(W\), now fix a saturated \(U\) as above of rank \(r=1,2\), degree \(a\in[-B,0]\), with generically nonsingular pairing. First count possible abstract \(U\) with their pairings.
+
+\begin{itemize}
+\tightlist
+\item
+  For rank one there are \(J\) underlying lines per degree.
+\item
+  For rank two, there are at most \(q^4M_2(a)\) semistable underlying bundles. An unstable one has a unique maximal line of degree \(t\) with \(a/2<t\le0\). Its quotient has degree \(a-t\). There are at most \((B+1)J^2 q^g\) such middle terms, since \(\operatorname{Ext}^1\) has dimension at most \(g\) for these ends.
+\item
+  All slopes of \(U\) lie between \(-B\) and zero. A map to \(U^\vee\) vanishing on \(B+1\) geometric points is zero by the slope bounds. Thus for each bundle there are at most \(q^{r^2(B+1)}\) pairings.
+\end{itemize}
+
+Fix such a paired \(U\). Its determinant divisor \(\Delta\) has degree \(b=-2a\). The generic orthogonal complement \(V\) in the split five-space is determined by Witt cancellation, if an embedding exists. The saturated lattice \(L=U^\perp\) has that same determinant divisor. Indeed at each place, with \(\Lambda\) the perfect lattice, the projection onto \(U_F\) maps \(\Lambda\) onto the dual lattice \(U^\#\) by primitivity and self-duality. Its kernel is \(L\). Exchanging the two lattices gives \[
+ \Lambda/(U\oplus L)\simeq U^\#/U \simeq L^\#/L .
+\] Thus the two lengths both equal \(d=\operatorname{ord}_v\Delta\). Gluing back requires a submodule of \((U^\#/U)\oplus(L^\#/L)\), of ambient length \(2d\). Any such submodule is generated by at most five elements by taking its inverse image in a free lattice of rank five. This gives at most \(Q^{10d}\) choices. The orientation gives at most two choices globally.
+
+For fixed paired \(U,L\) the groupoid of marked lattices is obtained by taking these choices satisfying the required conditions modulo \(\operatorname{Aut}(U)\times\operatorname{Aut}(L)\). This follows by rational orthogonal direct sum, with any isomorphism of marked lattices preserving both summands. Its mass is bounded by \(2q^{10b}/|\operatorname{Aut}(L)|\). In particular one may use (2) \textbf{before} converting to a count. Every bundle with some such marking contributes at least its own mass. Summing and allowing \(q^{25}\) for semistable automorphisms gives a bound for the number of exceptions in this case of \[
+ \ll (B+1)^2 q^{56B+40}
+ \left(J q^{6g} Z^2+J^2 q^{4g} Z\right).
+ \tag{4}
+\] Here \(26b\le52B\), and the \(Z^2\) in rank two comes from (1) and the rank-three complement. The complements themselves need not be semistable.
+
+\subsection*{5. Counting unstable points in the cuspidal support}
+
+The positive Harder--Narasimhan slopes have one of three shapes. For each we bound the number of possible extension classes for fixed Levi bundles. An additive piece of rank \(r\) semistable of nonnegative slope has \(h^1\le rg\), by Riemann--Roch and evaluation at \(\lfloor\mu\rfloor+1\) geometric points for slope \(\mu\). It has \(h^1=0\) if its slope exceeds \(2g-2\) by duality. A filtration by central vector quotients bounds the number of lifts by the product of the \(q^{h^1}\), by the fibre argument of §3, now counting isomorphism classes from above.
+
+{
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Positive part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Levi choices per degree or degree pair, at most
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Additive pieces
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Extension bound
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Line of degree \(a\) & \(Jq^9 m_3\) & The line times the semistable middle three-space & \(q^{3g}\) \\
+Semistable plane of slope \(t\) & \(q^4 M_2(2t)\) & Plane, determinant & \(q^{3g}\) \\
+Two lines of successive degrees \(a>b>0\) & \(J^2\) & Root lines of degrees \(a-b,b,a,a+b\) & \(q^{4g}\) \\
+\end{longtable}
+}
+
+In the flag case filter the split upper unipotent by root height, using the Levi torus bundle to twist. Only \(O(g^2)\) degree choices can contribute. For the maximal parabolic shapes, \(a>2g-2\) or \(t>2g-2\) respectively makes all the indicated first cohomologies vanish. For the flag shape, if \(a-b>2g-2\), retain just the top line. The radical piece for that line has a filtration with degrees \(a-b,a,a+b\). If \(b>2g-2\), retain just the plane. Its radical pieces have successive degrees \(a,b,a+b\). In each case the first cohomologies vanish for the retained parabolic. Over the actual Levi data there is then a unique extension. The constant term integrates the spherical function over unipotent translates yielding that same point, so a cusp form must vanish there. This argument uses the full constant term, with no assumption of genericity of the representation.
+
+Consequently the number of unstable points in the support is \[
+ \ll g^2 q^{10}\big(J q^{6g}Z+J^2q^{4g}\big).
+ \tag{5}
+\]
+
+\subsection*{6. Uniform comparison}
+
+All the error bounds, including the discarded unstable mass, fit in (4) with \(g^2\) in place of \((B+1)^2\). Use \[
+ J\le(\sqrt q+1)^{2g},\qquad
+ Z\le \frac{(1+q^{-3/2})^{2g}}{(1-q^{-1})(1-q^{-2})}.
+\] After division by \(m_5/h\), up to \(O(g^2q^{50})\) the two exponential bases are at most \[
+ q^{56/5000}\frac{4(\sqrt q+1)^2(1+q^{-3/2})^2}{q^4},
+ \qquad
+ q^{56/5000}\frac{4(\sqrt q+1)^4}{q^6}.
+\] Each is less than \(q^{-1/2}\) at \(3\) and stays so since the expressions times \(\sqrt q\) decrease. Thus, for instance, \(c=1/4\) works for sufficiently large genus. The good mass equals its point count by §1. This proves all three assertions.
+
+\section*{Appendix B. Mass and equations of cuspidality}
+
+Use the notation of Appendix A with \(g\ge 2\). The aim here is to bound the rank of the cuspidality equations on the space supported on a finite set \(S\) of semistable bundles. We use the Euler product convention \(\zeta_X(s)=\prod_v(1-q_v^{-s})^{-1}\). All implicit constants are absolute.
+
+\subsection*{1. Normalization of the masses}
+
+For a groupoid use mass \(\sum_E 1/|\operatorname{Aut} E|\) over isomorphism classes. The split Tamagawa formula gives \[
+ m_5=2q^{10(g-1)}\zeta_X(2)\zeta_X(4),\qquad
+ m_3=2q^{3(g-1)}\zeta_X(2)
+\] for \(\mathrm{SO}_5,\mathrm{SO}_3\) respectively. See \href{https://arxiv.org/abs/math/0512640v1}{Behrend--Dhillon, pp. 15--16, (4)--(6)} for the numerical formula from Harder and the relative Tamagawa number formula. We use only the numerical theorem. Both groups are split adjoint with fundamental group of order two. Equivalently take the mass of the adelic double quotient directly, using the displayed compact volume there. The bundles in the quotient have split generic fibre.
+
+Count reductions to an isotropic line \(L\) of any fixed degree \(a\). The Levi bundle is \((L,W)\) with \(W\) an oriented orthogonal three-space bundle. For a split generic five-space the middle quotient is generically split by Witt cancellation. Conversely every such pair contributes extensions with split generic fibre. The unipotent radical is the additive rank-three group for \(L\otimes W^\vee\). In the decomposition \(L\oplus W\oplus L^\vee\) the upper-right scalar is forced by the orthogonality equation, using \(2\ne0\), and the middle off-diagonal entries add. Thus over fixed Levi data the mass is \(|H^1|/|H^0|=q^{3(g-1)-3a}\) by Riemann--Roch. Each degree has \(J\) rational line classes by Lang\textquotesingle s theorem and \(\operatorname{Br}(\mathbf F_q)=0\). The line contributes the factor \(J/(q-1)\) to the Levi mass, since its automorphisms are scalars. This gives the first formula of Appendix A (3).
+
+\subsection*{2. How many cuspidal data on the Levis?}
+
+Write \(R\) for the spherical cuspidal dimension of \(\mathrm{PGL}_2\). We will bound it by \(O(Jq^{3g-2})\) and the total number of spherical cuspidal data on the two maximal Levis, modulo degree twists and counted with multiplicity, by \(O(J^2q^{3g-2})\).
+
+Normalize a rank-two bundle \(E\) to degree \(d=0\) or \(1\) by powers of a fixed degree-one line. A rational saturated line of degree \(a\) with \(2a-d>2g-2\) forces every cusp function to vanish on \(E\). The extension group with these ends is zero by Serre duality, so the Borel average is the value at the unique split middle term. This applies with or without a central character. By Riemann--Roch there is a rational subline of degree at least \(d-g\), by twisting down by a line of that degree and saturating a section.
+
+For each admissible degree \(d-g\le a\le g-1\) and ends \(A,D\) with \(\deg A=a\) and \(\deg D=d-a\), the possible middle terms number at most \(1+(q^m-1)/(q-1)\), where \(m=h^1(AD^{-1})\). This counts the split extension and projectivizes the others. If \(2a<d\) then \(m=g-1+d-2a\le3g-1\) and decreases in steps of two. Otherwise \(m\le g\) since \(h^0\) is bounded by degree plus one. Summing the geometric progression and \(O(g)\) remaining terms gives \(O(q^{3g-2})\) before counting the choices of ends. There are \(J^2\) choices for \(\mathrm{GL}_2\). For \(\mathrm{PGL}_2\) twisting by degree-zero lines allows us to fix \(A\), leaving \(J\) choices. Bundles in the latter quotient are rank-two bundles modulo line twists, by lifting adelic matrices locally and globally. We obtain the crude but uniform \(R\ll J q^{3g-2}\).
+
+The maximal Levis are \(\mathrm{GL}_2\) and \(\mathbf G_m\times\mathrm{PGL}_2\). For \(\mathrm{GL}_2\) take cusp forms invariant by the central translation of the fixed degree-one line, which shifts the determinant degree by \textbf{two}. This space has dimension \(O(J^2q^{3g-2})\) by the preceding support estimate. For \(\mathbf G_m\times\mathrm{PGL}_2\) the analogous dimension is \(JR\), since the first factor gives \(J\) degree-normalized characters. For the torus the dimension is \(J^2\).
+
+These finite spaces admit spherical cuspidal eigenbases, by the usual commuting normal Hecke action on the cuspidal space modulo the central lattice. The central characters have finite order. On \emph{each degree slice} they span all spherical cuspidal tests there, since a test at one degree can be extended periodically and set to zero on any remaining residue class. Central translation and restriction preserve cuspidality. Thus the number of families needed is bounded by the dimensions just given.
+
+\subsection*{3. The rank of the equations for one datum}
+
+We give the details of the denominator argument. Mere rationality of each Eisenstein series separately would not give a bound uniform in the curve.
+
+Use \href{https://arxiv.org/abs/1911.02342v3}{Bernstein--Lapid, v3}, denoted BL, over the function field, at full hyperspecial level. Fix a proper standard parabolic \(P\) and a normalized spherical cuspidal Levi eigenform \(\varphi\) as in §2. There are \(r=1\) or \(2\) twist variables, indexed by the isotropic subspaces in the flag defining \(P\). In BL\textquotesingle s unnormalized sum use \(\varphi(umk)=\delta_P(m)^{1/2}f(m)\) for the Levi eigenform \(f\), so that the intertwining factors below are in normalized induction. Choose signs so the twist monomial for a reduction is \(z^\nu\), where \(\nu\) lists the line degree and/or plane determinant degree. In diagonal coordinates on the split torus these are the characters \(e_1\) and \(e_1+e_2\), an integral basis for the Borel, with the corresponding single generator for each maximal parabolic. All modulus factors of normalized induction are independent of \(z\). Write \(E_P(\varphi,z)\) for the resulting series.
+
+\textbf{Claim.} The restrictions to \(S\) of the incomplete Eisenstein series from single degree slices of \(\varphi\) span a space of dimension \(O(g^r)\), uniformly in the datum.
+
+\textbf{Bounded denominators of the intertwining operators.} For each Weyl element transporting the Levi to a standard Levi, the standard global intertwining operator sends this spherical section to \(c_w(z)\) times the transported spherical section with the transformed twist. Indeed the section is determined by its value at the identity in the Levi representation. The unramified integral is a product of scalar operators on those spherical lines, with the rational Weyl representative transporting the Levi form. Haar normalizations introduce only constants independent of the twist.
+
+The numerator and denominator of each \(c_w\) can be taken Laurent polynomials with all exponents bounded in absolute value by \(O(g)\). Here are the inputs for that bound.
+
+\begin{itemize}
+\tightlist
+\item
+  Use the spherical Gindikin--Karpelevich formula, for example \href{https://arxiv.org/abs/1609.00400v2}{Wang, §3.3} and the global product in \href{https://arxiv.org/abs/1505.06043v3}{Lomelí, §3.2, (3.2)}. Wang Proposition 3.3.2 supplies the local factors also at places omitted from a partial global product. On the Borel each inverted positive root gives a ratio of unramified rank-one \(L\)-functions, evaluated at a fixed Laurent monomial and its \(q^{-1}\) multiple. On a maximal Levi only the identity and the relative long element occur. For the dual \(\mathrm{Sp}_4\) the Siegel Levi \(\mathrm{GL}_2\) acts on the dual unipotent Lie algebra by \(\operatorname{Sym}^2\) of the defining plane. The other Levi \(\mathbf G_m\times\mathrm{SL}_2\) acts by the plane times the character and by its square on the centre. These assertions follow also from the four positive roots \(e_1-e_2,2e_2,e_1+e_2,2e_1\). This groups the scalar into ratios for ranks at most \textbf{three}. Inverses or duals from the choice of chamber have the same bound. The monomial exponents are bounded by the fixed root data.
+\item
+  For a \(\mathrm{GL}_2\) cusp datum of finite-order central character, including a \(\mathrm{PGL}_2\) datum, use Drinfeld--Lafforgue with normalized Satake parameters. All local systems here are lisse on the complete curve. Apply tensor products and symmetric square directly to them. There is no need for automorphy of a symmetric square. For a rank-\(k\) system the cohomological Euler product is \(\prod_{i=0}^2\det(1-tF\mid H^i)^{(-1)^{i+1}}\) by the trace formula. The degrees in \(H^0,H^2\) are at most \(k\) each and in \(H^1\) at most \(2gk\) by the Euler characteristic. This proves the bound after monomial substitution and multiplication of the bounded number of factors.
+\end{itemize}
+
+Take \(D_\varphi\) the product of these denominators. It is nonzero and both \(D_\varphi\) and all \(D_\varphi c_w\) have exponents \(O(g)\) in absolute value.
+
+\textbf{One denominator works for every evaluation.} By BL (9.3), a spherical point mass is a finite sum of incomplete Eisenstein series \(\theta_Q(h_Q)\), including possibly \(Q=G\), where \(h_Q\) is a finite sum of degree cutoffs of cuspidal data. Pair the series \(E_P(\varphi,z)\) against this expression, placing the varying series in the linear argument. The nonzero volume of the point is a fixed scalar. Unfolding by BL §9.2 and projecting by (9.1) leaves the cuspidal projection of its \(Q\)-constant term. By BL (6.18) only the terms transporting the inducing Levi to the Levi of \(Q\) survive. In fact a proper constant term of \(\varphi\) vanishes, and an Eisenstein series induced from a proper parabolic of \(Q\)\textquotesingle s Levi has zero cuspidal projection. This includes the vanishing of the \(Q=G\) term. Each surviving pairing is a finite sum of monomials times \(c_w(z)\) because of the degree cutoff. The identities hold first in absolute convergence and then rationally by BL Theorem 2.3. Thus at \textbf{every} point \(x\), \[
+ P_x(z)=D_\varphi(z)E_P(\varphi,z)(x)
+\] is Laurent polynomial. The test decomposition need not have uniformly bounded degrees. This step only clears denominators.
+
+\textbf{Bounding both ends.} For \(x\in S\), the defining series has exponents at most zero in each coordinate by semistability of the bundles in \(S\). Absolute convergence in the positive chamber and uniqueness of Fourier coefficients on a compact torus of fixed radii there give upper bounds \(O(g)\) for the exponents of \(P_x\). Now \(w=w_0^G w_0^M\) carries the Levi to itself and inverts every twist variable, since \(w_0^G=-1\) and the Levi Weyl group fixes the degree characters. BL Theorem 2.3(4) gives \[
+ P_x(z)=(D_\varphi c_w)(z)\, E_P(w\varphi,z^{-1})(x).
+\] Expand this time in the chamber of convergence for \(z^{-1}\). The same upper bounds on reduction degrees now give \textbf{lower} bounds \(-O(g)\) for every exponent. Thus all the \(P_x\) lie in one box of \(O(g^r)\) monomials. Dividing by the common \(D_\varphi\) shows that all coefficient vectors on \(S\) of the original convergent expansion lie in the span of those \(O(g^r)\) numerator vectors. Indeed any linear functional killing the latter kills the rational vector and hence its coefficients by uniqueness. These coefficients are exactly the incomplete series in the claim up to degree-dependent nonzero scalars.
+
+\textbf{From the claim to cuspidality.} Impose orthogonality to the indicated restricted vectors on functions supported on \(S\), with the usual automorphic measure. For the Borel this kills the whole constant term, by unfolding against all torus degree slices. Each maximal-parabolic constant term is then cuspidal on its Levi by transitivity. Orthogonality to all its cuspidal tests on every degree slice makes it zero by BL (9.1), or directly by using itself on each such slice. These are all proper standard parabolics, so the resulting functions are cuspidal. The codimension is at most \[
+ O(g^2J^2+gJ^2 q^{3g-2}).
+\] This is \(O(g^2J^2 q^{3g-2})\), as required in §3 of the main text. The two chambers control the infinitely many negative-degree equations.
+
+\section*{Appendix C. Spinor classes}
+
+Use \(G=\mathrm{SO}_5\simeq\mathrm{PGSp}_4\) and write \(A=\operatorname{Pic}(X)/2\operatorname{Pic}(X)\) for rational line bundles modulo squares. Define \(\delta:G(\mathbb A)\to A\) by taking the idèle class of the multiplier of a lift to \(\mathrm{GSp}_4(\mathbb A)\) and discarding units and squares. Local and rational lifts exist by Hilbert 90, and integral lifts by triviality of the Picard group of a valuation ring. Changing the lift multiplies its multiplier by a square. Thus \(\delta\) is trivial on rational points and on the hyperspecial subgroup. It is also trivial on unipotent radicals, which lift into the symplectic group.
+
+Diagonal similitudes realize every multiplier. Right translation on \(G(F)\backslash G(\mathbb A)\) therefore gives equal volumes for the fibres of \(\delta\) before taking the compact quotient. Since each fibre is a union of hyperspecial orbits, its mass is \(m_5/h\) where \(h=|A|=2|\operatorname{Jac}_X(\mathbf F_q)[2]|\le 2\cdot 4^g\). Here the factor two comes from the degree, which is surjective by Appendix B §1.
+
+Let \(D=\widehat A\) be the unramified quadratic characters, including the identity. Write \(M_\chi f(x)=\chi(\delta(x))f(x)\). The constant terms commute with cutting by classes since \(\delta\) kills unipotents. The exact projection onto class \(\eta\) is
+
+\[
+ e_\eta=\frac1h\sum_{\chi\in D}\chi(\eta)^{-1} M_\chi .
+\]
+
+The spherical algebra is \(A\)-graded by the classes of its double cosets. Conjugating a homogeneous operator by \(M_\chi\) multiplies it by the corresponding character value. On normalized Satake classes this twists the defining four-space by \(\chi\). Indeed for the diagonal similitude with entries \(u,v,\lambda/u,\lambda/v\) the five-dimensional orthogonal representation comes from the exterior square divided by \(\lambda\), with the invariant line removed. Its two torus coordinates may be taken as \(uv/\lambda,u/v\). The sum of their valuations is congruent to the valuation of \(\lambda\) modulo two. At a place \(w\) where \(\chi([w])=-1\), the resulting sign \((-1)^{i+j}\) on a cocharacter \((i,j)\) is evaluation at the central element \(-I\) of \(\mathrm{Sp}_4\). The Satake transform preserves this grading, since the integration is over unipotents. In particular \(e_\eta\) preserves both the cuspidal space and its nontempered subspace.
+
+The spinor-degree-zero algebra acts on the image of \(e_\eta\). It contains at each place the operators with transforms \(s^2,p\) of §2. By (2), joint characters differing in temperedness cannot become equal on this subalgebra. Consequently the nontempered dimension on the class is exactly the dimension of the projection of the global nontempered space.
+
+\end{document}

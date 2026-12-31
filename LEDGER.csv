@@ -1,10 +1,14 @@
 ID,Problem,Field,Outcome,Lean,Last replay,Declaration,Directory
 PP-001,"Esnault–Kerz, Conjecture 3.3 on strong arithmetic density • Kashiwara’s geometric conjectures in positive characteristic • de Jong’s finite geometric image conjecture (2.3)",Arithmetic geometry,"Proposed proofs in all ranks, including coefficient prime two when the base characteristic is odd",Not formalized,,,density-and-monodromy
+PP-035,Hui–Yu Question 3(ii) on rational monodromy,Arithmetic geometry,Connected rank-16 example with rational embedded models exactly on even multiplicities,Not formalized,,,rational-monodromy
 PP-008,Real Grothendieck constants,Functional analysis,A strict gap at each fixed vector dimension over the reals,Not formalized,,,grothendieck-orders
 PP-009,Complex Grothendieck constants,Functional analysis,A strict gap at each fixed complex vector dimension,Not formalized,,,complex-grothendieck
 PP-010,Silverman’s elliptic Lehmer question,Arithmetic geometry,"An inverse-degree bound relative to torsion, with an inseparability correction",Not formalized,,,relative-lehmer
 PP-005,Simpson’s integrality conjecture with fixed boundary classes,Complex geometry,Integral lattices for isolated local systems with fixed torsion determinant,Not formalized,,,simpson-integrality
+PP-023,Ramanujan density on split SO₅,Automorphic forms,Growing-genus density by spherical cuspidal dimension on every spinor class in odd characteristic,Not formalized,,,spherical-ramanujan
 PP-002,Campana’s arithmetic core conjecture IV-A,Diophantine geometry,Non-density of core images via truncated Vojta,Not formalized,,,campana-iv-a
+PP-024,Jun Yu 4.1 and Lawton–Sikora 11,Invariant theory,Failure of generation for simultaneous conjugation on two or more copies,Not formalized,,,word-invariants
+PP-022,Finiteness of Betti singularity types,Algebraic geometry,Joint finiteness at semisimple points on framed and character schemes,Not formalized,,,betti-singularities
 PP-015,Sums and products on a matching,Additive combinatorics,Distinct integer labels with both counts of order at most (n log n)^(6/7),Not formalized,,,matching-sums-products
 PP-016,Balog and Balog–Roche-Newton,Additive combinatorics,Near-quadratic growth for A(A+A) and near-cubic growth for three sumsets,Not formalized,,,products-of-sumsets
 PP-004,Compact Kähler orbifold groups,Complex geometry,Realization by a smooth projective surface,Not formalized,,,orbifold-realization

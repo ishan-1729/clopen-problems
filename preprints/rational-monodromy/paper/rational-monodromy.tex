@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{23,57,79}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfdisplaydoctitle=true]{hyperref}
+\usepackage{longtable,booktabs,array,calc,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{fancyvrb}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newsavebox{\formula}
+\newcommand{\fitmath}[1]{\sbox{\formula}{$\displaystyle #1$}\ifdim\wd\formula>\linewidth\resizebox{\linewidth}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .15em minus .1em}
+\setlength{\tabcolsep}{4pt}
+\raggedbottom
+\urlstyle{same}
+
+\newcommand{\paperTitle}{Rational models of connected monodromy groups and the parity of multiplicity}
+\newcommand{\shortTitle}{Rational models of connected monodromy groups}
+\newcommand{\plainTitle}{Rational models of connected monodromy groups and the parity of multiplicity}
+\newcommand{\paperVersion}{1}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\GSO}{\mathrm{GSO}}
+\newcommand{\g}{\mathfrak d}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\s}{\mathfrak{sl}_2}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\heading}[1]{\subsection*{\color{ink}#1}}
+\newtheorem*{thm}{Theorem}
+\fancyhead[L]{\small\scshape \shortTitle}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={\plainTitle},pdfauthor={},
+  pdfsubject={Mathematics preprint, version \paperVersion}}
+\begin{document}
+\thispagestyle{plain}
+{\small\scshape\color{ink} Research preprint\enspace\textbar\enspace v\paperVersion\par}
+\vspace{2mm}
+{\LARGE\bfseries\raggedright\color{ink} \paperTitle\par}
+\vspace{1mm}
+\hrule
+\vspace{4mm}
+
+\textbf{Abstract.} We give a negative answer to Hui and Yu's Question~3(ii) for a pure semisimple compatible system with connected algebraic monodromy. Its rank is sixteen. The abstract groups have a common rational form, but their inclusions in the general linear group admit a common rational model exactly on even numbers of copies. We construct the system from a genus-four Jacobian with quaternionic multiplication. A four-dimensional auxiliary representation recovers the real obstruction from the local Lie algebras, even when the proposed rational model can relabel the simple factors.
+
+\heading{1. Rationality of an embedded group}
+
+Let \(K\) be a number field and \(\Gamma_K\) its absolute Galois group. We use the terminology of \href{https://arxiv.org/pdf/2612.07125v1\#page=6}{Hui and Yu, Definition~1.6}. A strongly \(\Q\)-compatible system in dimension \(n\) consists here of continuous representations
+\[
+       \rho_\ell:\Gamma_K\longrightarrow\GL(W_\ell),
+       \qquad \dim_{\Q_\ell} W_\ell=n
+\]
+at all rational primes \(\ell\). There must be one finite set \(S\) of finite places of \(K\) such that for \(v\notin S\), the representations with \(\ell\) different from the residue characteristic of \(v\) are unramified there and have the same characteristic polynomial in \(\Q[T]\) at Frobenius. We use arithmetic Frobenius and covariant Tate modules. Semisimplicity refers to each representation. The algebraic monodromy group is the Zariski closure of the image.
+
+For \(E/K\) finite and \(m\geq1\) put
+\[
+  G_{\ell,m,E}=
+     \overline{\rho_\ell^{\oplus m}(\Gamma_E)}^{\,\mathrm{Zar}}
+         \subseteq\GL(W_\ell^{\oplus m}).
+\]
+A common rational model for the embedded groups means a reductive subgroup
+\(P\subseteq\GL_{nm,\Q}\) such that for every \(\ell\), some \(\Q_\ell\)-linear isomorphism \(\Q_\ell^{nm}\to W_\ell^{\oplus m}\) carries \(P_{\Q_\ell}\) onto \(G_{\ell,m,E}\) by conjugation. We prescribe no identifications among the abstract groups.
+
+\begin{thm}
+For \(K=\Q(\zeta_8)\) there exists a semisimple strongly \(\Q\)-compatible system of dimension \(16\), pure of weight one, with connected reductive algebraic monodromy, such that for every finite extension \(E/K\) and every \(m\geq1\),
+\[
+   \{G_{\ell,m,E}\}_\ell\text{ admits a common rational model}
+                  \quad\Longleftrightarrow\quad 2\mid m.
+\]
+As abstract algebraic groups all \(G_{\ell,m,E}\) are base changes of one connected reductive group over \(\Q\).
+\end{thm}
+
+The case \(m=1\) answers \href{https://arxiv.org/pdf/2612.07125v1\#page=7}{Hui and Yu, Q3(ii)}. After scalar extension to algebraically closed fields the embedded pairs do agree, as in Q3(i). The system has two distinct absolute constituents of dimension eight. The question for absolutely irreducible systems is separate. For earlier rationality results distinguishing the abstract group from its tautological representation, see \href{https://arxiv.org/pdf/1805.08383v3}{Hui, \emph{On the rationality of algebraic monodromy groups of compatible systems}}, in particular Theorem~1.1 over finite fields and \S1.2.2 in characteristic zero.
+
+The construction starts with a rational representation of dimension \(32\). Its commutant contains matrix units locally at all finite primes. Taking one half locally gives the system in the theorem. This supplies no rational projector choosing a half in Betti homology. To exclude even a different rational group acting on a single copy we recover an auxiliary central simple algebra intrinsically from the derived Lie algebra.
+
+\heading{2. A fourfold and its connected group}
+
+We use the explicit Jacobian of \href{https://arxiv.org/pdf/2303.00804v3\#page=19}{Cantoral-Farf\'an, Lombardo and Voight, \emph{Monodromy groups of Jacobians with definite quaternionic multiplication}, \S4}, abbreviated CLV. Let \(C\) be the smooth projective model of
+\[
+             y^2=x(x^4-1)(x^4+x^2+1),\qquad A=\operatorname{Jac}(C).
+\]
+This genus-four curve has good reduction away from \(2,3\). By CLV, Theorem~4.1.1 and Corollary~4.1.6, the geometric endomorphism algebra of \(A\) is the Hamilton quaternion algebra \(H=(-1,-1)_\Q\), its endomorphism field is \(\Q(i)\), and its connected monodromy field is \(K\). Thus over \(K\) all endomorphisms are defined and the Tate-module images have connected Zariski closures at every prime.
+
+Write \(X=H_1(A(\C),\Q)\), and let \(\psi\) be the alternating form of the principal polarization. The automorphisms
+\[
+            (x,y)\mapsto(-x,iy),\qquad
+            (x,y)\mapsto(1/x,iy/x^5)
+\]
+square to the hyperelliptic involution and commute up to that involution. They induce generators \(I,J\) of \(H\) with \(I^2=J^2=-1\) and \(IJ=-JI\). Since they preserve the principal polarization, their adjoints are \(-I,-J\). Thus the adjoint involution on \(H\) is quaternion conjugation. Set
+\[
+            D=Z_{\GSp(X,\psi)}(H)^\circ,\qquad
+            \g=\Lie(D^{\mathrm{der}}).
+\]
+
+Over an algebraic closure, \(H\) is the full matrix algebra on a plane \(U\) with its alternating adjoint involution. Writing \(X=U\otimes V\) over this field, the pairing is an alternating form on \(U\) times a symmetric form on the four-space \(V\). Indeed fixing the two \(V\)-arguments leaves a pairing on \(U\) with the prescribed adjoint for every matrix. By the scalar commutant on \(U\) this is a multiple of its alternating form. Hence \(D\) becomes \(\GSO(V)\) and acts on \(X\) as two copies of \(V\). The cover
+\[
+                 \Gm\times\SL_2\times\SL_2\longrightarrow D
+\]
+acts by the scalar times the tensor product of the two standard planes on \(V\). This action preserves the product of the alternating forms up to the square of the scalar. Its kernel consists of the triples
+\[
+            (z,\varepsilon_1 I_2,\varepsilon_2 I_2),\quad
+            \varepsilon_i=\pm1,\quad z\varepsilon_1\varepsilon_2=1.
+            \tag{1}
+\]
+Indeed a scalar tensor of two invertible matrices forces both to be scalar. The image has dimension seven and equals the connected similitude group.
+
+\textbf{The Tate modules.} Identify \(X\otimes\Q_\ell\) with \(X_\ell=V_\ell(A)\) by comparison, respecting \(H\) and the polarization up to a choice of basis of \(\Q_\ell(1)\). The connected closure \(M_\ell\) over \(K\) lies in \(D_{\Q_\ell}\). By \href{https://doi.org/10.1007/BF01388432}{Faltings's semisimplicity and endomorphism theorems}, \(M_\ell\) is reductive and its commutant on \(X_\ell\) is \(H\otimes\Q_\ell\). Over an algebraic closure this commutant has dimension four, so \(V\) is irreducible for \(M_\ell\). The connected centre acts by scalars, hence the derived Lie algebra acts irreducibly as well.
+
+This last Lie algebra lies in \(\s\oplus\s\). Each projection is zero or surjective since a proper subalgebra of \(\s\) is solvable and the source is semisimple. Either zero projection would give a reducible tensor product. A proper subalgebra surjecting to both factors would be a graph of an isomorphism, by taking the kernel of either projection and using simplicity of the other factor. The two standard planes would then be equivalent, and their tensor product would split into a line and a symmetric square. Thus the derived Lie algebra is all of \(\s\oplus\s\). The cyclotomic multiplier has infinite image and supplies the remaining dimension. We obtain
+\[
+                           M_\ell=D_{\Q_\ell}.
+\]
+Moreover \(D\) equals the Mumford--Tate group of \(X\). The latter centralizes the Hodge endomorphisms \(H\) and preserves \(\psi\) up to similitude, so lies in \(D\) by connectedness. Its base change contains \(M_\ell\) by \href{https://arxiv.org/pdf/2303.00804v3\#page=7}{CLV, Theorem~2.2.7(a)}.
+
+\heading{3. The field of the two simple ideals}
+
+The centroid \(F=\End_{\g}(\g)\) of the adjoint module is a quadratic \'etale \(\Q\)-algebra. Over an algebraic closure the two projections onto the simple ideals are its primitive idempotents. We show that
+\[
+                               F=\Q(\sqrt 2).
+\]
+
+\textbf{The real place.} The Hodge cocharacter \(\mu\) on \(X_\C\) has two adjacent weights. Its differential has a scalar part and a traceless part on each standard plane. The weights on \(V\) are \(c\pm x\pm y\) with independent signs. If both \(x,y\) were nonzero there would be at least three distinct weights. Thus \(\mu\) projects nontrivially in the adjoint group on precisely one factor. Purity implies that \(\mu\bar\mu\) is central, so \(\bar\mu\) has the same support. Complex conjugation fixes each ideal. If the ideals were both rational, the kernel of the adjoint action on the unused ideal would be a proper rational subgroup containing the Hodge morphism, which is generated over \(\C\) by \(\mu,\bar\mu\). This contradicts the defining minimality of the Mumford--Tate group. Hence \(F\) is real quadratic.
+
+\textbf{Odd primes.} The integral homology lattice carries the order generated by \(I,J\). Over \(\Z_\ell\) for odd \(\ell\) this order is \(M_2(\Z_\ell)\) with its standard alternating adjoint. To see this, map the generators to
+\[
+       \begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+       \begin{pmatrix}a&b\\ b&-a\end{pmatrix},\qquad a^2+b^2=-1 .
+\]
+Modulo \(\ell\) the squares and the translates of their negatives by \(-1\) intersect since each set has \((\ell+1)/2\) elements. At least one coordinate of a solution is a unit, so Hensel lifting applies. The identity, these matrices and their product form a basis since \(2\) and \(a^2+b^2\) are units.
+
+Using matrix units, the lattice over \(\Z_\ell\) is the tensor product of the standard plane with a free rank-four lattice. The pairing argument of \S2 works integrally and gives a symmetric unimodular form on the latter, by perfectness of the polarization. Over an unramified extension this form splits, since it diagonalizes over \(\Z_\ell\) with unit entries and every such unit becomes a square over the unramified quadratic extension. The resulting orthogonal Lie algebra splits there as well. Thus inertia at every odd prime fixes the two ideals. The only real quadratic field unramified outside \(2\) is \(\Q(\sqrt 2)\), as claimed.
+
+It follows that \(H\otimes_\Q F\) splits at all finite places of \(F\). At odd primes the preceding matrices suffice. At \(2\) the quadratic extension \(\Q_2(\sqrt2)\) splits \(H_{\Q_2}\). For example, choose \(u\in\Q_2\) with \(u^2=-7\), possible since \(-7\equiv1\bmod 8\). Then \((2I+J+uIJ)^2=2\), exhibiting the extension as a maximal subfield. At both real places the algebra remains division.
+
+\heading{4. Taking half of a rational representation}
+
+On the cover in \S2 let \((a,b;c)\) denote the tensor product of the symmetric powers of degrees \(a,b\) of the two standard planes, with the scalar \(z\) acting by \(z^c\). Then \(V=(1,1;1)\) and \(\g\) has classes \((2,0;0)\) and \((0,2;0)\). Over an algebraic closure Clebsch--Gordan gives
+\[
+          V\otimes\g \simeq (3,1;1)\oplus(1,3;1)\oplus V^{\oplus 2}.
+\]
+Define the rational \(D\)-module
+\[
+     Z=(X\otimes\g)\Big/
+          \sum_{f\in\Hom_D(X,X\otimes\g)} f(X).
+\]
+The denominator is the image of the evaluation map. It commutes with scalar extension since the intertwining equations are linear. It removes all four copies of \(V\) from \(X\otimes\g\), leaving a \(32\)-space of absolute class \(W^{\oplus 2}\), where
+\[
+                             W=(3,1;1)\oplus(1,3;1).
+\]
+
+The actions of \(H\) on \(X\) and \(F\) on \(\g\) commute with \(D\), the latter by connectedness and commutation with the adjoint Lie action. They preserve the denominator of \(Z\). The resulting unital map \(H\otimes_\Q F\to\End_D Z\) is injective by simplicity of its source. Both algebras have dimension eight over \(\Q\), the second by the two multiplicities over an algebraic closure. Therefore
+\[
+         \End_{D_{\Q_\ell}}(Z\otimes\Q_\ell)
+            \simeq M_2(F\otimes\Q_\ell)
+            \qquad\text{for every prime }\ell.
+\]
+
+Take \(W_\ell\) to be the image of the first diagonal matrix unit, using rank one in \emph{each} field factor when \(F\otimes\Q_\ell\) splits. The two diagonal summands are isomorphic via the off-diagonal units. Thus \(Z\otimes\Q_\ell\simeq W_\ell^{\oplus 2}\) and \(W_\ell\) has absolute class \(W\). Each constituent of \(W\) has injective differential on the two simple factors and the centre. Its kernel on the cover is finite central, and the two odd highest weights and scalar weight one give precisely (1). Hence \(W_\ell\) is faithful on \(D_{\Q_\ell}\).
+
+Compose the Galois action on \(X_\ell\) through \(D_{\Q_\ell}\) with this representation to get \(\rho_\ell\). Its closure is a copy of \(D_{\Q_\ell}\), since the image of an algebraic group homomorphism is closed. Reductivity gives semisimplicity. As \(\g_{\Q_\ell}\subseteq\End(X_\ell)\), this realization is a subquotient of mixed tensors of \(X_\ell\). It is de Rham above \(\ell\) by the \href{https://arxiv.org/pdf/1205.3463\#page=4}{de Rham comparison theorem} for abelian varieties and stability under tensor operations and subquotients.
+
+\heading{5. Frobenius polynomials}
+
+Take \(S\) to be the places over \(2,3\). At \(v\notin S\) of norm \(q\), let \(\Phi\) denote an arithmetic Frobenius and take \(\ell\) different from the residue characteristic. The good reduction theorem for abelian varieties gives unramifiedness of \(X_\ell\), hence of \(W_\ell\). For \(j\geq1\) put
+\[
+         s_j=\tfrac12\tr(\Phi^j\mid X_\ell)=\tr(\Phi^j\mid V).
+\]
+These are rational numbers independent of \(\ell\) by the Weil theorem for the reduction of \(A\). The polarization multiplier \(\nu\) equals the cyclotomic character, so \(\nu(\Phi)=q\). On absolute modules \(\g=\bigwedge^2 V\otimes\nu^{-1}\), by the alternating square of the tensor of the two planes. Consequently
+\[
+      \tr(\Phi^j\mid W_\ell)
+        =s_j\left(\frac{s_j^2-s_{2j}}{2q^j}-2\right).
+        \tag{2}
+\]
+Newton's identities through \(j=16\) give a common rational characteristic polynomial. The eigenvalues on \(V\) have absolute value \(q^{1/2}\) under every complex embedding, and those on \(\g\) have absolute value one. This proves purity of weight one as well as strong compatibility.
+
+\textbf{An arithmetic example.} At a place above \(41\), split completely in \(K\), the point counts of \(C\) over \(\mathbf F_{41}\) and \(\mathbf F_{41^2}\) are \(38\) and \(1554\). These follow by summing the quadratic character of \(x(x^4-1)(x^4+x^2+1)\) and adding the field size plus one, or from \href{https://arxiv.org/pdf/2303.00804v3\#page=20}{CLV, \S4.1}. Thus \(s_1=2\), \(s_2=64\), and (2) gives \(-224/41\). Purity here allows nonintegral traces.
+
+There is a related multiplicity problem for realizations by abelian varieties in work of \href{https://hexagonmath.org/pdf/2612.11867v1}{justin} and \href{https://hexagonmath.org/pdf/2612.12091v1}{Long}. Their Tate-module constituent hypothesis does not hold here. Indeed, normalize Hodge--Tate weights so that the cyclotomic character has weight one. At each place over \(\ell\), fixing one embedding of the coefficient field, the weights on \(X_\ell\) are \(0,1\), each four times. Over a splitting coefficient field the two copies of \(V\) are Galois summands, each with weight polynomial \(2+2t\), where \(t^j\) records weight \(j\). The six weights of \(\bigwedge^2 V\) have polynomial \(1+4t+t^2\). Tensoring by the inverse cyclotomic character and removing the two copies of \(V\) from \(V\otimes\g\) as in \S4 gives the polynomial
+\[
+                 (2+2t)(t^{-1}+2+t)
+                      =2t^{-1}+6+6t+2t^2
+\]
+for \(W_\ell\). Thus some constituents have weights outside \(\{0,1\}\), whereas all Tate modules of abelian varieties have only these two weights.
+
+\heading{6. An obstruction independent of the choice of model}
+
+For even \(m\), take the image of \(D\) on \(Z^{\oplus m/2}\). This gives the required group over \(\Q\) by \S4. We now suppose there is a common rational model \(P\) on \(m\) copies, allowing any local identifications and either ordering of the two factors. We take \(E=K\) first.
+
+\textbf{The auxiliary four-space.} The group \(P\) is connected since its finite localizations are. Let \(\p=\Lie(P^{\mathrm{der}})\). This is a rational form of \(\s\oplus\s\), locally isomorphic to \(\g\) at every finite prime. Its centroid is a quadratic \'etale algebra with the same finite completions as \(F\), since the centroid is defined by linear equations. Two quadratic \'etale algebras over \(\Q\) agreeing at all finite primes are isomorphic. The ratio of their defining square classes has even valuation everywhere finite, so is \(1\) or \(-1\) modulo squares, and \(-1\) is nonsquare in \(\Q_3\). Thus the centroid is \(F\), and both absolute simple ideals are separately defined over \(\R\).
+
+For any such Lie algebra \(\mathfrak a\) there is a canonical isomorphism class of central simple algebra \(B(\mathfrak a)\) of degree four. Indeed the unique faithful irreducible module of dimension four over an algebraic closure has highest weights \((1,1)\), since both factors must act nontrivially. In the universal enveloping algebra over the algebraic closure take its annihilator ideal. This ideal is stable under Galois descent, even if the two factors are exchanged, by uniqueness of the class. Descending on each finite-dimensional filtration piece gives an ideal over the ground field. The quotient \(B(\mathfrak a)\) becomes the full matrix algebra by Burnside's theorem. This construction commutes with field extension by the same description over an algebraic closure, and Lie algebra isomorphisms preserve it.
+
+For \(\g\), the action on \(X\) has exactly this annihilator because \(X\) is two copies of \((1,1)\) over an algebraic closure. The generated algebra centralizes \(H\) and has dimension \(16\), giving
+\[
+                     B(\g)=\End_H X\simeq M_2(H^{\mathrm{op}}).
+\]
+\begin{samepage}
+Here \(X\) has rank two over the division algebra \(H\). In particular, the Brauer classes of \(B(\p)\) and \(H^{\mathrm{op}}\) agree at every finite prime. By the \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf\#page=139}{Brauer reciprocity law for number fields} (Milne, \emph{Class Field Theory}, pp.~130--131), their difference has zero invariant also at the sole real place of \(\Q\). Hence \(B(\p)_\R\) is nonsplit.\par
+\end{samepage}
+
+\textbf{The real structure.} On the standard complex plane of each ideal choose an invertible conjugate-linear map \(J_i\) implementing complex conjugation on the Lie algebra. This exists by uniqueness of the two-dimensional irreducible class. The square \(J_i^2\) is a scalar by Schur's lemma and is real because \(J_i\) commutes with its square. Normalize by a positive scalar to obtain \(J_i^2=\epsilon_i\,\mathrm{id}\) with \(\epsilon_i=\pm1\).
+
+On \((1,1)\) the tensor \(J_1\otimes J_2\) induces the descent on the endomorphism algebra by conjugation, since it does so on the generating Lie action. If \(\epsilon_1\epsilon_2=1\), its fixed vectors would give a real form of the four-space and split \(B(\p)_\R\). We conclude that \(\epsilon_1\epsilon_2=-1\).
+
+The defining representation of \(P\), restricted to its derived Lie algebra over \(\C\), consists of \(m\) copies each of \((3,1)\) and \((1,3)\). This follows by extending one finite-place comparison to an algebraic closure. The unordered pair is unchanged by exchanging the ideals. Each isotypic block is stable under real descent because the ideals are individually real. On \((3,1)\) the induced conjugate-linear intertwiner
+\(\Sym^3 J_1\otimes J_2\) squares to \(\epsilon_1^3\epsilon_2=-1\). On \(m\) copies every conjugate-linear intertwiner has this componentwise form followed by a complex multiplicity matrix \(B\), by Schur's lemma. For a real structure its square must be the identity. Hence
+\[
+                   B\overline B=-I_m,\qquad
+                   |\det B|^2=(-1)^m.
+\]
+This forces \(m\) even.
+
+Finally \(\Gamma_E\) has finite index in \(\Gamma_K\) for every finite extension \(E/K\). A connected algebraic group cannot be a finite union of translates of a proper closed subgroup, by irreducibility. The algebraic monodromy groups are therefore unchanged by finite base extension, completing the proof.\hfill\(\square\)
+
+\heading{References for the question and the realization problem}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item C.-Y. Hui and J. Yu, \href{https://arxiv.org/abs/2612.07125v1}{\emph{Determining representations from type A irreducible formal characters}} (2026), Definition~1.6 and Q3.
+\item V. Cantoral-Farf\'an, D. Lombardo and J. Voight, \href{https://arxiv.org/abs/2303.00804v3}{\emph{Monodromy groups of Jacobians with definite quaternionic multiplication}} (2026 version), \S\S2--4.
+\item \href{https://hexagonmath.org/abs/2612.11867v1}{justin, \emph{Sharp dimension bounds and multiplicity spectra for Tate module realizations with an application to algorithmic Shafarevich}} (2026).
+\item C. D. Long, \href{https://hexagonmath.org/abs/2612.12091v1}{\emph{Exact realization of compatible systems by abelian varieties}} (2026), condition (C) and Theorem~1.
+\end{itemize}
+\end{document}

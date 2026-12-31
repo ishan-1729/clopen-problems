@@ -1,5 +1,6 @@
 Dugongue/MathProofs
 Rogerhu12/Langlands
+arhancanli/langlands-research
 ishan-1729/clopen-problems
 leanprover-community/LeanSearchClient
 leanprover-community/ProofWidgets4
